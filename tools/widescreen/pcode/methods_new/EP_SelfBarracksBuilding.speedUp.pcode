@@ -56,7 +56,16 @@ Lsu_try:
          getlex QName(PackageNamespace("core"),"Config")
          getproperty QName(PackageNamespace(""),"COST_SPEED_UP_UNIT_QUEUE")
          multiply
-         callproperty QName(PackageNamespace(""),"call"), 8
+         getlex QName(PackageNamespace("managers"),"BuildingQueueManager")
+         getproperty QName(PackageNamespace(""),"me")
+         getlocal0
+         getproperty QName(ProtectedNamespace("_-74"),"building")
+         callproperty QName(PackageNamespace(""),"getData"), 1
+         getproperty QName(PackageNamespace(""),"remainingSeconds")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"iCash")
+         callproperty QName(PackageNamespace(""),"call"), 10
          pushtrue
          strictequals
          setlocal3

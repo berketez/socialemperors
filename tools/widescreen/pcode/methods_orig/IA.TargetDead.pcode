@@ -1,0 +1,136 @@
+method
+   name "battle:IA/TargetDead"
+   param QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
+   param QName(PackageNamespace(""),"int")
+   param QName(PackageNamespace(""),"int")
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 4
+      localcount 7
+      initscopedepth 4
+      maxscopedepth 5
+      
+      code
+         getlocal0
+         pushscope
+         debug 1, "param1", 0, 0
+         debug 1, "param2", 1, 0
+         debug 1, "param3", 2, 0
+         debug 1, "_loc4_", 3, 377
+         debug 1, "_loc5_", 4, 376
+         pushnull
+         coerce_s
+         setlocal 5
+         pushtrue
+         convert_b
+         setlocal 4
+         getlocal1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         ifne ofs0113
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         pushnull
+         setproperty QName(PackageNamespace(""),"TargetElement")
+         getlex QName(PackageNamespace("battle"),"Speech")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getlex QName(PackageNamespace("battle"),"Speech")
+         getproperty QName(PackageNamespace(""),"SITUATION_KILL")
+         callpropvoid QName(PackageNamespace(""),"talkSentence"), 2
+         getlocal0
+         getproperty QName(PackageNamespace(""),"ciaCollectiveIA")
+         pushnull
+         ifeq ofs0069
+         getlocal0
+         getproperty QName(PackageNamespace(""),"ciaCollectiveIA")
+         getlocal1
+         getlocal2
+         getlocal3
+         callproperty QName(PackageNamespace(""),"TargetDead"), 3
+         convert_b
+         setlocal 4
+ofs0069:
+         getlocal 4
+         iffalse ofs0113
+         jump ofs00c5
+ofs0073:
+         label
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         pushnull
+         setproperty QName(PackageNamespace(""),"TargetElement")
+         jump ofs0113
+ofs007f:
+         label
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getlocal2
+         getlocal3
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iAggroRange")
+         callpropvoid QName(PackageNamespace(""),"acquireNewTarget"), 3
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         pushnull
+         equals
+         not
+         dup
+         iffalse ofs00a9
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iState")
+         getlex QName(PackageNamespace("battle"),"IA")
+         getproperty QName(PackageNamespace(""),"STATE_FORCE_MOVE")
+         equals
+         not
+ofs00a9:
+         iffalse ofs00c0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoFightingElement"), 1
+         callpropvoid QName(PackageNamespace(""),"IA_Attack"), 1
+ofs00c0:
+         label
+         jump ofs0113
+ofs00c5:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iCondition")
+         setlocal 6
+         getlex QName(PackageNamespace("battle"),"IA")
+         getproperty QName(PackageNamespace(""),"CONDITION_SURVIVE")
+         getlocal 6
+         ifstrictne ofs00dd
+         pushbyte 0
+         jump ofs0103
+ofs00dd:
+         getlex QName(PackageNamespace("battle"),"IA")
+         getproperty QName(PackageNamespace(""),"CONDITION_DEFENSIVE")
+         getlocal 6
+         ifstrictne ofs00ef
+         pushbyte 1
+         jump ofs0103
+ofs00ef:
+         getlex QName(PackageNamespace("battle"),"IA")
+         getproperty QName(PackageNamespace(""),"CONDITION_AGGRESSIVE")
+         getlocal 6
+         ifstrictne ofs0101
+         pushbyte 2
+         jump ofs0103
+ofs0101:
+         pushbyte -1
+ofs0103:
+         kill 6
+         lookupswitch ofs00c0, [ofs0073, ofs0073, ofs007f]
+ofs0113:
+         returnvoid
+      end ; code
+   end ; body
+end ; method

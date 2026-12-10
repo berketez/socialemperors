@@ -1,0 +1,77 @@
+method
+   name null
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 3
+      localcount 2
+      initscopedepth 3
+      maxscopedepth 4
+      
+      code
+         getlocal0
+         pushscope
+         getlex QName(PackageNamespace("com.socialpoint.debug"),"Tracing")
+         jump ofs0011
+         pushnull
+         negate
+         greaterthan
+         pushtrue
+         pushscope
+         negate_i
+         getglobalscope
+         lshift
+         add_i
+ofs0011:
+         pushstring "SPAWN INIT"
+         callpropvoid QName(PackageNamespace(""),"Trace"), 1
+         getlex QName(PackageNamespace("core"),"MapInitializer")
+         callpropvoid QName(PackageNamespace(""),"cleanBorderTiles"), 0
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlex QName(PackageNamespace("core"),"MapInitializer")
+         jump ofs0034
+         not
+         lshift
+         strictequals
+         dup
+         greaterequals
+         typeof
+         pushwith
+         instanceof
+         convert_i
+ofs0034:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"currentQuestId")
+         callproperty QName(PackageNamespace(""),"setCorrectQuest"), 1
+         dup
+         setlocal1
+         setproperty QName(PackageNamespace(""),"currentQuestId")
+         getlocal1
+         kill 1
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"tutorialMode")
+         iftrue ofs006e
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"showNews")
+         iffalse ofs006e
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         pushtrue
+         dup
+         setlocal1
+         setproperty QName(PackageNamespace(""),"deferredPopupQuestInfo")
+         getlocal1
+         kill 1
+         pop
+ofs006e:
+         getlex QName(PackageNamespace("core"),"MapInitializer")
+         callpropvoid QName(PackageNamespace(""),"spawnRemainingIdleTrolls"), 0
+         returnvoid
+      end ; code
+   end ; body
+end ; method

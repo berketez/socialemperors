@@ -20,3 +20,12 @@ GUI.extendedPortraits.EP_SelfBarracksBuilding EP_SelfBarracksBuilding.speedUp 10
 popups.PopupDragons PopupDragons.clickGetnow 6051
 popups.PopupMonstersNest PopupMonstersNest.clickGetnow 5315
 popups.PopupDragonRiderTraining PopupDragonRiderTraining.clickGetNow 4935
+core.isoengine.IsoElement IsoElement.setGraphic 1213
+core.isoengine.IsoElement IsoElement.changeDirection 1236
+GUI.GuiManager GuiManager.setToFullScreen 629
+core.MapInitializer MapInitializer.Init 2825
+core.MapInitializer MapInitializer.spawnInit 2867
+battle.IA IA.Update 16687
+battle.IA IA.TargetDead 16691
+battle.IA IA.BeingAttacked 16694
+battle.IA IA.NearbyAllyAttacked 16695

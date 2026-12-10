@@ -38,7 +38,12 @@ Lsu_try:
          getproperty QName(PackageNamespace(""),"height")
          getlocal0
          callproperty QName(PrivateNamespace("*","14"),"getCash"), 0
-         callproperty QName(PackageNamespace(""),"call"), 8
+         getlocal0
+         callproperty QName(PrivateNamespace("*","14"),"getTimeLeft"), 0
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"iCash")
+         callproperty QName(PackageNamespace(""),"call"), 10
          pushtrue
          strictequals
          setlocal3

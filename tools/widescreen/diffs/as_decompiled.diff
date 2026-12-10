@@ -245,7 +245,28 @@
           this.hud.btnAttack.y = _loc3_.y;
 --- fixed/GUI/GuiManager.as
 +++ wide/GUI/GuiManager.as
-@@ -39,6 +39,7 @@
+@@ -11,6 +11,7 @@
+    import com.socialpoint.debug.Tracing;
+    import com.socialpoint.statemachine.StateMachine;
+    import core.Base;
++   import core.BuildingReference;
+    import core.Config;
+    import core.Constants;
+    import core.GameStatic;
+@@ -19,10 +20,11 @@
+    import core.MapInitializer;
+    import core.ToolTip;
+    import core.Utils;
+-   import core.constants.GameMode;
++   import core.constants.*;
+    import core.dataStore.Stack;
+    import core.isoengine.IsoBuilding;
+    import core.isoengine.IsoElement;
++   import core.statics.CostType;
+    import core.statics.StaticData;
+    import core.statics.StaticDataLibrary;
+    import expansion.UnitPacksTab;
+@@ -39,9 +41,13 @@
     import flash.events.TimerEvent;
     import flash.external.ExternalInterface;
     import flash.geom.Point;
@@ -253,15 +274,40 @@
     import flash.text.TextField;
     import flash.ui.Keyboard;
     import flash.utils.Timer;
-@@ -215,6 +216,7 @@
++   import flash.utils.getTimer;
++   import managers.BuildingQueue.BuildingQueueData;
++   import managers.BuildingQueueManager;
+    import managers.CollectableManager;
+    import managers.NeighbourManager;
+    import managers.NotificationsManager;
+@@ -55,6 +61,7 @@
+    import popups.MissionPopup;
+    import popups.PopupDarts;
+    import popups.PopupMagic;
++   import popups.PopupMonstersNest;
+    import popups.PopupQuestsManager;
+    import quest.Quest;
+    import utils.TextFieldUtil;
+@@ -215,6 +222,18 @@
           this.etcNames = new Array(Language.getLiteral(Language.TOOLTIP_MULTI),Language.getLiteral(Language.TOOLTIP_ELIMINAR),Language.getLiteral(Language.TOOLTIP_INVITACIONES_AMIGOS),Language.getLiteral(Language.TOOLTIP_REGALOS),Language.getLiteral(Language.TOOLTIP_RECOLECTAR),Language.getLiteral(Language.TOOLTIP_TIENDA));
           super();
           Base.Main.getStage().addEventListener(FullScreenEvent.FULL_SCREEN,this.onFullScreenChange);
 +         Base.Main.getStage().addEventListener(Event.RESIZE,this.onFullScreenChange);
++         try
++         {
++            if(ExternalInterface.available)
++            {
++               ExternalInterface.addCallback("seSpeedUp",this.setToFullScreen);
++            }
++         }
++         catch(e:Error)
++         {
++            e;
++         }
           this.startX = param1;
           this.startY = param2;
           this.panelCollection.visible = false;
-@@ -343,6 +345,18 @@
+@@ -343,6 +362,18 @@
        
        public function onClickOptions(param1:Event = null) : void
        {
@@ -280,7 +326,7 @@
           if(this.bOptionsHidden)
           {
              this.onUnrollOptions();
-@@ -810,6 +824,7 @@
+@@ -810,6 +841,7 @@
              }
           }
           Base.Main.getStage().removeEventListener(FullScreenEvent.FULL_SCREEN,this.onFullScreenChange);
@@ -288,7 +334,7 @@
           this.buttons[7].removeEventListener(MouseEvent.CLICK,this.onFullScreenChange);
           this.bgBar.returnHome.removeEventListener(MouseEvent.MOUSE_DOWN,this.returnToMap);
           this.bgBar.normalMouse.removeEventListener(MouseEvent.MOUSE_DOWN,this.openMouseMenu);
-@@ -1175,11 +1190,23 @@
+@@ -1175,15 +1207,186 @@
           this.zoomSlider.setValue(param1);
        }
        
@@ -313,8 +359,172 @@
 +         }
        }
        
-       private function setToFullScreen(... rest) : void
-@@ -1365,13 +1392,29 @@
+-      private function setToFullScreen(... rest) : void
++      private function setToFullScreen(... rest) : String
+       {
++         var kind:String = null;
++         var ref:String = null;
++         var sec:int = 0;
++         var cost:int = 0;
++         var now:int = 0;
++         var left:int = 0;
++         var next:int = 0;
++         var n:int = 0;
++         var auto:Boolean = false;
++         var d:BuildingQueueData = null;
++         var b:IsoBuilding = null;
++         var br:BuildingReference = null;
++         var pop:Object = null;
++         try
++         {
++            kind = String(rest[0]);
++            ref = rest.length > 1 && rest[1] != null ? String(rest[1]) : "";
++            sec = int(rest[2]);
++            cost = int(rest[3]);
++            if(sec <= 0 || cost < 0)
++            {
++               return "bad";
++            }
++            if(!Base.Player.canAfford(cost,CostType.CASH))
++            {
++               return "nocash";
++            }
++            now = Base.Main.lastServerTimestamp + Math.round(getTimer() / 1000);
++            if(kind == "queue")
++            {
++               for each(br in Base.Main.buildingArray)
++               {
++                  if(br != null && br.loaded != null && br.loaded.attrs != null && String(br.loaded.attrs.bq) == ref)
++                  {
++                     b = br.mc as IsoBuilding;
++                     break;
++                  }
++               }
++               if(b != null)
++               {
++                  d = BuildingQueueManager.me.getData(b);
++               }
++               if(d == null || d.remainingUnits <= 0 || d._nextSpawnTimestamp == 0)
++               {
++                  return "notfound";
++               }
++               left = d.remainingSeconds;
++               if(left <= 0)
++               {
++                  return "notfound";
++               }
++            }
++            else if(kind == "dragonNest")
++            {
++               if(Base.Player.timeStampTakeCare == 0 || 21600 - (now - Base.Player.timeStampTakeCare) <= 0)
++               {
++                  return "notfound";
++               }
++            }
++            else if(kind == "monsterNest")
++            {
++               if(Base.Player.timeStampTakeCareMonster == 0 || 21600 - (now - Base.Player.timeStampTakeCareMonster) <= 0)
++               {
++                  return "notfound";
++               }
++            }
++            else
++            {
++               if(kind != "rider")
++               {
++                  return "badkind";
++               }
++               if(Base.Player.dragonRiderTrainingTimestamp == 0 || 54000 - (now - Base.Player.dragonRiderTrainingTimestamp) <= 0)
++               {
++                  return "notfound";
++               }
++            }
++            Base.Commands.addCommand({
++               "cmd":"speed_up_timer",
++               "args":[kind,ref,sec,cost,Base.Main.townID]
++            },true);
++            Base.Player.adjustStatByType(-cost,CostType.CASH);
++            if(kind == "queue")
++            {
++               auto = d._autoAddUnit;
++               if(sec >= left)
++               {
++                  n = d.remainingUnits;
++                  while(n > 0 && d.remainingUnits > 0)
++                  {
++                     if(auto)
++                     {
++                        b.OnTrainingTimer(false);
++                        n--;
++                     }
++                     else
++                     {
++                        d.timerFinished();
++                        n = 0;
++                     }
++                  }
++                  d._nextSpawnTimestamp = 0;
++                  b.removeProgressBar();
++               }
++               else
++               {
++                  now = int(Base.Main.clientTimestamp());
++                  next = d._nextSpawnTimestamp;
++                  if(next == 0)
++                  {
++                     next = now + d.buildTime;
++                  }
++                  next -= sec;
++                  n = d.remainingUnits;
++                  while(auto && next <= now && n > 0 && d.remainingUnits > 0)
++                  {
++                     b.OnTrainingTimer(false);
++                     next += d.buildTime;
++                     n--;
++                  }
++                  b.removeProgressBar();
++                  if(d.remainingUnits > 0)
++                  {
++                     d.startBuildingUnit(next);
++                  }
++                  else
++                  {
++                     d._nextSpawnTimestamp = 0;
++                  }
++               }
++               if(b.pPortrait != null)
++               {
++                  Base.Gui.recuadroInfo.refreshRecuadro();
++               }
++            }
++            else if(kind == "dragonNest")
++            {
++               Base.Player.timeStampTakeCare -= sec;
++            }
++            else if(kind == "monsterNest")
++            {
++               Base.Player.timeStampTakeCareMonster -= sec;
++               pop = Base.PopUp.confirmWindow;
++               if(pop is PopupMonstersNest)
++               {
++                  pop._time = int(pop._time) - sec;
++               }
++            }
++            else if(kind == "rider")
++            {
++               Base.Player.dragonRiderTrainingTimestamp -= sec;
++            }
++            Base.Commands.sendCommands();
++            return "ok";
++         }
++         catch(e:Error)
++         {
++            return "error:" + e.message;
++         }
+       }
+       
+       private function openMouseMenu(param1:MouseEvent) : void
+@@ -1365,13 +1568,29 @@
           }
           this.options_panel.bf.visible = !this.options_panel.bf.visible;
           this.options_panel.bfo.visible = !this.options_panel.bfo.visible;
@@ -385,7 +595,7 @@
 +            {
 +               var _temp_1:* = param1.currentTarget;
 +               var _loc4_:* = _temp_1.getBounds(_temp_1.stage);
-+               _loc3_ = ExternalInterface.call("SE_APP.speedUp","queue",this._soulMixerBuilding.buildingReference.loaded.attrs.bq,_loc4_.x,_loc4_.y,_loc4_.width,_loc4_.height,Math.ceil(BuildingQueueManager.me.getData(this._soulMixerBuilding).processingUnitTimeRemaining / 3600)) === true;
++               _loc3_ = ExternalInterface.call("SE_APP.speedUp","queue",this._soulMixerBuilding.buildingReference.loaded.attrs.bq,_loc4_.x,_loc4_.y,_loc4_.width,_loc4_.height,Math.ceil(BuildingQueueManager.me.getData(this._soulMixerBuilding).processingUnitTimeRemaining / 3600),BuildingQueueManager.me.getData(this._soulMixerBuilding).processingUnitTimeRemaining,Base.Player.iCash) === true;
 +            }
 +         }
 +         catch(e:Error)
@@ -421,7 +631,7 @@
 +            {
 +               var _temp_1:* = param1.currentTarget;
 +               var _loc4_:* = _temp_1.getBounds(_temp_1.stage);
-+               _loc3_ = ExternalInterface.call("SE_APP.speedUp","queue",this.building.buildingReference.loaded.attrs.bq,_loc4_.x,_loc4_.y,_loc4_.width,_loc4_.height,int(Math.ceil(BuildingQueueManager.me.getData(this.building).remainingSeconds / 3600)) * Config.COST_SPEED_UP_UNIT_QUEUE) === true;
++               _loc3_ = ExternalInterface.call("SE_APP.speedUp","queue",this.building.buildingReference.loaded.attrs.bq,_loc4_.x,_loc4_.y,_loc4_.width,_loc4_.height,int(Math.ceil(BuildingQueueManager.me.getData(this.building).remainingSeconds / 3600)) * Config.COST_SPEED_UP_UNIT_QUEUE,BuildingQueueManager.me.getData(this.building).remainingSeconds,Base.Player.iCash) === true;
 +            }
 +         }
 +         catch(e:Error)
@@ -456,7 +666,7 @@
 +            {
 +               var _temp_1:* = param1.currentTarget;
 +               var _loc4_:* = _temp_1.getBounds(_temp_1.stage);
-+               _loc3_ = ExternalInterface.call("SE_APP.speedUp","dragonNest","",_loc4_.x,_loc4_.y,_loc4_.width,_loc4_.height,this.getCash()) === true;
++               _loc3_ = ExternalInterface.call("SE_APP.speedUp","dragonNest","",_loc4_.x,_loc4_.y,_loc4_.width,_loc4_.height,this.getCash(),this.getTimeLeft(),Base.Player.iCash) === true;
 +            }
 +         }
 +         catch(e:Error)
@@ -491,7 +701,7 @@
 +            {
 +               var _temp_1:* = param1.currentTarget;
 +               var _loc5_:* = _temp_1.getBounds(_temp_1.stage);
-+               _loc4_ = ExternalInterface.call("SE_APP.speedUp","monsterNest","",_loc5_.x,_loc5_.y,_loc5_.width,_loc5_.height,this.getCash()) === true;
++               _loc4_ = ExternalInterface.call("SE_APP.speedUp","monsterNest","",_loc5_.x,_loc5_.y,_loc5_.width,_loc5_.height,this.getCash(),this.getTimeLeft(),Base.Player.iCash) === true;
 +            }
 +         }
 +         catch(e:Error)
@@ -527,7 +737,7 @@
 +            {
 +               var _temp_1:* = param1.currentTarget;
 +               var _loc4_:* = _temp_1.getBounds(_temp_1.stage);
-+               _loc3_ = ExternalInterface.call("SE_APP.speedUp","rider","",_loc4_.x,_loc4_.y,_loc4_.width,_loc4_.height,this.cashRider) === true;
++               _loc3_ = ExternalInterface.call("SE_APP.speedUp","rider","",_loc4_.x,_loc4_.y,_loc4_.width,_loc4_.height,this.cashRider,this.getTimeLeft(),Base.Player.iCash) === true;
 +            }
 +         }
 +         catch(e:Error)
@@ -541,3 +751,53 @@
           var _loc2_:int = 0;
           if(Base.Player.canAfford(this.cashRider,CostType.CASH))
           {
+--- fixed/core/isoengine/IsoElement.as
++++ wide/core/isoengine/IsoElement.as
+@@ -1239,6 +1239,22 @@
+          }
+          this.ghostBuilding.scaleX = 1;
+          this.ghostBuilding.scaleY = 1;
++         if(!(this is IsoUnit))
++         {
++            if(this.ghostBuilding.totalFrames == 1)
++            {
++               if(this.buildingReference.building.max_frame > 1)
++               {
++                  if(this.buildingReference.frame % 2 == 1)
++                  {
++                     var _temp_6:* = this.ghostBuilding;
++                     var _loc5_:* = _temp_6.getBounds(_temp_6);
++                     this.ghostBuilding.scaleX = -1;
++                     this.ghostBuilding.x = this.ghostBuilding.x + _loc5_.x * 2 + _loc5_.width;
++                  }
++               }
++            }
++         }
+          this.ghostBuilding.mouseEnabled = false;
+          this.ghostBuilding.mouseChildren = true;
+          if(this.buildingReference.building.category_id == Constants.CAT_TERRAIN)
+@@ -2220,6 +2236,24 @@
+          if(this.ghostBuilding.getChildAt(0) is MovieClip)
+          {
+             this.ghostBuilding.getChildAt(0).gotoAndStop(1);
++         }
++         if(!(this is IsoUnit))
++         {
++            if(this.ghostBuilding.totalFrames == 1)
++            {
++               if(this.buildingReference.building.max_frame > 1)
++               {
++                  this.ghostBuilding.scaleX = 1;
++                  this.ghostBuilding.x = -(int(this.ghostBuilding.width / 2));
++                  if(this.buildingReference.frame % 2 == 1)
++                  {
++                     var _temp_1:* = this.ghostBuilding;
++                     var _loc1_:* = _temp_1.getBounds(_temp_1);
++                     this.ghostBuilding.scaleX = -1;
++                     this.ghostBuilding.x = this.ghostBuilding.x + _loc1_.x * 2 + _loc1_.width;
++                  }
++               }
++            }
+          }
+       }
+       

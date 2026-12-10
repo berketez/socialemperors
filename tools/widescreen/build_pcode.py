@@ -776,7 +776,7 @@ def sl(n): return f"setlocal{n}" if n <= 3 else f"setlocal {n}"
 P_ = lambda n: f'QName(PackageNamespace(""),"{n}")'
 BQM = 'QName(PackageNamespace("managers"),"BuildingQueueManager")'
 
-def speedup_hook(name, kind, ref_code, price_code):
+def speedup_hook(name, kind, ref_code, price_code, remaining_code):
     t = rd(name)
     n = int(re.search(r"localcount (\d+)", t).group(1))
     m = int(re.search(r"maxstack (\d+)", t).group(1))
@@ -806,7 +806,10 @@ Lsu_try:
          getproperty {P_("width")}
          {gl(R)}
          getproperty {P_("height")}
-{price_code}         callproperty {P_("call")}, 8
+{price_code}{remaining_code}         getlex QName(PackageNamespace("core"),"Base")
+         getproperty {P_("Player")}
+         getproperty {P_("iCash")}
+         callproperty {P_("call")}, 10
          pushtrue
          strictequals
          {sl(H)}
@@ -858,6 +861,12 @@ speedup_hook("PopupSoulMixer.onBtnSpeedUp", "queue", bq_of(SOUL), f"""         g
          pushshort 3600
          divide
          callproperty {P_("ceil")}, 1
+""", f"""         getlex {BQM}
+         getproperty {P_("me")}
+         getlocal0
+         getproperty {SOUL}
+         callproperty {P_("getData")}, 1
+         getproperty {P_("processingUnitTimeRemaining")}
 """)
 # 2) EP_SelfBarracksBuilding.speedUp: price = BuildingQueueData.speedUp's charge,
 #    ceil(remainingSeconds / 3600) * Config.COST_SPEED_UP_UNIT_QUEUE
@@ -875,20 +884,182 @@ speedup_hook("EP_SelfBarracksBuilding.speedUp", "queue", bq_of(BARR), f"""      
          getlex QName(PackageNamespace("core"),"Config")
          getproperty {P_("COST_SPEED_UP_UNIT_QUEUE")}
          multiply
+""", f"""         getlex {BQM}
+         getproperty {P_("me")}
+         getlocal0
+         getproperty {BARR}
+         callproperty {P_("getData")}, 1
+         getproperty {P_("remainingSeconds")}
 """)
 # 3) PopupDragons.clickGetnow: price = getCash()
 speedup_hook("PopupDragons.clickGetnow", "dragonNest", NOREF, """         getlocal0
          callproperty QName(PrivateNamespace("*","14"),"getCash"), 0
+""", """         getlocal0
+         callproperty QName(PrivateNamespace("*","14"),"getTimeLeft"), 0
 """)
 # 4) PopupMonstersNest.clickGetnow: price = getCash()
 speedup_hook("PopupMonstersNest.clickGetnow", "monsterNest", NOREF, """         getlocal0
          callproperty QName(PrivateNamespace("*","31"),"getCash"), 0
+""", """         getlocal0
+         callproperty QName(PrivateNamespace("*","31"),"getTimeLeft"), 0
 """)
 # 5) PopupDragonRiderTraining.clickGetNow (timer.getnowButton; onFastTrainClick untouched): price = cashRider
 speedup_hook("PopupDragonRiderTraining.clickGetNow", "rider", NOREF, """         getlocal0
          getproperty QName(PrivateNamespace("*","96"),"cashRider")
+""", """         getlocal0
+         callproperty QName(PrivateNamespace("*","96"),"getTimeLeft"), 0
 """)
 # 6) PopupBahamutSupremeInvocationTemple: no in-game cash speed-up button (its static clickGetnow is only
 #    wired to the admin panel's "FF Timer Bahamut") -> not hooked.
+
+
+# ---------------------------------------------------------------- rotate fix (lead request)
+# Barracks I (infanteria1.swf): the exported class "infanteria1" has ONE frame; the mirrored orientation
+# exists only on the SWF's main timeline (frame 2: scaleX -1, tx + bitmap width), which the game never
+# instantiates. gotoAndStop(2) on the class is a no-op (in Flash too). Fix: when the building's sheet has a
+# single frame but the item allows 2 orientations, mirror it in code exactly like the asset's own frame 2:
+# scaleX = -1 and x moved by 2*bounds.x + bounds.width (same box). Buildings whose class has 2 frames
+# (882 of 891 local max_frame-2 sprites) are untouched.
+NSI = re.search(r'Multiname\("scaleX",(\[[^\]]*\])\)', rd("IsoElement.setGraphic")).group(1)
+MI = lambda n: f'Multiname("{n}",{NSI})'
+ISOUNIT = 'QName(PackageNamespace("core.isoengine"),"IsoUnit")'
+
+def mirror_block(reg, label, reset):
+    g = f"""         getlocal0
+         getproperty {P_("ghostBuilding")}
+"""
+    reset_code = (g + f"""         pushbyte 1
+         setproperty {MI("scaleX")}
+""" + g + g + f"""         getproperty {MI("width")}
+         pushbyte 2
+         divide
+         convert_i
+         negate
+         setproperty {MI("x")}
+""") if reset else ""
+    return f"""         getlocal0
+         getlex {ISOUNIT}
+         istypelate
+         iftrue {label}
+""" + g + f"""         getproperty {MI("totalFrames")}
+         pushbyte 1
+         ifne {label}
+         getlocal0
+         getproperty {P_("buildingReference")}
+         getproperty {P_("building")}
+         getproperty {P_("max_frame")}
+         pushbyte 1
+         ifngt {label}
+""" + reset_code + f"""         getlocal0
+         getproperty {P_("buildingReference")}
+         getproperty {P_("frame")}
+         pushbyte 2
+         modulo
+         pushbyte 1
+         ifne {label}
+""" + g + f"""         dup
+         callproperty {MI("getBounds")}, 1
+         {sl(reg)}
+""" + g + f"""         pushbyte -1
+         setproperty {MI("scaleX")}
+""" + g + g + f"""         getproperty {MI("x")}
+         {gl(reg)}
+         getproperty {MI("x")}
+         pushbyte 2
+         multiply
+         add
+         {gl(reg)}
+         getproperty {MI("width")}
+         add
+         setproperty {MI("x")}
+{label}:
+"""
+
+# setGraphic (first draw, saved orientation): after "ghostBuilding.scaleX = 1; scaleY = 1"
+t = rd("IsoElement.setGraphic")
+lc = int(re.search(r"localcount (\d+)", t).group(1))
+t = t.replace(f"localcount {lc}", f"localcount {lc + 1}", 1)
+ms = int(re.search(r"maxstack (\d+)", t).group(1))
+t = t.replace(f"maxstack {ms}", f"maxstack {max(ms, 8)}", 1)
+a = f"""         getlocal0
+         getproperty QName(PackageNamespace(""),"ghostBuilding")
+         pushbyte 1
+         setproperty {MI("scaleY")}
+"""
+t = sub1(t, a, a + mirror_block(lc, "Lmirror_sg", reset=False))
+wr("IsoElement.setGraphic", t)
+
+# changeDirection (rotate button): after the original gotoAndStop calls, reset then mirror when needed
+t = rd("IsoElement.changeDirection")
+lc = int(re.search(r"localcount (\d+)", t).group(1))
+t = t.replace(f"localcount {lc}", f"localcount {lc + 1}", 1)
+ms = int(re.search(r"maxstack (\d+)", t).group(1))
+t = t.replace(f"maxstack {ms}", f"maxstack {max(ms, 8)}", 1)
+t = sub1(t, """ofs00bd:
+         returnvoid
+""", """ofs00bd:
+""" + mirror_block(lc, "Lmirror_cd", reset=True) + """         returnvoid
+""")
+wr("IsoElement.changeDirection", t)
+
+
+# ---------------------------------------------------------------- seSpeedUp callback (lead request)
+# ExternalInterface.addCallback("seSpeedUp", fn), fn(kind, ref, seconds, cost):String. Source:
+# speedup_src/GameMode.as (scratch class, compiled once by JPEXS -> speedup_src/seSpeedUp.compiled.pcode).
+# The body is transplanted into GuiManager.setToFullScreen(...rest) (empty, never called in the game);
+# "SEP_*" dynamic accesses become the real private fields (same ABC, so the private namespaces resolve).
+SEP = {
+    "SEP_autoAddUnit": 'QName(PrivateNamespace("*","212"),"_autoAddUnit")',
+    "SEP_nextSpawnTimestamp": 'QName(PrivateNamespace("*","212"),"_nextSpawnTimestamp")',
+    "SEP_mnTime": 'QName(PrivateNamespace("*","31"),"_time")',
+}
+src = open(os.path.join(WS, "speedup_src/seSpeedUp.compiled.pcode"), encoding="utf-8").read()
+out, pend = [], []
+for line in src.split("\n"):
+    m = re.match(r'\s*pushstring "(SEP_\w+)"\s*$', line)
+    if m:
+        pend.append(m.group(1)); continue
+    m = re.match(r'(\s*)(get|set)property MultinameL\(\[.*\]\)\s*$', line)
+    if m and pend:
+        out.append(f"{m.group(1)}{m.group(2)}property {SEP[pend.pop()]}"); continue
+    out.append(line)
+assert not pend
+t = "\n".join(out)
+t = sub1(t, 'name "core.constants:GameMode/seSpeedUp"', "name null")
+init = int(re.search(r"initscopedepth (\d+)", t).group(1)); mx = int(re.search(r"maxscopedepth (\d+)", t).group(1))
+t = t.replace(f"initscopedepth {init}", "initscopedepth 11", 1).replace(f"maxscopedepth {mx}", f"maxscopedepth {11 + mx - init}", 1)
+assert "SEP_" not in t
+wr("GuiManager.setToFullScreen", t)
+
+# GuiManager ctor: register the callback once (try/catch; failures are ignored)
+t = rd("GuiManager.ctor") if False else open(os.path.join(NEW, "GuiManager.ctor.pcode"), encoding="utf-8").read()
+a = """         getlex QName(PackageNamespace("flash.events"),"Event")
+         getproperty QName(PackageNamespace(""),"RESIZE")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"onFullScreenChange")
+         callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+"""
+t = sub1(t, a, a + f"""Lcb_try:
+         getlex {EI}
+         getproperty QName(PackageNamespace(""),"available")
+         iffalse Lcb_tryend
+         getlex {EI}
+         pushstring "seSpeedUp"
+         getlocal0
+         getproperty QName(PrivateNamespace("*","3"),"setToFullScreen")
+         callpropvoid QName(PackageNamespace(""),"addCallback"), 2
+Lcb_tryend:
+         jump Lcb_after
+Lcb_catch:
+         getlocal0
+         pushscope
+         pop
+Lcb_after:
+""")
+t = sub1(t, """      end ; code
+""", """      end ; code
+      try from Lcb_try to Lcb_tryend target Lcb_catch type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"e") end
+""")
+wr("GuiManager.ctor", t)
 
 print("ok:", sorted(os.listdir(NEW)))

@@ -215,6 +215,22 @@ ofs01a5:
          getlocal0
          getproperty QName(PackageNamespace(""),"onFullScreenChange")
          callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+Lcb_try:
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         getproperty QName(PackageNamespace(""),"available")
+         iffalse Lcb_tryend
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "seSpeedUp"
+         getlocal0
+         getproperty QName(PrivateNamespace("*","3"),"setToFullScreen")
+         callpropvoid QName(PackageNamespace(""),"addCallback"), 2
+Lcb_tryend:
+         jump Lcb_after
+Lcb_catch:
+         getlocal0
+         pushscope
+         pop
+Lcb_after:
          getlocal0
          getlocal1
          initproperty QName(PrivateNamespace("*","3"),"startX")
@@ -242,5 +258,6 @@ ofs01a5:
          callpropvoid QName(PrivateNamespace("*","3"),"_initializeStateMachine"), 0
          returnvoid
       end ; code
+      try from Lcb_try to Lcb_tryend target Lcb_catch type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"e") end
    end ; body
 end ; method

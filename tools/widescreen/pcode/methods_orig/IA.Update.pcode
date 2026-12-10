@@ -1,0 +1,355 @@
+method
+   name "battle:IA/Update"
+   param QName(PackageNamespace(""),"uint")
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 7
+      localcount 13
+      initscopedepth 4
+      maxscopedepth 5
+      
+      code
+         getlocal0
+         pushscope
+         debug 1, "param1", 0, 0
+         debug 1, "_loc2_", 1, 174
+         debug 1, "_loc3_", 2, 165
+         debug 1, "_loc4_", 3, 166
+         debug 1, "_loc5_", 4, 167
+         debug 1, "_loc6_", 5, 168
+         debug 1, "_loc7_", 6, 169
+         debug 1, "_loc8_", 7, 170
+         debug 1, "_loc9_", 8, 171
+         debug 1, "_loc10_", 9, 172
+         debug 1, "_loc11_", 10, 173
+         pushnull
+         coerce QName(PackageNamespace(""),"Object")
+         setlocal3
+         pushnull
+         coerce QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         setlocal 4
+         pushnull
+         coerce QName(PackageNamespace(""),"Object")
+         setlocal 5
+         pushbyte 0
+         convert_i
+         setlocal 6
+         pushnull
+         coerce QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
+         setlocal 7
+         pushnull
+         coerce QName(PackageNamespace(""),"Array")
+         setlocal 8
+         pushbyte 0
+         convert_i
+         setlocal 9
+         pushbyte 0
+         convert_i
+         setlocal 10
+         pushbyte 0
+         convert_i
+         setlocal 11
+         pushtrue
+         convert_b
+         setlocal2
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"iID")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_TROLL_DRUMMER")
+         ifne ofs00bb
+         findpropstrict QName(PackageNamespace("core"),"MagicParticle")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         getlex QName(PackageNamespace("core"),"MagicParticle")
+         getproperty QName(PackageNamespace(""),"MAGIC_TYPE_AURA_DRUMMER")
+         pushbyte 10
+         pushbyte 0
+         constructprop QName(PackageNamespace("core"),"MagicParticle"), 6
+         pop
+ofs00bb:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"bMoving")
+         not
+         dup
+         iffalse ofs00d1
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"bAttacking")
+         not
+ofs00d1:
+         iffalse ofs00da
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"idle"), 0
+ofs00da:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"ciaCollectiveIA")
+         pushnull
+         ifeq ofs00f2
+         getlocal0
+         getproperty QName(PackageNamespace(""),"ciaCollectiveIA")
+         getlocal1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         callproperty QName(PackageNamespace(""),"update"), 2
+         convert_b
+         setlocal2
+ofs00f2:
+         getlocal2
+         iffalse ofs0305
+         jump ofs01f1
+ofs00fb:
+         label
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"iOriginTx")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         subtract
+         callproperty QName(PackageNamespace(""),"abs"), 1
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"iOriginTy")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         subtract
+         callproperty QName(PackageNamespace(""),"abs"), 1
+         add
+         convert_i
+         setlocal 6
+         getlocal 6
+         pushbyte 20
+         ifngt ofs015b
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         pushnull
+         setproperty QName(PackageNamespace(""),"TargetElement")
+         getlocal0
+         getlex QName(PackageNamespace("battle"),"IA")
+         getproperty QName(PackageNamespace(""),"STATE_FORCE_MOVE")
+         setproperty QName(PackageNamespace(""),"iState")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"iOriginTx")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"iOriginTy")
+         callpropvoid QName(PackageNamespace(""),"IA_Move"), 2
+ofs015b:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"ciaCollectiveIA")
+         pushnull
+         equals
+         not
+         dup
+         iffalse ofs0170
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"ciaCollectiveIA")
+         getlex QName(PackageNamespace("battle.collectiveai"),"CollectiveIA")
+         istypelate
+ofs0170:
+         dup
+         iffalse ofs017e
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         pushnull
+         equals
+ofs017e:
+         iffalse ofs018e
+         getlocal0
+         getproperty QName(PackageNamespace(""),"ciaCollectiveIA")
+         getlex QName(PackageNamespace("battle.collectiveai"),"CollectiveIA")
+         astypelate
+         pushnull
+         setproperty QName(PackageNamespace(""),"siegeMenace")
+ofs018e:
+         label
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         pushnull
+         equals
+         dup
+         iffalse ofs01a9
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iState")
+         getlex QName(PackageNamespace("battle"),"IA")
+         getproperty QName(PackageNamespace(""),"STATE_FORCE_MOVE")
+         equals
+         not
+ofs01a9:
+         iffalse ofs01e7
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iAggroRange")
+         callpropvoid QName(PackageNamespace(""),"acquireNewTarget"), 3
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         pushnull
+         ifeq ofs01e7
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoFightingElement"), 1
+         callpropvoid QName(PackageNamespace(""),"IA_Attack"), 1
+ofs01e7:
+         jump ofs0254
+ofs01eb:
+         label
+ofs01ec:
+         label
+         jump ofs0254
+ofs01f1:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iCondition")
+         setlocal 12
+         getlex QName(PackageNamespace("battle"),"IA")
+         getproperty QName(PackageNamespace(""),"CONDITION_DEFENSIVE")
+         getlocal 12
+         ifstrictne ofs0209
+         pushbyte 0
+         jump ofs0241
+ofs0209:
+         getlex QName(PackageNamespace("battle"),"IA")
+         getproperty QName(PackageNamespace(""),"CONDITION_AGGRESSIVE")
+         getlocal 12
+         ifstrictne ofs021b
+         pushbyte 1
+         jump ofs0241
+ofs021b:
+         getlex QName(PackageNamespace("battle"),"IA")
+         getproperty QName(PackageNamespace(""),"CONDITION_PASSIVE")
+         getlocal 12
+         ifstrictne ofs022d
+         pushbyte 2
+         jump ofs0241
+ofs022d:
+         getlex QName(PackageNamespace("battle"),"IA")
+         getproperty QName(PackageNamespace(""),"CONDITION_SURVIVE")
+         getlocal 12
+         ifstrictne ofs023f
+         pushbyte 3
+         jump ofs0241
+ofs023f:
+         pushbyte -1
+ofs0241:
+         kill 12
+         lookupswitch ofs01ec, [ofs00fb, ofs018e, ofs01eb, ofs01eb]
+ofs0254:
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         callpropvoid QName(ProtectedNamespace("battle:IA"),"checkAnimalBehaviour"), 1
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         callpropvoid QName(ProtectedNamespace("battle:IA"),"checkHealerBehaviour"), 1
+         jump ofs02e1
+ofs026c:
+         label
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"bMoving")
+         pushfalse
+         ifne ofs02dc
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iCurrentPatrolIndex")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"arPatrolRoute")
+         getproperty QName(PackageNamespace(""),"length")
+         modulo
+         setproperty QName(PackageNamespace(""),"iCurrentPatrolIndex")
+         findpropstrict QName(PackageNamespace(""),"int")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"arPatrolRoute")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iCurrentPatrolIndex")
+         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageInternalNs("battle"),PackageNamespace("core"),PackageNamespace("core.isoengine"),PackageNamespace("core.statics"),PrivateNamespace("battle:IA"),ProtectedNamespace("battle:IA"),StaticProtectedNs("battle:IA"),PrivateNamespace("IA.as$102")])
+         getproperty Multiname("x",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageInternalNs("battle"),PackageNamespace("core"),PackageNamespace("core.isoengine"),PackageNamespace("core.statics"),PrivateNamespace("battle:IA"),ProtectedNamespace("battle:IA"),StaticProtectedNs("battle:IA"),PrivateNamespace("IA.as$102")])
+         callproperty QName(PackageNamespace(""),"int"), 1
+         convert_i
+         setlocal 10
+         findpropstrict QName(PackageNamespace(""),"int")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"arPatrolRoute")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iCurrentPatrolIndex")
+         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageInternalNs("battle"),PackageNamespace("core"),PackageNamespace("core.isoengine"),PackageNamespace("core.statics"),PrivateNamespace("battle:IA"),ProtectedNamespace("battle:IA"),StaticProtectedNs("battle:IA"),PrivateNamespace("IA.as$102")])
+         getproperty Multiname("y",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageInternalNs("battle"),PackageNamespace("core"),PackageNamespace("core.isoengine"),PackageNamespace("core.statics"),PrivateNamespace("battle:IA"),ProtectedNamespace("battle:IA"),StaticProtectedNs("battle:IA"),PrivateNamespace("IA.as$102")])
+         callproperty QName(PackageNamespace(""),"int"), 1
+         convert_i
+         setlocal 11
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getlocal 10
+         getlocal 11
+         callproperty QName(PackageNamespace(""),"encontrarTileProximaLibre"), 2
+         coerce QName(PackageNamespace(""),"Object")
+         setlocal 5
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getlocal 5
+         getproperty Multiname("tx",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageInternalNs("battle"),PackageNamespace("core"),PackageNamespace("core.isoengine"),PackageNamespace("core.statics"),PrivateNamespace("battle:IA"),ProtectedNamespace("battle:IA"),StaticProtectedNs("battle:IA"),PrivateNamespace("IA.as$102")])
+         getlocal 5
+         getproperty Multiname("ty",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageInternalNs("battle"),PackageNamespace("core"),PackageNamespace("core.isoengine"),PackageNamespace("core.statics"),PrivateNamespace("battle:IA"),ProtectedNamespace("battle:IA"),StaticProtectedNs("battle:IA"),PrivateNamespace("IA.as$102")])
+         callpropvoid QName(PackageNamespace(""),"IA_Move"), 2
+ofs02dc:
+         label
+         jump ofs0305
+ofs02e1:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iState")
+         setlocal 12
+         getlex QName(PackageNamespace("battle"),"IA")
+         getproperty QName(PackageNamespace(""),"STATE_PATROL")
+         getlocal 12
+         ifstrictne ofs02f9
+         pushbyte 0
+         jump ofs02fb
+ofs02f9:
+         pushbyte -1
+ofs02fb:
+         kill 12
+         lookupswitch ofs02dc, [ofs026c]
+ofs0305:
+         returnvoid
+      end ; code
+   end ; body
+end ; method
