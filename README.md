@@ -3,6 +3,26 @@
 The Social Empires preservation project by the Social Emperors team.
 This project is dedicated to preserving this Flash game so that it's not lost to time.
 
+> **About this fork (`berketez/socialemperors`, branch `mac`)**
+>
+> This fork adds a macOS app and some gameplay work on top of the `nerroth-rewrite` branch.
+> It is not part of the upstream project and the Social Emperors team does not support it: please report problems with it here, not on their Discord.
+>
+> - **macOS app** (`macos/`): a double-click app (Swift + WebKit + Ruffle 0.8.0 with a bundled Python server). Saves go to `~/Library/Application Support/SocialEmpires`. Build with `macos/build.sh`, install with `macos/install.sh`; details in `macos/README.md` (Turkish).
+> - **Widescreen 1.4.07 client** (`SocialEmpires1.4.07sec_wide.swf`): the game uses the whole window, in the game's own full-screen layout. `tools/widescreen/` shows how it was made.
+> - **Gameplay**
+>   - Tournaments in the arena against bot empires.
+>   - 60 bot empires for PvP.
+>   - A cheat panel for local single player.
+>   - The game's own "finish now" buttons offer a paid speed-up of 1/4/8/24 hours.
+>   - A "skip tutorial" option.
+>   - Timers keep running while the app is closed.
+> - **Fixes**
+>   - 89 game texts that showed as `[id]-KEY` placeholders now have English text.
+>   - Survival map 2 is restored: it had been overwritten by a copy of map 1 in `d59ae7e9fa` / `8687eded47`.
+> - Three commits from KamelK31's PR #48 are included, with his authorship: safe saves, desync fixes, and optional no-regeneration.
+> - Made by Berke Tezgöçen with Claude (AI). Licensed GPL-3.0, like the upstream project.
+
 [![Downloads](https://img.shields.io/github/downloads/AcidCaos/socialemperors/total?label=downloads%40all)](../../releases/latest)
 [![Discord](https://img.shields.io/discord/984545703558783016?logo=discord&label=Discord&color=blue)](https://discord.gg/zW5gSbQJBw)
 
