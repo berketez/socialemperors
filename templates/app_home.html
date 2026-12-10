@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+	<meta charset="utf-8"/>
+	<title>Social Empires</title>
+	<link rel="icon" type="image/png" href="/img/icon.gif"/>
+	{% include 'app_panel_style.html' %}
+</head>
+<body>
+	{% include 'app_scene.html' %}
+
+	<main id="front">
+		<div id="logo-wrap"><img id="logo" src="/img/logo.png" alt="Social Empires"><span id="logo-shine"></span></div>
+
+		<section class="panel enter">
+			{% if saves_info %}
+			<div class="ribbon"><span>İmparatorluğunu Seç</span></div>
+			<form method="post" id="play-form">
+				<input type="hidden" name="USERID" id="f-userid">
+				<input type="hidden" name="RUNNER" value="RUFFLE">
+				<input type="hidden" name="GAMEVERSION" id="f-version" value="SocialEmpires1.4.07sec_wide.swf">
+				<ul class="saves">
+					{% for s in saves_info %}
+					<li>
+						<button type="submit" class="save" data-userid="{{ s.userid }}" title="{{ s.name }} imparatorluğuna gir">
+							<img class="avatar" src="{{ s.pic }}" alt="">
+							<span class="who">
+								<b>{{ s.name }}</b>
+								<small>Seviye {{ s.level }} · {{ "{:,}".format(s.xp).replace(",", ".") }} XP</small>
+							</span>
+							<span class="btn btn-green small">Oyna ▶</span>
+						</button>
+					</li>
+					{% endfor %}
+				</ul>
+			</form>
+			<a class="btn btn-orange wide" href="/reg">＋ Yeni İmparatorluk Kur</a>
+			{% else %}
+			<div class="ribbon"><span>Hoş Geldin, İmparator!</span></div>
+			<p class="lead">Henüz bir imparatorluğun yok. Adını koy, avatarını seç; Arthur seni bekliyor.</p>
+			<a class="btn btn-green wide big" href="/reg">İmparatorluğunu Kur ▶</a>
+			{% endif %}
+
+			<details class="advanced">
+				<summary>Gelişmiş</summary>
+				<label>Oyun sürümü
+					<select id="version-select">
+						<option value="SocialEmpires1.4.07sec_wide.swf" selected>1.4.07 geniş ekran (en son, önerilen)</option>
+						<option value="SocialEmpires1.4.07sec_fixed.swf">1.4.07 klasik (760×600 kutu)</option>
+						<option value="SocialEmpires0926bsec.swf">0.9.26b (eski, Troll görevleri)</option>
+					</select>
+				</label>
+			</details>
+		</section>
+	</main>
+
+	<footer id="credits">
+		Social Empires © 2011–2019 Social Point · Koruma projesi: Social Emperors ekibi (AcidCaos, Nerroth ve katkıda bulunanlar)
+		<br><b>Mac sürümü: Berke Tezgöçen &amp; Claude</b> · <span class="ver">{{ version }}</span>
+	</footer>
+
+	<script>
+	(function () {
+		"use strict";
+		var form = document.getElementById("play-form");
+		var vsel = document.getElementById("version-select");
+		var vfield = document.getElementById("f-version");
+		try {
+			// "-2": since 1.2.2 the widescreen client is the default; a choice stored for the 760x600 one is not carried over
+			var saved = localStorage.getItem("se-game-version-2");
+			if (saved && vsel) vsel.value = saved;
+		} catch (e) {}
+		if (vsel && vfield) {
+			vfield.value = vsel.value;
+			vsel.addEventListener("change", function () {
+				vfield.value = vsel.value;
+				try { localStorage.setItem("se-game-version-2", vsel.value); } catch (e) {}
+			});
+		}
+		if (form) {
+			form.addEventListener("click", function (ev) {
+				var b = ev.target.closest("button.save");
+				if (!b) return;
+				document.getElementById("f-userid").value = b.getAttribute("data-userid");
+				document.body.classList.add("leaving");
+			});
+		}
+	})();
+	</script>
+</body>
+</html>

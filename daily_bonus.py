@@ -1,4 +1,5 @@
 import logging
+import time
 
 from get_game_config import get_daily_bonus
 from engine import timestamp_now, give_resource_type, DAILY_BONUS_REPEATABLE
@@ -19,7 +20,9 @@ def daily_bonus_process(player, ts_now):
 	if days_passed > 0:
 		advance_daily_bonus(privateState, days_passed)
 	else:
-		#log.info("Daily login bonus already given")
+		# same day and today's reward already given: no popup (saves from before the fix kept the flag on)
+		if privateState.get("lastDayRewarded") == privateState.get("numDayLogged"):
+			privateState["showDailyBonus"] = 0
 		return
 
 	#log.info("Daily login bonus should be shown soon")
@@ -62,20 +65,23 @@ def claim_daily_bonus(player, ts_now):
 	_advance_next_day(player, ts_now)
 	return True
 
-def _check_login_ts(last, now):
-	day_last = last // 86400
-	day_now = now // 86400
+def _local_day(ts):
+	"Day number counted from local midnight on this Mac (UTC days changed at 03:00 in Türkiye)."
+	return (int(ts) + time.localtime(int(ts)).tm_gmtoff) // 86400
 
-	return day_now - day_last
+def _check_login_ts(last, now):
+	return _local_day(now) - _local_day(last)
 
 def _advance_next_day(player, ts_now):
 	privateState = player["privateState"]
 	privateState["lastDayRewarded"] = privateState["numDayLogged"]
 	privateState["nextDayReward"] = privateState["lastDayRewarded"] + 1
 	privateState["_tsNewDailyBonus"] = ts_now
+	# today's reward is given: don't show the popup again on every reload today
+	# (daily_bonus_process -> advance_daily_bonus turns it back on the next day)
+	privateState["showDailyBonus"] = 0
 	if privateState["nextDayReward"] >= 6:
 		privateState["nextDayReward"] = 5
-		privateState["showDailyBonus"] = 0
 
 def _give_daily_reward(player, ts_now, reward):
 	# no other town_ids are allowed

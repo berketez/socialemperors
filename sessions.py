@@ -30,7 +30,8 @@ save_lock = threading.RLock()
 
 BACKUPS_DIR = os.path.join(SAVES_DIR, "backups")
 BACKUP_EVERY_SECONDS = 10 * 60  # one dated backup per player at most every 10 minutes
-BACKUPS_TO_KEEP = 30            # older dated backups are deleted
+BACKUPS_TO_KEEP = 30            # older dated backups are deleted...
+BACKUP_DAYS_TO_KEEP = 14        # ...except the first backup of each of the last 14 days
 
 __villages = {}  # ALL static neighbors (excluding friend/ and enemy/)
 __saves = {}  # ALL saved villages
@@ -75,7 +76,8 @@ for uid in arthur_ids:
 __unit_pack_state = {}
 
 __initial_village = json.load(open(os.path.join(VILLAGES_DIR, "initial.json")))
-# __initial_village1407 = json.load(open(os.path.join(VILLAGES_DIR, "initial1407.json")))
+# post-tutorial village of the 1.4.07 client ("Öğreticiyi atla" on the new empire page)
+__initial_village1407 = json.load(open(os.path.join(VILLAGES_DIR, "initial1407.json")))
 
 __assign_avatars = get_server_config()["misc"]["assign_random_avatars"]
 
@@ -102,10 +104,31 @@ def load_saved_villages():
 	load_static_villages(True)
 	copy_static_friends()
 	load_friends(True)
+	copy_static_enemies()
 	load_enemies(True)
 
 	pvp_pool_size = len(__pvp_pool)
 	log.info(f" [*] PVP pool size: {pvp_pool_size}")
+
+def copy_static_enemies():
+	# Bot empires for PVP (villages/enemy_static, made by tools/make_bots.py) -> <data dir>/enemy.
+	# Copied only once: after that the copy in enemy/ keeps its own PVP state (shields, stolen resources).
+	src_dir = os.path.join(VILLAGES_DIR, "enemy_static")
+	if not os.path.isdir(src_dir):
+		return
+	if not os.path.exists(ENEMIES_DIR):
+		os.mkdir(ENEMIES_DIR)
+	copied = 0
+	for file in os.listdir(src_dir):
+		if not file.endswith(".json"):
+			continue
+		dest = os.path.join(ENEMIES_DIR, file)
+		if os.path.exists(dest):
+			continue
+		shutil.copy(os.path.join(src_dir, file), dest)
+		copied += 1
+	if copied:
+		log.info(f" * Bot empires copied to enemy/: {copied}")
 
 def check_saves():
 	if not os.path.exists(SAVES_DIR):
@@ -177,9 +200,12 @@ def load_saves(add_to_pvp = False):
 		show_player_info(save, "Player")
 		USERID = save["playerInfo"]["pid"]
 		__saves[str(USERID)] = save
+		# Migrate BEFORE the PVP pool: pvp_pool_add() reads shieldEndTime and the level and, if one is missing,
+		# forces the "very old save" migration (every map item timestamp reset to now, graveyard wiped, level
+		# mana given again), although the normal migration just adds the missing field.
+		modified = migrate_loaded_save(save) # check save version for migration
 		if add_to_pvp:
 			pvp_pool_add(USERID, save, SESSION_SAVE, 0)
-		modified = migrate_loaded_save(save) # check save version for migration
 		if __assign_avatars:
 			assign_random_avatar(save)
 		if modified or restored:
@@ -304,7 +330,8 @@ def new_village(username, skip_tutorial = False, draggy = None, avatar = ""):
 	# Copy init
 	village = None
 
-	village = copy.deepcopy(__initial_village)
+	# "Öğreticiyi atla": the 1.4.07 post-tutorial village instead of the tutorial start
+	village = copy.deepcopy(__initial_village1407 if skip_tutorial else __initial_village)
 
 	# if skip_tutorial:
 	# 	village = copy.deepcopy(__initial_village1407)
@@ -380,7 +407,7 @@ def pvp_pool_add(userid, village, session_type, town_id = 0):
 
 		__pvp_data[userid] = pvp_data(village, session_type, town_id)
 
-	if "userid" not in __pvp_pool:
+	if userid not in __pvp_pool:	# was the literal "userid": every call appended a duplicate
 		__pvp_pool.append(userid)
 
 # modifies stored PVP data for player
@@ -706,6 +733,10 @@ def all_userid():
 	return list(__villages.keys()) + list(__saves.keys())
 
 def save_info(USERID, is_login = False):
+	with save_lock:	# migrate_loaded_save changes the live save: not at the same time as a command packet
+		return _save_info(USERID, is_login)
+
+def _save_info(USERID, is_login = False):
 	save = __saves[USERID]
 	migrate_loaded_save(save)
 	default_map = int(save["playerInfo"]["default_map"])
@@ -733,14 +764,21 @@ def all_saves_info():
 
 def pvp_get_ranks():
 	ranks = []
-	for userid in all_saves_userid():
-		info = session(userid)["playerInfo"]
+	infos = [session(userid)["playerInfo"] for userid in all_saves_userid()]
+	# bot empires in enemy/ (tools/make_bots.py) also show up, so the leaderboard isn't empty in single player
+	for userid, data in list(__pvp_data.items()):
+		if data["type"] != SESSION_ENEMY:
+			continue
+		enemy = get_enemy_save(userid)
+		if enemy and "playerInfo" in enemy:
+			infos.append(enemy["playerInfo"])
+	for info in infos:
 		ranks.append({
-			"img": info["pic"] if info["pic"] != "" else "/img/profile/default.jpg",
-			"name": info["name"],
-			"honor": info["honor_points"],
-			"w": info["attacks_won"],
-			"l": info["attacks_lost"]
+			"img": info.get("pic") or "/img/profile/default.jpg",
+			"name": info.get("name", "?"),
+			"honor": info.get("honor_points", 0),
+			"w": info.get("attacks_won", 0),
+			"l": info.get("attacks_lost", 0)
 		})
 
 	ranks.sort(key=lambda x: x["honor"], reverse=True)
@@ -922,7 +960,14 @@ def backup_session(USERID: str, force: bool = False):
 		name = time.strftime("%Y%m%d-%H%M%S") + ".save.json"
 		shutil.copy2(source, os.path.join(backup_dir, name))
 		backups.append(name)
-		for old in sorted(set(backups))[:-BACKUPS_TO_KEEP]:
+		names = sorted(set(backups))
+		# 30 backups x 10 minutes = only ~5 hours of play: also keep one per day, so a change noticed
+		# the next day (a wrong cheat, a bug) can still be undone
+		first_of_day = {}
+		for b in names:
+			first_of_day.setdefault(b[:8], b)	# names start with YYYYMMDD
+		keep = set(names[-BACKUPS_TO_KEEP:]) | set(sorted(first_of_day.values())[-BACKUP_DAYS_TO_KEEP:])
+		for old in [b for b in names if b not in keep]:
 			try:
 				os.remove(os.path.join(backup_dir, old))
 			except OSError:

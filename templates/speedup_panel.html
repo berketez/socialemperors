@@ -1,0 +1,214 @@
+{# "Hızlandır" window for the macOS app (Berke 2026-12-10: "4 saat hızlandır para, 8 saat 2 katı para", and the choice
+   belongs in the screen that waits). The game's own "finish now / get now" buttons (Soul Mixer, barracks, dragon and
+   monster nest, dragon rider) call SE_APP.speedUp(kind, ref, x, y, w, h, price) in the widescreen
+   client; app_play.html then calls SE_SPEEDUP.openFor(kind, ref, price) and this window offers 1/4/8/24 hours or
+   "finish now" for that timer. PAID with the player's own cash at the game's rate (cheats.py /cheat/api/speedup);
+   "finish now" never costs more than the game's button asked. The client keeps its timers in memory, so the game is
+   saved and reloaded after a speed-up. Every number shown comes from the save. SE_SPEEDUP.open() lists all timers. #}
+<style>
+	#se-speed { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center;
+		background: rgba(0,0,0,.55); }
+	#se-speed.open { display: flex; }
+	#se-speed .card { position: relative; width: min(560px, 94vw); max-height: 84vh; display: flex; flex-direction: column;
+		padding: 40px 22px 18px; box-sizing: border-box; border-radius: 18px;
+		background: radial-gradient(ellipse at 50% 30%, #fff6d4 0%, #f6e3a6 55%, #ead08a 100%); color: #3a2410;
+		border: 9px solid #8a5526; box-shadow: inset 0 0 0 3px #c88d43, 0 0 0 3px #5b3416, 0 18px 40px rgba(0,0,0,.5);
+		font-family: -apple-system, "Helvetica Neue", sans-serif; }
+	#se-speed .ribbon { position: absolute; left: 50%; top: -24px; transform: translateX(-50%); white-space: nowrap;
+		padding: 7px 30px 9px; border-radius: 12px; background: linear-gradient(#c27a35, #8a4e1c); border: 3px solid #5b3416;
+		font: 21px "Arial Rounded MT Bold", -apple-system, sans-serif; color: #fff;
+		text-shadow: 0 2px 0 #4a2508, 2px 0 0 #4a2508, -2px 0 0 #4a2508, 0 -2px 0 #4a2508; }
+	#se-speed .info { text-align: center; font-size: 14px; margin: 0 0 10px; }
+	#se-speed .list { overflow-y: auto; padding: 2px; }
+	#se-speed .q { background: rgba(255,255,255,.55); border: 2px solid #c88d43; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+	#se-speed .q h3 { margin: 0 0 2px; font: 16px "Arial Rounded MT Bold", -apple-system, sans-serif; color: #5b3416; }
+	#se-speed .q .left { font-size: 13px; color: #6a4a1c; margin-bottom: 8px; }
+	#se-speed .steps { display: flex; flex-wrap: wrap; gap: 6px; }
+	#se-speed .steps button, #se-speed .foot button { padding: 7px 11px; border-radius: 10px; cursor: pointer; border: 3px solid;
+		font: 14px "Arial Rounded MT Bold", -apple-system, sans-serif; color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.45); }
+	#se-speed .steps button { background: linear-gradient(#7cc8ff, #2a7fd0); border-color: #1d5a96; box-shadow: inset 0 2px 0 rgba(255,255,255,.4), 0 3px 0 #164a7c; }
+	#se-speed .steps button.finish { background: linear-gradient(#9be24a, #3f9a17); border-color: #2c6a0e; box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 3px 0 #1f4f09; }
+	#se-speed .steps button.poor { filter: grayscale(.8); opacity: .65; }
+	#se-speed button:disabled { cursor: default; opacity: .55; }
+	#se-speed .empty { text-align: center; font-size: 14px; padding: 18px 8px; }
+	#se-speed .msg { min-height: 18px; text-align: center; font-size: 13px; margin: 6px 0 0; }
+	#se-speed .msg.err { color: #a31d0b; font-weight: 600; }
+	#se-speed .note { text-align: center; font-size: 12px; color: #7a5520; margin: 6px 0 0; }
+	#se-speed .foot { display: flex; gap: 10px; margin-top: 12px; }
+	#se-speed .foot button { flex: 1; }
+	#se-speed .foot .refresh { background: linear-gradient(#ffd75e, #d39a12); border-color: #8a6205; box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 3px 0 #6a4a03; }
+	#se-speed .foot .close { background: linear-gradient(#ffb648, #c8640f); border-color: #8a3f05; box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 3px 0 #6a3003; }
+	#se-speed-toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 70; display: none;
+		background: #2c4a17; color: #fff3b0; border: 2px solid #9be24a; border-radius: 10px; padding: 8px 16px; font-size: 14px;
+		box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+	#se-speed-toast.on { display: block; }
+</style>
+<div id="se-speed" role="dialog" aria-modal="true" aria-labelledby="se-speed-title">
+	<div class="card">
+		<div class="ribbon" id="se-speed-title">Hızlandır</div>
+		<p class="info" id="se-speed-info">Yükleniyor…</p>
+		<div class="list" id="se-speed-list"></div>
+		<p class="msg" id="se-speed-msg"></p>
+		<p class="note">Hızlandırınca oyun kaydedilir ve yeniden yüklenir.</p>
+		<div class="foot">
+			<button class="refresh" id="se-speed-refresh">Yenile</button>
+			<button class="close" id="se-speed-close">Kapat</button>
+		</div>
+	</div>
+</div>
+<div id="se-speed-toast" role="status"></div>
+<script>
+(function () {
+	"use strict";
+	var MSG_KEY = "se-speedup-msg";
+	var RETRY_MS = 6000;		// the client sends its commands every few seconds: a timer just started may not be saved yet
+	var box = document.getElementById("se-speed");
+	var list = document.getElementById("se-speed-list");
+	var info = document.getElementById("se-speed-info");
+	var msg = document.getElementById("se-speed-msg");
+	var busy = false;
+	var target = null;			// {kind, ref, price} when opened from a game button, null = every timer
+	var retried = false;
+
+	function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+	function duration(s) {
+		var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.ceil(s % 3600 / 60);
+		if (m === 60) { h += 1; m = 0; }
+		var parts = [];
+		if (d) parts.push(d + " gün");
+		if (h) parts.push(h + " sa");
+		if (m && !d) parts.push(m + " dk");
+		return parts.join(" ") || "1 dk";
+	}
+	function say(text, isErr) { msg.textContent = text || ""; msg.className = "msg" + (isErr ? " err" : ""); }
+	function api(method, body) {
+		var opts = { method: method, credentials: "same-origin", headers: {} };
+		if (body) { opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(body); }
+		return fetch("/cheat/api/speedup", opts).then(function (r) {
+			return r.json().catch(function () { return { ok: false, error: "Sunucu cevabı okunamadı." }; });
+		}, function () { return { ok: false, error: "Sunucuya ulaşılamadı." }; });
+	}
+	function finishCost(t) {
+		return target && target.price !== null ? Math.min(t.finish_cost, target.price) : t.finish_cost;
+	}
+
+	function render(j) {
+		list.textContent = "";
+		info.textContent = "Nakit: " + fmt(j.cash) + " · Fiyat: saati " + fmt(j.rate) + " nakit";
+		var rows = j.timers.filter(function (t) {
+			return !target || (t.kind === target.kind && t.ref === target.ref);
+		});
+		if (!rows.length) {
+			if (target && !retried) {		// started a moment ago: ask again once the game has sent it
+				retried = true;
+				info.textContent = "Hazırlanıyor…";
+				setTimeout(load, RETRY_MS);
+				return;
+			}
+			var e = document.createElement("div");
+			e.className = "empty";
+			e.textContent = target
+				? "Bu bekleme bitmiş görünüyor. Bitmediyse birkaç saniye sonra Yenile'ye bas."
+				: "Şu an bekleyen bir şey yok.";
+			list.appendChild(e);
+			return;
+		}
+		rows.forEach(function (t) {
+			var row = document.createElement("div");
+			row.className = "q";
+			var h = document.createElement("h3");
+			h.textContent = t.title + (t.detail ? " — " + t.detail : "");
+			var left = document.createElement("div");
+			left.className = "left";
+			left.textContent = "Kalan süre: " + duration(t.remaining);
+			var steps = document.createElement("div");
+			steps.className = "steps";
+			var finish = finishCost(t);
+			j.steps.forEach(function (hours) {
+				var cost = hours * j.rate;
+				if (hours * 3600 >= t.remaining || cost >= finish) return;	// that is "finish now", never dearer
+				steps.appendChild(stepButton(t, hours, hours + " saat · " + fmt(cost) + " 💵", cost, j.cash));
+			});
+			steps.appendChild(stepButton(t, "finish", "Hemen bitir · " + fmt(finish) + " 💵", finish, j.cash));
+			row.appendChild(h); row.appendChild(left); row.appendChild(steps);
+			list.appendChild(row);
+		});
+	}
+	function stepButton(t, hours, label, cost, cash) {
+		var b = document.createElement("button");
+		b.textContent = label;
+		if (hours === "finish") b.className = "finish";
+		if (cost > cash) { b.className += " poor"; b.title = "Yeterli nakit yok"; }
+		b.onclick = function () { speed(t, hours); };
+		return b;
+	}
+
+	function load() {
+		say("");
+		return api("GET").then(function (j) {
+			if (!j.ok) { info.textContent = ""; say(j.error || "Liste alınamadı.", true); return; }
+			render(j);
+		});
+	}
+	function setBusy(on) {
+		busy = on;
+		Array.prototype.forEach.call(box.querySelectorAll("button"), function (b) { b.disabled = on; });
+	}
+	function speed(t, hours) {
+		if (busy) return;
+		setBusy(true);
+		var app = window.SE_APP;
+		var flush = app && typeof app.flushThen === "function" ? app.flushThen : function (fn) { fn(); };
+		var body = { kind: t.kind, ref: t.ref, hours: hours };
+		if (target && target.price !== null) body.price = target.price;
+		// first the game's last commands reach the server, then the speed-up, then the reload shows it
+		flush(function () {
+			api("POST", body).then(function (j) {
+				if (!j.ok) {
+					if (app && typeof app.hideSaving === "function") app.hideSaving();
+					setBusy(false);
+					say(j.error || "Hızlandırılamadı.", true);
+					load();
+					return;
+				}
+				try { sessionStorage.setItem(MSG_KEY, j.message); } catch (e) {}
+				location.reload();
+			});
+		});
+	}
+	function show(t) {
+		target = t;
+		retried = false;
+		box.classList.add("open");
+		info.textContent = "Yükleniyor…";
+		list.textContent = "";
+		load();
+	}
+	function close() { if (!busy) box.classList.remove("open"); }
+
+	window.SE_SPEEDUP = {
+		open: function () { show(null); },
+		// from a game button: kind queue|dragonNest|monsterNest|rider|temple, ref = bq for a queue, price = the button's
+		openFor: function (kind, ref, price) {
+			show({ kind: String(kind || "queue"), ref: ref == null ? "" : String(ref),
+				price: typeof price === "number" && isFinite(price) && price >= 0 ? Math.ceil(price) : null });
+		},
+		close: close
+	};
+	document.getElementById("se-speed-close").onclick = close;
+	document.getElementById("se-speed-refresh").onclick = function () { if (!busy) { retried = true; load(); } };
+	box.addEventListener("click", function (ev) { if (ev.target === box) close(); });
+
+	// after the reload: say what was done
+	try {
+		var done = sessionStorage.getItem(MSG_KEY);
+		if (done) {
+			sessionStorage.removeItem(MSG_KEY);
+			var toast = document.getElementById("se-speed-toast");
+			toast.textContent = "⏩ " + done;
+			toast.classList.add("on");
+			setTimeout(function () { toast.classList.remove("on"); }, 7000);
+		}
+	} catch (e) {}
+})();
+</script>

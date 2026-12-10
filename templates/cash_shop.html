@@ -1,0 +1,58 @@
+{# "Add Cash" window for the macOS app. On Facebook the client called the page's gotoBuy() and Facebook showed
+   its payment dialog. Here there is deliberately no payment backend and nothing is credited: cash only comes
+   from the cheat panel (Berke's decision, 2026-12-10). external_interface.js -> gotoBuy() -> SE_SHOP.open(). #}
+<style>
+	#se-shop { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center;
+		background: rgba(0,0,0,.55); }
+	#se-shop.open { display: flex; }
+	#se-shop .card { position: relative; width: min(460px, 90vw); padding: 44px 26px 22px; box-sizing: border-box; border-radius: 18px;
+		background: radial-gradient(ellipse at 50% 30%, #fff6d4 0%, #f6e3a6 55%, #ead08a 100%); color: #3a2410;
+		border: 9px solid #8a5526; box-shadow: inset 0 0 0 3px #c88d43, 0 0 0 3px #5b3416, 0 18px 40px rgba(0,0,0,.5);
+		font-family: -apple-system, "Helvetica Neue", sans-serif; text-align: center; }
+	#se-shop .ribbon { position: absolute; left: 50%; top: -24px; transform: translateX(-50%); white-space: nowrap;
+		padding: 7px 30px 9px; border-radius: 12px; background: linear-gradient(#c27a35, #8a4e1c); border: 3px solid #5b3416;
+		font: 21px "Arial Rounded MT Bold", -apple-system, sans-serif; color: #fff;
+		text-shadow: 0 2px 0 #4a2508, 2px 0 0 #4a2508, -2px 0 0 #4a2508, 0 -2px 0 #4a2508; }
+	#se-shop .cash-icon { font-size: 44px; line-height: 1; margin: 4px 0 10px; }
+	#se-shop p { margin: 6px 4px; font-size: 15px; line-height: 1.45; }
+	#se-shop .note { font-size: 13px; color: #7a5520; }
+	#se-shop .row { display: flex; gap: 10px; margin-top: 16px; }
+	#se-shop button { flex: 1; padding: 10px 14px; border-radius: 12px; font: 16px "Arial Rounded MT Bold", -apple-system, sans-serif;
+		color: #fff; cursor: pointer; border: 3px solid; text-shadow: 0 2px 0 rgba(0,0,0,.45); }
+	#se-shop .go { background: linear-gradient(#9be24a, #3f9a17); border-color: #2c6a0e; box-shadow: inset 0 3px 0 rgba(255,255,255,.45), 0 4px 0 #1f4f09; }
+	#se-shop .close { background: linear-gradient(#ffb648, #c8640f); border-color: #8a3f05; box-shadow: inset 0 3px 0 rgba(255,255,255,.45), 0 4px 0 #6a3003; }
+</style>
+<div id="se-shop" role="dialog" aria-modal="true" aria-labelledby="se-shop-title">
+	<div class="card">
+		<div class="ribbon" id="se-shop-title">Nakit Mağazası</div>
+		<div class="cash-icon" aria-hidden="true">💵</div>
+		<p>Bu yerel sürümde <b>gerçek ödeme sistemi yok</b>; buradan nakit satın alınamaz.</p>
+		<p>Nakit eklemek için <b>Hile Paneli → Kaynaklar → Nakit</b> bölümünü kullan.</p>
+		<p class="note">Hile panelini istediğin an ⌘K ile de açabilirsin.</p>
+		<div class="row">
+			<button class="go" id="se-shop-cheats">Hile Panelini Aç</button>
+			<button class="close" id="se-shop-close">Kapat</button>
+		</div>
+	</div>
+</div>
+<script>
+(function () {
+	"use strict";
+	var box = document.getElementById("se-shop");
+	function close() { box.classList.remove("open"); }
+	window.SE_SHOP = {
+		open: function () { box.classList.add("open"); },
+		close: close
+	};
+	document.getElementById("se-shop-close").onclick = close;
+	box.addEventListener("click", function (ev) { if (ev.target === box) close(); });
+	document.getElementById("se-shop-cheats").onclick = function () {
+		close();
+		if (window.SE_APP && typeof SE_APP.setPanelOpen === "function") {
+			SE_APP.setPanelOpen(true);
+			var res = document.getElementById("cp-sec-res");
+			if (res && res.scrollIntoView) res.scrollIntoView({ block: "start" });
+		}
+	};
+})();
+</script>

@@ -14,7 +14,11 @@ from engine import timestamp_now, hire_friends, autohire_ignore_buildings, ROUND
 from get_game_config import *
 from daily_bonus import daily_bonus_process
 
-version_name = "nerroth rewrite - beyond 0.04a"
+import os as _os
+# Shown on the pages. The macOS app passes its own version (app/build.sh VERSION) in SE_APP_VERSION.
+base_version_name = "nerroth rewrite - beyond 0.04a"
+app_version = _os.environ.get("SE_APP_VERSION", "")
+version_name = f"Social Empires Mac {app_version} (nerroth-rewrite tabanlı)" if app_version else base_version_name
 version_code = ""
 
 quest_entry_seconds = int(get_server_config()["misc"]["quests_reset_hours"] * 3600)
@@ -534,6 +538,10 @@ def save_reset_stuff(save, player_visiting_own_save = False):
 			if abs(now - last_trade) >= _market_reset_time:
 				map["numTradesDone"] = 0
 				map["resourcesTraded"] = {}
+			# island entry limit: forget entries older than quests_reset_hours on EVERY map. This call used
+			# to sit after the loop, so it only saw the last map (the troll town) and the human map's
+			# lastQuestTimes never shrank.
+			check_quest_times(map["lastQuestTimes"], now)
 
 		# Reset targets if start of a new week, game will call darts_reset if timestamp is 0
 		privateState = save["privateState"]
@@ -545,7 +553,6 @@ def save_reset_stuff(save, player_visiting_own_save = False):
 			if temp // 604800 != last_darts_reset // 604800:
 				privateState["timeStampDartsReset"] = 0
 
-		check_quest_times(map["lastQuestTimes"], now)
 		check_animals(save)
 		check_si_buildings(save)
 		daily_bonus_process(save, now)
@@ -563,8 +570,22 @@ def _check_si(userid, item):
 		return
 
 	# no auto hire for allies market, get neighbour assists instead
-	if item[0] not in autohire_ignore_buildings:
-		item[7]["si"] = hire_friends(userid, si_info, item[0] == 470)
+	if item[0] in autohire_ignore_buildings:
+		return
+
+	# Fill free slots with friends but never take a worker away: the extra "0" entries are workers the
+	# player paid cash for (buy_si_help). Overwriting the list with hire_friends() on every load threw
+	# them away, so the cash was lost and the building needed them again after each reopen.
+	needed = len(si_info["workers"].split(","))
+	current = item[7]["si"] if isinstance(item[7].get("si"), list) else []
+	merged = list(current)
+	for worker in hire_friends(userid, si_info, item[0] == 470):
+		if len(merged) >= needed:
+			break
+		if worker in merged:
+			continue
+		merged.append(worker)
+	item[7]["si"] = merged
 
 def check_animals(save):
 	animal_data = get_animals()

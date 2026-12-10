@@ -3805,28 +3805,6 @@
 					0,
 					[],
 					{}
-				],
-				[
-					10,
-					52,
-					44,
-					2,
-					1760282031,
-					0,
-					[
-						500
-					],
-					{}
-				],
-				[
-					1233,
-					50,
-					59,
-					0,
-					1760282049,
-					0,
-					[],
-					{}
 				]
 			],
 			"warehouseAditionalCapacitySingle": 50,
@@ -3911,7 +3889,7 @@
 		],
 		"unitCollectionsCompleted": [],
 		"dragonNumber": 0,
-		"stepNumber": 9,
+		"stepNumber": 0,
 		"timeStampTakeCare": 0,
 		"dragonNestActive": 1,
 		"monsterNumber": 0,
@@ -3988,12 +3966,8 @@
 		"graveyardCapacity": 10000,
 		"potionsReceived": {},
 		"barracksQueues": {},
-		"deadHeroes": {
-			
-		},
-		"resurrectableUnits": [
-			
-		],
+		"deadHeroes": {},
+		"resurrectableUnits": [],
 		"tournamentFormation": 0,
 		"shieldEndTime": 0,
 		"shieldCooldown": 0,

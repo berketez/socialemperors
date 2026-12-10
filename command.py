@@ -171,6 +171,10 @@ commands = {
 	"set_quest_var":					cmd_set_quest_var,
 	# quests, tournament --------------------------------------------------------------------------------------
 	"set_attack_team":					cmd_set_attack_team,
+	"tournament_substract_resources":	cmd_tournament_substract_resources,
+	"tournament_refund_resources":		cmd_tournament_refund_resources,
+	"win_reward_tournament":			cmd_win_reward_tournament,
+	"end_tournament_match":				cmd_end_tournament_match,
 	"start_quest":						cmd_start_quest,
 	"start_quest_new":					cmd_start_quest_new,
 	"end_quest":						cmd_end_quest,
@@ -205,7 +209,7 @@ commands = {
 	"end_survival":						cmd_survival_end
 }
 
-_applied_packets = {}	# USERID -> ((first_number, commands), status) of the last packet applied
+_applied_packets = {}	# USERID -> (first_number, [command json, ...], status) of the last packet applied
 
 def command(USERID, data, gameversion, last_town_id):
 	timestamp = data["ts"]
@@ -218,20 +222,28 @@ def command(USERID, data, gameversion, last_town_id):
 	# The game resends the same packet (tries 2, 3) when it got no answer (30s timeout or an HTTP
 	# error such as a 500). If the first try was applied, applying it again duplicates everything
 	# (gold, purchases...): answer with the result of the first try instead.
-	packet_id = (first_number, json.dumps(commands, sort_keys=True))
+	packet = [json.dumps(c, sort_keys=True) for c in commands]
 
 	with save_lock:
 		if session(USERID) is None:
 			log.warning(f"[C] Commands for unknown player {USERID} ignored")
 			return CMD_STATUS_FAIL
+		skip = 0
 		last = _applied_packets.get(USERID)
-		if int(tries) > 1 and last is not None and last[0] == packet_id:
-			log.warning(f"[C] Packet {first_number} (try {tries}) was already applied, not applied again")
-			return last[1]
-		_applied_packets[USERID] = (packet_id, CMD_STATUS_ERROR)
+		if int(tries) > 1 and last is not None and last[0] == first_number and packet[:len(last[1])] == last[1]:
+			# A retry that starts with the commands already applied: never apply them twice. If the client
+			# added commands to the retry, apply only the new ones (comparing whole packets re-applied all).
+			if len(packet) == len(last[1]) or last[2] != CMD_STATUS_OK:
+				log.warning(f"[C] Packet {first_number} (try {tries}) was already applied, not applied again")
+				return last[2]
+			skip = len(last[1])
+			log.warning(f"[C] Packet {first_number} (try {tries}): {skip} commands already applied, applying the {len(packet) - skip} new ones")
+		_applied_packets[USERID] = (first_number, packet, CMD_STATUS_ERROR)
 		status = CMD_STATUS_OK
 		try:
 			for i, comm in enumerate(commands):
+				if i < skip:
+					continue
 				cmd = comm["cmd"]
 				args = comm["args"]
 				status = do_command(USERID, cmd, args, gameversion, last_town_id)
@@ -240,7 +252,7 @@ def command(USERID, data, gameversion, last_town_id):
 					break
 			if status != CMD_STATUS_ERROR and status != CMD_STATUS_FAIL:
 				status = CMD_STATUS_OK
-			_applied_packets[USERID] = (packet_id, status)
+			_applied_packets[USERID] = (first_number, packet, status)
 		finally:
 			# Always write what is in memory: after a desync the game reloads from the server,
 			# so the save on disk must match that state (it used to stay unsaved).

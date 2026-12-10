@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+	<meta charset="utf-8"/>
+	<title>Social Empires · Yeni İmparatorluk</title>
+	<link rel="icon" type="image/png" href="/img/icon.gif"/>
+	{% include 'app_panel_style.html' %}
+	<style>
+		#logo-wrap { width: clamp(170px, 16vw, 240px); }
+		.panel { padding-top: 40px; }
+		.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+		.field > span { font-family: var(--round); font-size: 15px; color: #4a2508; }
+		.field input[type=text] { width: 100%; box-sizing: border-box; font-size: 18px; }
+		.hint { font-size: 12px; color: #7a5520; }
+		.err { margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; background: #ffe0d0; border: 2px solid #d26a3a; color: #7a2a08; font-size: 14px; }
+		.avatars { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px;
+			max-height: 18vh; overflow-y: auto; padding: 4px; border-radius: 12px; background: rgba(255,250,228,.6); border: 2px solid #c9974e; }
+		.avatars label { position: relative; cursor: pointer; }
+		.avatars input { position: absolute; opacity: 0; pointer-events: none; }
+		.avatars img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 3px solid transparent;
+			box-sizing: border-box; background: #fff; transition: transform .1s ease; }
+		.avatars label:hover img { transform: scale(1.06); }
+		.avatars input:checked + img { border-color: var(--gold); box-shadow: 0 0 0 2px var(--wood-dark), 0 0 12px rgba(255,213,74,.9); }
+		.chosen { display: flex; align-items: center; gap: 12px; margin: 10px 0 2px; font-size: 14px; }
+		.chosen img { width: 46px; height: 46px; border-radius: 10px; border: 3px solid var(--gold); object-fit: cover; }
+		.back { display: block; margin-top: 12px; text-align: center; font-size: 14px; color: #7a4a14; }
+		.skip { display: flex; align-items: center; gap: 10px; margin: 4px 2px 2px; font-size: 14px; color: #4a2508; cursor: pointer; }
+		.skip input { width: 18px; height: 18px; accent-color: #3f9a17; flex: none; }
+	</style>
+</head>
+<body>
+	{% include 'app_scene.html' %}
+
+	<main id="front">
+		<div id="logo-wrap"><img id="logo" src="/img/logo.png" alt="Social Empires"><span id="logo-shine"></span></div>
+
+		<section class="panel enter">
+			<div class="ribbon"><span>Yeni İmparatorluk</span></div>
+			{% if error == "isim" %}
+			<p class="err">İsim kabul edilmedi. Oyun yalnız İngilizce harf, rakam ve boşluk kabul ediyor (ç, ğ, ı, ö, ş, ü olmuyor), uzunluk 3–16 karakter.</p>
+			{% endif %}
+			<form method="post" action="/reg/new" id="new-form">
+				<label class="field">
+					<span>İmparatorun adı</span>
+					<input type="text" id="playername" name="playername" placeholder="Ornek: Berke" minlength="3" maxlength="16"
+						pattern="[A-Za-z0-9 ]{3,16}" autocomplete="off" required
+						title="3–16 karakter; yalnız İngilizce harf, rakam ve boşluk">
+					<small class="hint">3–16 karakter; yalnız İngilizce harf, rakam ve boşluk (oyun ç, ğ, ı, ö, ş, ü kabul etmiyor).</small>
+				</label>
+
+				<div class="field">
+					<span>Avatarın</span>
+					<div class="avatars" id="avatars">
+						{% for a in avatars %}
+						<label title="{{ a.name }}">
+							<input type="radio" name="AVATAR" value="{{ a.url }}" data-name="{{ a.name }}" {% if loop.first %}checked{% endif %}>
+							<img src="{{ a.local }}" alt="{{ a.name }}" loading="lazy">
+						</label>
+						{% endfor %}
+					</div>
+					<div class="chosen"><img id="chosen-img" src="/img/profile/default.jpg" alt=""><span id="chosen-name">Default Avatar</span></div>
+				</div>
+
+				<input type="hidden" name="RUNNER" value="RUFFLE">
+				<input type="hidden" name="GAMEVERSION" id="f-version" value="SocialEmpires1.4.07sec_wide.swf">
+
+				<label class="skip">
+					<input type="checkbox" name="skiptutorial" value="1">
+					<span><b>Öğreticiyi atla</b> — Arthur'un eğitimi bitmiş, hazır bir köyle başla</span>
+				</label>
+
+				<button type="submit" class="btn btn-green wide big">Kur ve Oyna ▶</button>
+
+				<details class="advanced">
+					<summary>Gelişmiş</summary>
+					<label>Oyun sürümü
+						<select id="version-select">
+							<option value="SocialEmpires1.4.07sec_wide.swf" selected>1.4.07 geniş ekran (en son, önerilen)</option>
+							<option value="SocialEmpires1.4.07sec_fixed.swf">1.4.07 klasik (760×600 kutu)</option>
+							<option value="SocialEmpires0926bsec.swf">0.9.26b (eski, Troll görevleri)</option>
+						</select>
+					</label>
+				</details>
+			</form>
+			<a class="back" href="/">← İmparatorluk listesine dön</a>
+		</section>
+	</main>
+
+	<footer id="credits">
+		Social Empires © 2011–2019 Social Point · Koruma projesi: Social Emperors ekibi (AcidCaos, Nerroth ve katkıda bulunanlar)
+		<br><b>Mac sürümü: Berke Tezgöçen &amp; Claude</b> · <span class="ver">{{ version }}</span>
+	</footer>
+
+	<script>
+	(function () {
+		"use strict";
+		var grid = document.getElementById("avatars");
+		var img = document.getElementById("chosen-img");
+		var nm = document.getElementById("chosen-name");
+		function show() {
+			var r = grid.querySelector("input:checked");
+			if (!r) return;
+			img.src = r.nextElementSibling.getAttribute("src");
+			nm.textContent = r.getAttribute("data-name");
+		}
+		// a random avatar to start with, like the original page
+		var radios = grid.querySelectorAll("input[type=radio]");
+		if (radios.length > 1) radios[1 + Math.floor(Math.random() * (radios.length - 1))].checked = true;
+		grid.addEventListener("change", show);
+		show();
+
+		var vsel = document.getElementById("version-select");
+		var vfield = document.getElementById("f-version");
+		try { var saved = localStorage.getItem("se-game-version-2"); if (saved) vsel.value = saved; } catch (e) {}
+		vfield.value = vsel.value;
+		vsel.addEventListener("change", function () {
+			vfield.value = vsel.value;
+			try { localStorage.setItem("se-game-version-2", vsel.value); } catch (e) {}
+		});
+
+		var name = document.getElementById("playername");
+		name.addEventListener("input", function () {
+			name.setCustomValidity(/^[A-Za-z0-9 ]*$/.test(name.value) ? "" :
+				"Yalnız İngilizce harf, rakam ve boşluk (ç, ğ, ı, ö, ş, ü olmuyor)");
+		});
+		document.getElementById("new-form").addEventListener("submit", function () {
+			document.body.classList.add("leaving");
+		});
+		setTimeout(function () { name.focus(); }, 400);
+	})();
+	</script>
+</body>
+</html>

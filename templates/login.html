@@ -56,8 +56,8 @@
 								</div>
 								<div style="float: left">
 									<select id="RUNNER" name="RUNNER" style="height: 24px;" required>
-										<option value="FLASH">Use Flash Player</option>
-										<option value="RUFFLE">Ruffle (Experimental)</option>
+										<option value="FLASH" {% if app_mode %}disabled hidden{% endif %}>Use Flash Player</option>
+										<option value="RUFFLE" {% if app_mode %}selected{% endif %}>Ruffle (Experimental)</option>
 									</select>
 								</div>
 								<br><br> <i>Note: Ruffle works on modern web browsers but may be slow or broken!</i>

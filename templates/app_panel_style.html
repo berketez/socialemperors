@@ -1,0 +1,83 @@
+{# Shared styles for the app title pages: parchment panel, ribbon, game-like buttons, logo, credits. #}
+<style>
+	#front { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center;
+		justify-content: flex-start; padding-top: 4vh; box-sizing: border-box; overflow-y: auto; }
+
+	/* logo: floats and catches a moving glint */
+	#logo-wrap { position: relative; width: clamp(240px, 26vw, 360px); aspect-ratio: 267 / 130;
+		animation: logo-float 4.2s ease-in-out infinite alternate; filter: drop-shadow(0 10px 12px rgba(40,20,0,.35)); }
+	#logo { width: 100%; height: 100%; display: block; }
+	#logo-shine { position: absolute; inset: 0; pointer-events: none;
+		-webkit-mask-image: url(/img/logo.png); mask-image: url(/img/logo.png);
+		-webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+		background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.85) 48%, transparent 60%) no-repeat;
+		background-size: 250% 100%; animation: shine 5.5s ease-in-out infinite; }
+	@keyframes logo-float { from { transform: translateY(-5px) rotate(-1deg); } to { transform: translateY(6px) rotate(1deg); } }
+	@keyframes shine { 0%, 55% { background-position: 140% 0; } 100% { background-position: -60% 0; } }
+
+	/* parchment panel with a wooden frame */
+	.panel { position: relative; margin-top: 2.2vh; width: min(560px, 90vw); box-sizing: border-box;
+		padding: 46px 28px 22px; border-radius: 18px;
+		background: radial-gradient(ellipse at 50% 30%, #fff6d4 0%, #f6e3a6 55%, #ead08a 100%);
+		border: 9px solid var(--wood);
+		box-shadow: inset 0 0 0 3px #c88d43, inset 0 0 26px rgba(140,90,20,.35), 0 0 0 3px var(--wood-dark), 0 18px 40px rgba(20,30,10,.45); }
+	.panel.enter { animation: rise .7s cubic-bezier(.2,.9,.3,1.2) both; }
+	@keyframes rise { from { opacity: 0; transform: translateY(40px) scale(.96); } to { opacity: 1; transform: none; } }
+
+	.ribbon { position: absolute; left: 50%; top: -26px; transform: translateX(-50%); white-space: nowrap;
+		padding: 8px 34px 10px; border-radius: 12px;
+		background: linear-gradient(#c27a35, #8a4e1c); border: 3px solid var(--wood-dark);
+		box-shadow: inset 0 2px 0 rgba(255,230,170,.5), 0 6px 10px rgba(40,20,0,.35); }
+	.ribbon span, .btn, .who b { font-family: var(--round); }
+	.ribbon span { font-size: 22px; color: #fff;
+		text-shadow: 0 2px 0 #4a2508, 2px 0 0 #4a2508, -2px 0 0 #4a2508, 0 -2px 0 #4a2508, 0 4px 6px rgba(0,0,0,.35); }
+
+	.lead { margin: 4px 6px 18px; text-align: center; font-size: 15px; line-height: 1.45; color: var(--ink); }
+
+	/* game-like buttons */
+	.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box;
+		padding: 10px 22px; border-radius: 14px; font-size: 17px; color: #fff; text-decoration: none; cursor: pointer;
+		text-shadow: 0 2px 0 rgba(0,0,0,.45), 1px 0 0 rgba(0,0,0,.3), -1px 0 0 rgba(0,0,0,.3);
+		transition: transform .12s ease, filter .12s ease; border: 3px solid; }
+	.btn:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.08); }
+	.btn:active { transform: translateY(2px) scale(.98); }
+	.btn-green { background: linear-gradient(var(--btn-green-1), var(--btn-green-2)); border-color: #2c6a0e;
+		box-shadow: inset 0 3px 0 rgba(255,255,255,.45), 0 4px 0 #1f4f09, 0 7px 12px rgba(0,0,0,.25); }
+	.btn-orange { background: linear-gradient(var(--btn-orange-1), var(--btn-orange-2)); border-color: #8a3f05;
+		box-shadow: inset 0 3px 0 rgba(255,255,255,.45), 0 4px 0 #6a3003, 0 7px 12px rgba(0,0,0,.25); }
+	.btn.wide { display: flex; width: 100%; margin-top: 14px; }
+	.btn.big { font-size: 21px; padding: 14px 22px; }
+	.btn.small { font-size: 14px; padding: 6px 14px; border-width: 2px; }
+
+	/* saved empires */
+	.saves { list-style: none; margin: 0; padding: 0; max-height: 38vh; overflow-y: auto; }
+	.saves li + li { margin-top: 10px; }
+	.save { width: 100%; display: flex; align-items: center; gap: 14px; padding: 10px 12px; cursor: pointer; text-align: left;
+		background: rgba(255,250,228,.75); border: 2px solid #c9974e; border-radius: 14px; font: inherit; color: inherit;
+		transition: transform .12s ease, background .12s ease, box-shadow .12s ease; }
+	.save:hover { transform: translateY(-2px); background: #fffbe9; box-shadow: 0 6px 14px rgba(80,50,10,.25); }
+	.avatar { width: 58px; height: 58px; border-radius: 12px; object-fit: cover; border: 3px solid var(--gold);
+		box-shadow: 0 0 0 2px var(--wood-dark); background: #fff; flex: none; }
+	.who { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+	.who b { font-size: 18px; color: #4a2508; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.who small { font-size: 13px; color: #7a5520; }
+
+	.advanced { margin-top: 14px; font-size: 13px; color: #7a5520; }
+	.advanced summary { cursor: pointer; }
+	.advanced label { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+	select, input[type=text] { font: inherit; font-size: 15px; padding: 8px 10px; border-radius: 10px; border: 2px solid #c9974e;
+		background: #fffdf2; color: var(--ink); -webkit-user-select: text; user-select: text; }
+	input[type=text]:focus, select:focus { outline: none; border-color: #8a5526; box-shadow: 0 0 0 3px rgba(255,213,74,.6); }
+
+	#credits { position: fixed; left: 50%; bottom: 8px; transform: translateX(-50%); z-index: 6; text-align: center; font-size: 12px; line-height: 1.5;
+		width: max-content; max-width: 92vw; padding: 5px 16px; border-radius: 12px; background: rgba(28,48,12,.55);
+		-webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+		color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.8); pointer-events: none; }
+	#credits b { font-family: var(--round); font-size: 13px; color: #fff3b0; letter-spacing: .2px; }
+	#credits .ver { opacity: .75; }
+
+	body.leaving #front, body.leaving #credits { transition: opacity .35s ease; opacity: 0; }
+
+	@media (max-height: 760px) { #logo-wrap { width: clamp(200px, 22vw, 280px); } .panel { padding-top: 40px; } }
+	@media (prefers-reduced-motion: reduce) { #logo-wrap, #logo-shine, .panel.enter { animation: none !important; } }
+</style>

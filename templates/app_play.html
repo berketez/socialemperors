@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+	<meta charset="utf-8"/>
+	<title id="pageTitle">Social Empires</title>
+	<link rel="icon" type="image/png" href="/img/icon.gif"/>
+	<script src="/js/external_interface.js"></script>
+	<script src="/js/ruffle/ruffle.js"></script>
+	<style>
+		:root {
+			--panel-w: 360px;
+			--bg: #669C2C;	/* the game's own grass green: no dark frame around the game */
+			--bar: #26381a;
+			--accent: #f3d34a;
+		}
+		html, body {
+			margin: 0; padding: 0; height: 100%; overflow: hidden;
+			background: var(--bg); color: #f4f1e0;
+			font-family: -apple-system, "Helvetica Neue", "Lucida Grande", sans-serif;
+			-webkit-user-select: none; user-select: none;
+		}
+		#se-stage {
+			position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+			display: flex; align-items: center; justify-content: center;
+			transition: right .18s ease;
+		}
+		body.panel-open #se-stage { right: var(--panel-w); }
+		#se-game { background: #669C2C; }
+		#se-game > * { width: 100%; height: 100%; display: block; }
+		#cheat-panel {
+			position: fixed; top: 0; right: 0; bottom: 0; width: var(--panel-w);
+			transform: translateX(100%); transition: transform .18s ease;
+			background: #1f2b16; border-left: 2px solid #6e5335; box-sizing: border-box;
+			overflow-y: auto; z-index: 15; -webkit-user-select: text; user-select: text;
+		}
+		body.panel-open #cheat-panel { transform: translateX(0); }
+		#se-modal {
+			position: fixed; inset: 0; display: none; z-index: 50;
+			background: rgba(0,0,0,.55); align-items: center; justify-content: center;
+		}
+		#se-modal.open { display: flex; }
+		#se-modal .box {
+			width: min(820px, 92vw); height: min(640px, 86vh); background: #fff; border-radius: 8px;
+			overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 8px 40px rgba(0,0,0,.6);
+		}
+		#se-modal .head {
+			display: flex; align-items: center; padding: 6px 10px; background: var(--bar); color: #fff; font-size: 13px;
+		}
+		#se-modal .head span { flex: 1; }
+		#se-modal .head button { background: #fff583; border: 1px solid #9e7747; border-radius: 5px; cursor: pointer; }
+		#se-modal iframe { flex: 1; border: 0; width: 100%; background: #fff; }
+		#se-saving {
+			position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center;
+			background: rgba(10,18,6,.72); color: #fff3b0; font-size: 22px; font-weight: 700; letter-spacing: .3px;
+		}
+		#se-saving.on { display: flex; }
+		#se-saving small { display: block; margin-top: 8px; font-size: 13px; font-weight: 400; color: #e8e2c8; text-align: center; }
+	</style>
+</head>
+<body>
+	<div id="se-stage"><div id="se-game"></div></div>
+
+	<div id="cheat-panel">
+		{% include 'cheat_panel.html' ignore missing %}
+	</div>
+
+	<div id="se-modal">
+		<div class="box">
+			<div class="head"><span id="se-modal-title">Social Empires</span><button id="se-modal-close">Kapat ✕</button></div>
+			<iframe name="se-modal-frame" id="se-modal-frame"></iframe>
+		</div>
+	</div>
+
+	<div id="se-saving"><div>Kaydediliyor…<small>Oyunun son işlemleri sunucuya gönderiliyor</small></div></div>
+
+	{% include 'cash_shop.html' ignore missing %}
+	{% include 'speedup_panel.html' ignore missing %}
+	{% include 'app_settings.html' ignore missing %}
+
+	<script>
+	(function () {
+		"use strict";
+		var GAME_W = 760, GAME_H = 600;
+		// widescreen client (*_wide.swf): it lays itself out for any stage size (NO_SCALE),
+		// so the player gets the whole free area instead of a 760:600 box
+		var WIDE = /_wide\.swf$/i.test({{ GAMEVERSION | tojson }});
+		// The client batches its commands and sends them every PUSH_SECONDS (flashvar push_time; the original page used 30).
+		// Short = little is lost on reload/quit. The app waits PUSH_SECONDS + 1 on quit (SE_APP.beginSaving).
+		var PUSH_SECONDS = 5;
+		var USERID = {{ save_info.userid | tojson }};
+		var stage = document.getElementById("se-stage");
+		var game = document.getElementById("se-game");
+
+		// ---- keep the 760:600 frame, as large as the free area allows ----
+		function fit() {
+			var r = stage.getBoundingClientRect();
+			if (WIDE) {
+				// Below the game's design size (e.g. cheat panel open in a small window) the stage is kept at
+				// least 760x600 and shrunk with a CSS transform, like the classic page shrinks its box.
+				var k = Math.min(1, r.width / GAME_W, r.height / GAME_H);
+				game.style.flex = "none";
+				game.style.width = Math.floor(r.width / k) + "px";
+				game.style.height = Math.floor(r.height / k) + "px";
+				game.style.transform = k < 1 ? "scale(" + k + ")" : "";
+				return;
+			}
+			var s = Math.max(0.5, Math.min(r.width / GAME_W, r.height / GAME_H));
+			game.style.width = Math.floor(GAME_W * s) + "px";
+			game.style.height = Math.floor(GAME_H * s) + "px";
+		}
+		window.addEventListener("resize", fit);
+		stage.addEventListener("transitionend", fit);
+
+		// ---- popups the game opens through ExternalInterface: show them inside the window ----
+		var modal = document.getElementById("se-modal");
+		var frame = document.getElementById("se-modal-frame");
+		function openModal(url, title) {
+			document.getElementById("se-modal-title").textContent = title || "Social Empires";
+			if (url) frame.src = url;
+			modal.classList.add("open");
+		}
+		function closeModal() {
+			modal.classList.remove("open");
+			frame.src = "about:blank";
+		}
+		document.getElementById("se-modal-close").onclick = closeModal;
+		var nativeOpen = window.open;
+		window.open = function (url, target, features) {
+			if (typeof url === "string" && url.charAt(0) === "/") {
+				openModal(url);
+				return { focus: function () {}, close: closeModal };
+			}
+			return nativeOpen.apply(window, arguments);
+		};
+		// SI building hiring posts a form to a new window: post it into the modal frame instead
+		window._open_window_post_request = function (url) {
+			var param = Array.prototype.slice.call(arguments, 1);
+			var form = document.createElement("form");
+			form.method = "post";
+			form.action = url;
+			form.target = "se-modal-frame";
+			form.style.display = "none";
+			var input = document.createElement("input");
+			input.type = "hidden";
+			input.name = "data";
+			input.value = JSON.stringify(param[0], null, "");
+			form.appendChild(input);
+			document.body.appendChild(form);
+			openModal(null, "Arkadaş işe al");
+			form.submit();
+			document.body.removeChild(form);
+		};
+
+		// ---- Ruffle player ----
+		var flashvars = {
+			spdebug: "notnull",
+			staticUrl: "http://{{SERVERIP}}:{{PORT}}/default01.static.socialpointgames.com/static/socialempires/",
+			dynamicUrl: "http://{{SERVERIP}}:{{PORT}}/dynamic.flash1.dev.socialpoint.es/appsfb/socialempiresdev/srvempires/",
+			skiphash12341: "notnull",
+			fb_sig_user: USERID,
+			user_key: "123456789",
+			language: "en",
+			accessToken: "AAABbZAm0wdMUBALsOrR0Ho68CLjaOT8SV3vftKg9mbo1zZColaW5FljRVaLxPGxXXnm1M98mTZCAttcQ4GHwvSyXfsyxYmvKMH8Hmn5iliSPnjvIsZA6",
+			sex: "m",
+			lastLoggedIn: String({{ save_info.last_logged_in | tojson }}),
+			dailyBonus: "0",
+			friendsInfo: JSON.stringify({{ friendsInfo | tojson }}),
+			serverTime: String({{ serverTime | tojson }}),
+			forceSyncError: "1",
+			forceAttackReload: "0",
+			forceQuestReload: "0",
+			mantenimiento: "N",
+			fb_sig_friends: "",
+			debugResources: "1",
+			bookmarked: "",
+			publishActions: "1",
+			like: "0",
+			lastInviteSend: "0",
+			recentRequests: "{}",
+			goldmember: "0",
+			sp_ref_cat: "unknown",
+			daysSinceRegistration: "0",
+			push_time: String(PUSH_SECONDS),
+			gamecrosspromo: "DCI",
+			adVideo: "0",
+			timeZone: "0",
+			showInitialInvite: "false",
+			game_status: "3024-lev",
+			squirrel: "0",
+			inviteTournament: "0",
+			canvasaddress: "http://{{SERVERIP}}:{{PORT}}/play"
+		};
+		{% if offers %}
+		flashvars.offer_type = "0";
+		flashvars.offerBuildingTracking = "false";
+		flashvars.offerBuilding = "false";
+		{% endif %}
+
+		var params = new URLSearchParams(location.search);
+		var config = {
+			publicPath: "/js/ruffle/",
+			polyfills: false,
+			autoplay: "on",
+			unmuteOverlay: "hidden",
+			splashScreen: false,
+			letterbox: "on",
+			allowScriptAccess: true,
+			allowNetworking: "all",
+			openUrlMode: "allow",
+			backgroundColor: "#669C2C",
+			logLevel: "warn",
+			showSwfDownload: false,
+			// Measured in the app's WKWebView (2026-12-10): wgpu-webgl is the only Ruffle renderer that
+			// draws this game correctly here. "webgl" drops filtered text and unit pictures, "webgpu" hangs the
+			// page (tooltips, map scrolling), "canvas" lacks BitmapData.draw. Pinned so that a Ruffle update
+			// that changes its default order cannot switch to one of them. ?renderer=... still overrides it.
+			preferredRenderer: "wgpu-webgl"
+		};
+		if (params.get("renderer")) config.preferredRenderer = params.get("renderer");
+		window.RufflePlayer = window.RufflePlayer || {};
+		window.RufflePlayer.config = config;
+
+		// Optional render-resolution cap ("performance mode"). Ruffle sizes its canvas from window.devicePixelRatio;
+		// fewer pixels = less work for the WebKit GPU process, the bottleneck with wgpu-webgl in this app.
+		// Measured in the app's WKWebView (2026-12-10, level-60 village, zoomed in):
+		//   dpr 1.5: GPU process CPU 67% -> 45% (1280x820 window), 94% -> 58% (full screen);
+		//            display frames > 25 ms 11.5% -> 1.4% (window), 72% -> 4.4% (full screen). UI text slightly softer.
+		//   dpr 1:   GPU process 30%; neighbour-visit black placeholders ~1.0 s -> ~0.7 s. Text visibly softer.
+		// Default ON at 1.5 ("Akıcı", Berke: no slowness; the 1.5 picture is hardly told from 2 in a side-by-side capture).
+		// The "Uygulama" card (app_settings.html) switches to "Keskin" (device resolution) and back:
+		// localStorage "se-max-dpr" = "0" / "1.5". ?dpr=... still overrides it for one load.
+		var SMOOTH_DPR = 1.5;
+		var deviceDpr = window.devicePixelRatio || 1;
+		var maxDpr = parseFloat(params.get("dpr") || "0");
+		if (!maxDpr) {
+			var storedDpr = null;
+			try { storedDpr = localStorage.getItem("se-max-dpr"); } catch (e) {}
+			maxDpr = storedDpr === null ? SMOOTH_DPR : (parseFloat(storedDpr) || 0);
+		}
+		if (maxDpr > 0 && deviceDpr > maxDpr) {
+			Object.defineProperty(window, "devicePixelRatio", { configurable: true, get: function () { return maxDpr; } });
+		}
+		var smooth = maxDpr > 0 && deviceDpr > maxDpr;
+		var display = {
+			available: deviceDpr > SMOOTH_DPR,	// a 1x screen: nothing to choose
+			smooth: smooth,
+			toggle: function () {
+				try { localStorage.setItem("se-max-dpr", smooth ? "0" : String(SMOOTH_DPR)); } catch (e) {}
+				window.SE_APP.reloadGame();
+			}
+		};
+
+		var ruffle = window.RufflePlayer.newest();
+		var player = ruffle.createPlayer();
+		game.appendChild(player);
+		fit();
+		var base = "http://{{SERVERIP}}:{{PORT}}/default01.static.socialpointgames.com/static/socialempires/flash/";
+		player.ruffle().load({
+			url: base + "SELoader.swf?swftoload=" + base + {{ GAMEVERSION | tojson }},
+			parameters: flashvars
+		});
+		setTimeout(function () { try { player.focus(); } catch (e) {} }, 500);
+
+		// ---- small app API used by the native shell and the cheat panel ----
+		function setPanel(open) {
+			document.body.classList.toggle("panel-open", !!open);
+			try { localStorage.setItem("se-panel-open", open ? "1" : "0"); } catch (e) {}
+			setTimeout(fit, 200);
+			if (open && window.SE_CHEATS && typeof window.SE_CHEATS.refresh === "function") window.SE_CHEATS.refresh();
+		}
+		// The client sends its queued commands only every PUSH_SECONDS. Leaving the page at once (reload, empire
+		// list, cheat reload) dropped the actions of the last seconds, e.g. a nest step started just before.
+		// Wait like the quit path does (beginSaving), with the "Kaydediliyor…" screen, then go on.
+		var leaving = false;
+		function flushThen(fn) {
+			document.getElementById("se-saving").classList.add("on");
+			setTimeout(fn, (PUSH_SECONDS + 1) * 1000);
+		}
+		function leave(go) {
+			if (leaving) return;
+			leaving = true;
+			flushThen(go);
+		}
+		window.SE_APP = {
+			userid: USERID,
+			reloadGame: function () { leave(function () { location.reload(); }); },
+			leave: function (url) { leave(function () { location.href = url || "/"; }); },
+			flushThen: flushThen,
+			hideSaving: function () { document.getElementById("se-saving").classList.remove("on"); },
+			togglePanel: function () { setPanel(!document.body.classList.contains("panel-open")); },
+			setPanelOpen: setPanel,
+			openModal: openModal,
+			closeModal: closeModal,
+			// called by the macOS app when quitting: shows "Kaydediliyor…" and returns how long (ms) to wait so the
+			// client's last command batch (sent every PUSH_SECONDS) reaches the server before it is stopped
+			beginSaving: function () {
+				document.getElementById("se-saving").classList.add("on");
+				return (PUSH_SECONDS + 1) * 1000;
+			},
+			display: display,
+			// "Uygulama" card (app_settings.html): ⌘, (app menu "Ayarlar…") ...
+			openSettings: function () { if (window.SE_SETTINGS) window.SE_SETTINGS.toggle(null); },
+			// ... and the game's blue gear: the widescreen client's GuiManager.onClickOptions calls
+			// SE_APP.gameOptions(opening, x, y, w, h) with the gear's rectangle in stage pixels
+			gameOptions: function (opening, gx, gy, gw, gh) {
+				if (!window.SE_SETTINGS) return;
+				if (!opening) { window.SE_SETTINGS.close(); return; }
+				var anchor = null;
+				if (typeof gx === "number" && typeof gy === "number" && isFinite(gx) && isFinite(gy)) {
+					var r = game.getBoundingClientRect();
+					// stage px -> page px: the classic client is shown 760 wide; the widescreen one is NO_SCALE
+					// (stage = the player's CSS size, maybe shrunk by a transform when the window is very small)
+					var k = r.width / (WIDE ? (game.offsetWidth || r.width) : GAME_W);
+					anchor = { left: r.left + gx * k, top: r.top + gy * k,
+						right: r.left + (gx + (gw || 0)) * k, bottom: r.top + (gy + (gh || 0)) * k };
+				}
+				window.SE_SETTINGS.open(anchor);
+			},
+			// the game's own "finish now / get now" buttons (widescreen client: Soul Mixer, barracks, dragon / monster
+			// nest, dragon rider) open the tiered speed-up for that timer instead of paying at once.
+			// Returns true = handled; anything else makes the client run its original paid finish.
+			speedUp: function (kind, ref, gx, gy, gw, gh, price) {
+				if (!window.SE_SPEEDUP) return false;
+				window.SE_SPEEDUP.openFor(kind, ref, price);
+				return true;
+			},
+			// the game's own full screen button (widescreen client) and the card: the macOS window goes full screen
+			toggleFullScreen: function () {
+				var h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.seApp;
+				if (h) { h.postMessage({ cmd: "toggleFullScreen" }); return; }
+				if (document.fullscreenElement) document.exitFullscreen();
+				else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+			}
+		};
+		// ⌘, in a plain browser (in the app the native "Ayarlar…" menu item takes the key first and calls openSettings)
+		// (capture phase: Ruffle stops key events that reach the focused player)
+		document.addEventListener("keydown", function (ev) {
+			if ((ev.metaKey || ev.ctrlKey) && ev.key === ",") { ev.preventDefault(); ev.stopPropagation(); window.SE_APP.openSettings(); }
+		}, true);
+		try { if (localStorage.getItem("se-panel-open") === "1") setPanel(true); } catch (e) {}
+		// tell once where the app's buttons went (the old top bar is gone)
+		try {
+			if (!localStorage.getItem("se-settings-hint") && window.SE_SETTINGS) {
+				localStorage.setItem("se-settings-hint", "1");
+				setTimeout(function () {
+					window.SE_SETTINGS.hint(WIDE
+						? "Uygulama ayarları (yeniden yükle, hile paneli, görüntü, tam ekran) artık oyunun mavi dişli düğmesinde. Kısayol: ⌘,"
+						: "Uygulama ayarları (yeniden yükle, hile paneli, görüntü, tam ekran): ⌘, ya da menü çubuğunda Oyun menüsü.");
+				}, 15000);
+			}
+		} catch (e) {}
+	})();
+	</script>
+</body>
+</html>

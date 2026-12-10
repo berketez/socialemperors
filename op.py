@@ -164,8 +164,12 @@ def cmd_sell(player, cmd, args, gameversion, last_town_id):
 	if not item:
 		return False
 	
-	if map_remove_item(_map, x, y, item_id) == 0:
+	# Remove ONE item (like cmd_store_item): identical units can stand on the same tile (e.g. trained
+	# ones before they walk away); map_remove_item() deleted all of them for a single sale/death.
+	items = map_get_item(_map, x, y, item_id)
+	if not items:
 		return True
+	_map["items"].remove(items[0])
 
 	if not is_free:
 		cost_type = item["cost_type"]
@@ -198,11 +202,15 @@ def cmd_pop_sell(player, cmd, args, gameversion, last_town_id):
 	if len(building) <= 0:
 		return False
 
+	# take the unit out first: the refund was given even when the unit wasn't in the building
+	if not map_pop_unit_short(_map, building[0], uitem_id):
+		return False
+
 	cost_type = item["cost_type"]
 	if cost_type != "c":
 		give_resource_type(player, _map, cost_type, int(int(item["cost"]) * SELL_DIVISOR))
 
-	return map_pop_unit_short(_map, building[0], uitem_id)
+	return True
 
 def cmd_kill(player, cmd, args, gameversion, last_town_id):
 	# x, y, item_id, town_id, item_type
@@ -265,11 +273,14 @@ def cmd_collect_new(player, cmd, args, gameversion, last_town_id):
 		if len(item) <= 0:
 			return False
 
+		# charge the cash only if the collect itself works (a farm without wood fails after it)
+		if cash_spent > 0 and player["playerInfo"]["cash"] < int(cash_spent):
+			return False
+		if not building_collect(player, _map, item[0], vills, res_multiplier):
+			return False
 		if cash_spent > 0:
-			if not pay_cash(player, cash_spent):
-				return False
-
-		return building_collect(player, _map, item[0], vills, res_multiplier)
+			pay_cash(player, cash_spent)
+		return True
 	else:
 		# round table
 		_map = player["maps"][town_id]
@@ -496,7 +507,7 @@ def cmd_push_queue_unit(player, cmd, args, gameversion, last_town_id):
 	uitem_id = args[3]
 	bq = str(args[4])
 	not_soulmixer = True
-	if len(args) >= 5:
+	if len(args) >= 6:	# args[5] exists only with 6 args (older clients send 5 -> IndexError before)
 		not_soulmixer = args[5]
 
 	# USE LAST TOWN ID
@@ -528,9 +539,8 @@ def cmd_push_queue_unit(player, cmd, args, gameversion, last_town_id):
 			return False
 
 		if not pay_resource_type(player, _map, "f", cost_food):
-			if refund_res and cost_type != "c":
-				# lets not steal resources for no reason
-				give_resource_type(player, _map, cost_type, cost)
+			# lets not steal resources for no reason (cash too: it was kept before)
+			give_resource_type(player, _map, cost_type, cost)
 			return False
 
 	if not player_push_queue_unit(player, building[0], uitem_id, bq, not not_soulmixer, costs):
@@ -1068,18 +1078,6 @@ def cmd_set_skin(player, cmd, args, gameversion, last_town_id):
 
 	return True
 
-def cmd_set_info_showed(player, cmd, args, gameversion, last_town_id):
-	# key, showed (PlayerStatus.setInfoShowed: help popups already seen)
-	key = str(args[0])
-	showed = bool(args[1])
-
-	privateState = player["privateState"]
-	if type(privateState.get("infoShowed")) != dict:
-		privateState["infoShowed"] = {}		# old saves have []
-	privateState["infoShowed"][key] = showed
-
-	return True
-
 def training_food_cost(item_data, cost):
 	# BuildingQueueManager: food = ceil(cost * FOOD_PER_GOLD_INTRAINING (2)), peasants train for free food
 	if int(item_data["subcat_functional"]) == Constant.SUBCATFUNC_UNIT_PEASANT:
@@ -1108,6 +1106,9 @@ def cmd_put_graveyard(player, cmd, args, gameversion, last_town_id):
 def cmd_set_strategy(player, cmd, args, gameversion, last_town_id):
 	# strategy
 	strategy = args[0]
+	# keep it an int: version.fix_variable() resets a non-int strategy to 8 on every load
+	if isinstance(strategy, str) and strategy.strip().lstrip("-").isdigit():
+		strategy = int(strategy)
 
 	player["privateState"]["strategy"] = strategy
 
@@ -1228,7 +1229,12 @@ def cmd_set_attack_team(player, cmd, args, gameversion, last_town_id):
 
 	privateState = player["privateState"]
 	privateState["teams"][team_name] = json.loads(team_units)
-	if formation:
+	# keep it an int: version.fix_variable() resets a non-int tournamentFormation to 0 on every load
+	if isinstance(formation, str) and formation.strip().lstrip("-").isdigit():
+		formation = int(formation)
+	# formation 0 too (it used to be skipped: going back to the first formation was never saved); only indexes the
+	# client can show (formation_buttons fb0..fb3 = tournament_formations)
+	if isinstance(formation, int) and not isinstance(formation, bool) and 0 <= formation < len(get_game_config().get("tournament_formations") or []):
 		privateState["tournamentFormation"] = formation
 
 	return True
@@ -1275,7 +1281,11 @@ def cmd_end_quest(player, cmd, args, gameversion, last_town_id):
 	if "set_unlocked_index" in data:
 		set_unlocked_index = data["set_unlocked_index"] == 1
 	if not forge_quest:
-		next_index = get_quest_index(quest_id) + 1
+		# islands outside ISLE_ORDER (e.g. 100000040 Arena) have no index: "None + 1" crashed the command,
+		# so the quest result (gold, xp, lost units) and the rest of the packet were thrown away
+		quest_index = get_quest_index(str(quest_id))
+		if quest_index is not None:
+			next_index = quest_index + 1
 
 	win = False
 	if "win" in data:
@@ -1297,7 +1307,7 @@ def cmd_end_quest(player, cmd, args, gameversion, last_town_id):
 	if win:
 		#if set_unlocked_index == 1:
 		# if we won then unlock next quest
-		if not forge_quest:
+		if not forge_quest and next_index is not None:
 			old_index = privateState["unlockedQuestIndex"]
 			if old_index == None:
 				old_index = -1
@@ -1305,7 +1315,7 @@ def cmd_end_quest(player, cmd, args, gameversion, last_town_id):
 				privateState["unlockedQuestIndex"] = max(next_index, old_index)
 
 		# if we won, also set quest rank and add honor points
-		rank = privateState["questsRank"][str(quest_id)]
+		rank = privateState["questsRank"].get(str(quest_id))
 		honor_points = 0
 		if rank == None:
 			rank = 0
@@ -2148,7 +2158,7 @@ def _cmd_next_step_nest(player, cmd, args, gameversion, last_town_id, nest_type)
 
 def _cmd_buy_step_nest(player, cmd, args, gameversion, last_town_id, nest_type):
 	# cash_cost
-	cash_cost = args[0]
+	cash_cost = int(args[0])	# like _cmd_next_step_nest: a string here made "cash_cost > 0" raise TypeError
 
 	nest = get_nest(nest_type)
 	if not nest:
@@ -2933,4 +2943,24 @@ def cmd_weekly_reward(player, cmd, args, gameversion, last_town_id):
 		give_resource_type(player, _map, reward_type, value)
 
 	privateState["timeStampMondayBonus"] = now
+	return True
+
+# tournaments (tournament.py) ---------------------------------------------------------------------------------------
+
+import tournament
+
+def cmd_tournament_substract_resources(player, cmd, args, gameversion, last_town_id):
+	# res ("g"/"c"), amount, tournament_type_id, private (0/1) - entry cost, sent right before create/join
+	return tournament.pay_entry_fee(player, args, last_town_id)
+
+def cmd_tournament_refund_resources(player, cmd, args, gameversion, last_town_id):
+	# res, amount - only after the server answered resources.refund = 1 (leave/cancel/refused join)
+	return tournament.refund_entry_fee(player, args, last_town_id)
+
+def cmd_win_reward_tournament(player, cmd, args, gameversion, last_town_id):
+	# not sent by the 1.4.07 client: the prize is given when the tournament ends; this only makes sure it was
+	return tournament.claim_reward(player)
+
+def cmd_end_tournament_match(player, cmd, args, gameversion, last_town_id):
+	# won (1/0) - the result comes with tournaments/finish_tournament_match.php; no units are lost in tournaments
 	return True

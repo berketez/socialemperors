@@ -474,7 +474,9 @@ def player_speed_up_queue(player, building, bq, new_ts = 0):
 
 	if training_time:
 		time_left = queue["ts"] + int(training_time) - timestamp_now()
-		hours_left = int(math.ceil(time_left / 3600))
+		# never below 0: the queue ts is not moved on when a unit pops, so for later units time_left is
+		# negative and pay_cash() of a negative cost GAVE cash
+		hours_left = max(0, int(math.ceil(time_left / 3600)))
 		cash_cost = hours_left * SPEEDUP_COST_PER_HOUR
 
 		if not pay_cash(player, cash_cost):

@@ -1,3 +1,15 @@
+// "Add Cash" / offer buttons: on Facebook this opened the payment dialog. The app shows its own window
+// (templates/cash_shop.html) that only explains where cash comes from: there is no payment backend.
+function gotoBuy(...param)
+{
+	_ei_debug("gotoBuy", param);
+	if (window.SE_SHOP) window.SE_SHOP.open();
+}
+function gotoBuyWithOfferBuilding(...param)
+{
+	_ei_debug("gotoBuyWithOfferBuilding", param);
+	if (window.SE_SHOP) window.SE_SHOP.open();
+}
 // PVP Ranking
 function showLeaderboard(...param)
 {

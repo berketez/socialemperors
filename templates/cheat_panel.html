@@ -1,0 +1,464 @@
+<style>
+	#cheat-panel .cp-root { padding: 10px 12px 24px; font-size: 12px; line-height: 1.35; color: #f4f1e0; }
+	#cheat-panel h2 { margin: 2px 0 6px; font-size: 16px; color: #f3d34a; display: flex; align-items: center; }
+	#cheat-panel h2 .cp-close { margin-left: auto; }
+	#cheat-panel h3 {
+		margin: 0 0 6px; font-size: 13px; color: #f3d34a; letter-spacing: .3px;
+		border-bottom: 1px solid #4a5a2e; padding-bottom: 3px;
+	}
+	#cheat-panel section {
+		background: #26381a; border: 1px solid #3c4f27; border-radius: 6px;
+		padding: 8px 9px; margin: 0 0 10px;
+	}
+	#cheat-panel .cp-note { font-size: 11px; opacity: .85; margin: 0 0 8px; }
+	#cheat-panel .cp-hint { font-size: 11px; opacity: .72; margin: 3px 0 0; }
+	#cheat-panel label.cp-check { display: flex; align-items: center; gap: 6px; font-size: 12px; margin: 4px 0; cursor: pointer; }
+	#cheat-panel button {
+		background: #fff583; color: #2b2410; border: 1px solid #9e7747; border-radius: 5px;
+		font-size: 11px; padding: 3px 7px; cursor: pointer; white-space: nowrap; font-family: inherit;
+	}
+	#cheat-panel button:hover:not(:disabled) { background: #faed5a; }
+	#cheat-panel button:disabled { opacity: .5; cursor: default; }
+	#cheat-panel button.cp-wide { width: 100%; padding: 5px 7px; font-size: 12px; margin-top: 4px; }
+	#cheat-panel input[type=text], #cheat-panel input[type=number], #cheat-panel select {
+		background: #f7f3df; color: #2b2410; border: 1px solid #9e7747; border-radius: 4px;
+		font-size: 11px; padding: 3px 5px; font-family: inherit; box-sizing: border-box;
+	}
+	#cheat-panel .cp-msg {
+		position: sticky; top: 0; z-index: 2; display: none; margin: 0 0 8px; padding: 6px 8px;
+		border-radius: 5px; font-size: 12px; box-shadow: 0 2px 6px rgba(0,0,0,.4);
+	}
+	#cheat-panel .cp-msg.show { display: block; }
+	#cheat-panel .cp-msg.ok { background: #3d5a1c; border: 1px solid #8fbf4a; }
+	#cheat-panel .cp-msg.err { background: #6a2318; border: 1px solid #d0644f; }
+	#cheat-panel .cp-pending { display: none; background: #5a4614; border: 1px solid #f3d34a; border-radius: 5px; padding: 6px 8px; margin: 0 0 8px; }
+	#cheat-panel .cp-pending.show { display: block; }
+	#cheat-panel .cp-pending button { margin-top: 4px; }
+	#cheat-panel .cp-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; }
+	#cheat-panel .cp-stats div { display: flex; justify-content: space-between; }
+	#cheat-panel .cp-stats b, #cheat-panel .cp-val { color: #fff7b0; font-weight: 600; }
+	#cheat-panel .cp-name { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+	#cheat-panel .cp-res { padding: 5px 0; border-top: 1px dashed #3c4f27; }
+	#cheat-panel .cp-res:first-of-type { border-top: 0; }
+	#cheat-panel .cp-res .cp-top { display: flex; justify-content: space-between; margin-bottom: 3px; }
+	#cheat-panel .cp-row { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+	#cheat-panel .cp-res input { width: 70px; }
+	#cheat-panel .cp-res .cp-row { flex-wrap: nowrap; gap: 3px; }
+	#cheat-panel .cp-res button { padding: 3px 5px; }
+	#cheat-panel .cp-line { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin: 6px 0 0; }
+	#cheat-panel .cp-items { max-height: 260px; overflow-y: auto; margin-top: 6px; border: 1px solid #3c4f27; border-radius: 4px; background: #1b2613; }
+	#cheat-panel .cp-item { display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-bottom: 1px solid #2c3b1d; }
+	#cheat-panel .cp-item:last-child { border-bottom: 0; }
+	#cheat-panel .cp-item .cp-iname { flex: 1; min-width: 0; }
+	#cheat-panel .cp-item .cp-iname div:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	#cheat-panel .cp-item small { opacity: .7; }
+	#cheat-panel .cp-empty { padding: 6px; opacity: .7; }
+</style>
+
+<div class="cp-root" id="cp-root">
+	<h2>Hile Paneli <button type="button" class="cp-close" title="Paneli kapat (⌘K)" onclick="window.SE_APP &amp;&amp; SE_APP.setPanelOpen(false)">Kapat ✕</button></h2>
+	<p class="cp-note">Oyun, kaydı yalnızca açılırken okur. Hile kaydı değiştirince oyun yeniden yüklenmezse ekrandaki değerler eski kalır ve oyun senkron hatası verebilir.</p>
+	<label class="cp-check"><input type="checkbox" id="cp-autoreload" checked> Uygulayınca oyunu yeniden yükle</label>
+
+	<div class="cp-msg" id="cp-msg"></div>
+	<div class="cp-pending" id="cp-pending">
+		Değişiklik kaydedildi ama oyun henüz yeniden yüklenmedi. Yüklemeden oyunda işlem yapma.
+		<div><button type="button" data-cp="reload">Şimdi yeniden yükle</button></div>
+	</div>
+
+	<section id="cp-sec-status">
+		<h3>Durum</h3>
+		<div class="cp-name" id="cp-name">–</div>
+		<div class="cp-stats">
+			<div><span>Seviye</span><b id="cp-s-level">–</b></div>
+			<div><span>XP</span><b id="cp-s-xp">–</b></div>
+			<div><span>Altın</span><b id="cp-s-coins">–</b></div>
+			<div><span>Odun</span><b id="cp-s-wood">–</b></div>
+			<div><span>Yiyecek</span><b id="cp-s-food">–</b></div>
+			<div><span>Taş</span><b id="cp-s-stone">–</b></div>
+			<div><span>Nakit</span><b id="cp-s-cash">–</b></div>
+			<div><span>Mana</span><b id="cp-s-mana">–</b></div>
+			<div><span>İksir</span><b id="cp-s-potion">–</b></div>
+		</div>
+		<p class="cp-hint" id="cp-s-xpnext"></p>
+		<button type="button" class="cp-wide" data-cp="refresh">Durumu yenile</button>
+	</section>
+
+	<section id="cp-sec-res">
+		<h3>Kaynaklar</h3>
+		<div id="cp-res-list"></div>
+		<button type="button" class="cp-wide" data-cp="fill">Hepsini doldur</button>
+		<p class="cp-hint" id="cp-fill-hint"></p>
+	</section>
+
+	<section id="cp-sec-level">
+		<h3>Seviye</h3>
+		<div class="cp-row">
+			<input type="number" id="cp-level-in" min="1" step="1" style="width:70px" placeholder="seviye">
+			<button type="button" data-cp="level-set">Ayarla</button>
+			<button type="button" data-cp="level-up">+1 seviye</button>
+		</div>
+		<label class="cp-check"><input type="checkbox" id="cp-level-rewards" checked> Seviye ödüllerini de ver (oyundaki gibi kaynak + mana)</label>
+		<p class="cp-hint" id="cp-level-hint">XP, seçilen seviyenin başlangıç değerine ayarlanır.</p>
+	</section>
+
+	<section id="cp-sec-items">
+		<h3>Birim / bina ekle</h3>
+		<div class="cp-row">
+			<input type="text" id="cp-item-q" placeholder="Ad ya da numara ara…" style="flex:1; min-width:120px">
+			<select id="cp-item-type">
+				<option value="">Hepsi</option>
+				<option value="u">Birim</option>
+				<option value="b">Bina</option>
+			</select>
+		</div>
+		<div class="cp-line">
+			<span id="cp-item-count-label">Adet</span>
+			<input type="number" id="cp-item-count" min="1" step="1" value="1" style="width:64px">
+		</div>
+		<div class="cp-hint" id="cp-item-info"></div>
+		<div class="cp-items" id="cp-item-list"><div class="cp-empty">Aramak için yazın.</div></div>
+		<p class="cp-hint">Eklenenler oyundaki envantere (depo) gelir; oradan haritaya yerleştir. Mağazada satılmayan özel eşyalar beklenmedik davranabilir.</p>
+	</section>
+
+	<section id="cp-sec-locks">
+		<h3>Kilitler</h3>
+		<div class="cp-line"><span>Açık ada</span><span class="cp-val" id="cp-l-quests">–</span></div>
+		<button type="button" class="cp-wide" data-cp="unlock_quests">Bütün görevleri aç</button>
+		<p class="cp-hint" id="cp-l-quests-hint">Zeplin Harita 3 (Celestial, Mythological, Necro, Dragons, Monsters) ve Harita 4 (Pharaohs, Elven Empire) canavar adaları dahil.</p>
+
+		<div class="cp-line"><span>Kullanılan görev girişi / ada beklemesi</span><span class="cp-val" id="cp-l-qtimers">–</span></div>
+		<button type="button" class="cp-wide" data-cp="reset_quest_timers">Görev bekleme sürelerini sıfırla</button>
+
+		<div class="cp-line"><span>Arazi</span><span class="cp-val" id="cp-l-land">–</span></div>
+		<button type="button" class="cp-wide" data-cp="unlock_land">Bütün araziyi aç</button>
+		<p class="cp-hint">Oyun yalnızca ortadaki 3×3 araziyi satar; dış halka oyunda hiç açılamaz.</p>
+
+		<div class="cp-line"><span>Survival</span><span class="cp-val" id="cp-l-surv">–</span></div>
+		<button type="button" class="cp-wide" data-cp="survival">Survival haritalarını aç + canları doldur</button>
+		<p class="cp-hint">Oyun istemcisi survival'da yalnızca ilk 2 haritayı oynatır, diğerleri istemcide kilitli kalır.</p>
+	</section>
+
+	<section id="cp-sec-time">
+		<h3>Zaman</h3>
+		<div class="cp-line"><span>Zamanı ileri sar</span><span class="cp-row" id="cp-ff-buttons"></span></div>
+		<p class="cp-hint">Oyundaki Zaman Makinesi gibi: üretim, görev, yuva ve kuyruk sayaçları ilerler; kalkan değişmez.</p>
+
+		<div class="cp-line"><span>Eğitim kuyruğu</span><span class="cp-val" id="cp-t-queues">–</span></div>
+		<button type="button" class="cp-wide" data-cp="finish_queues">Bütün kuyrukları bitir</button>
+		<p class="cp-hint">Kışla, ahır, Soul Mixer vb. Hazır birimler oyun açılınca binada çıkar.</p>
+
+		<button type="button" class="cp-wide" data-cp="nests">Yuvaları hızlandır</button>
+		<p class="cp-hint">Ejderha ve canavar yuvası, ejderha binicisi, Bahamut tapınağı: bekleme süresi biter.</p>
+	</section>
+
+	<section id="cp-sec-pvp">
+		<h3>PvP</h3>
+		<div class="cp-line"><span>Kalkan</span><span class="cp-val" id="cp-p-shield">–</span></div>
+		<div class="cp-line"><span>Kalkan satın alma beklemesi</span><span class="cp-val" id="cp-p-cd">–</span></div>
+		<div class="cp-row" style="margin-top:6px">
+			<button type="button" data-cp="shield" data-action="remove" style="flex:1">Kalkanı kaldır</button>
+			<button type="button" data-cp="shield" data-action="give" style="flex:1" id="cp-shield-give">Kalkan ver (24 saat)</button>
+		</div>
+		<button type="button" class="cp-wide" data-cp="pvp_reset">Bekleme ve saldırı sayaçlarını sıfırla</button>
+	</section>
+</div>
+
+<script>
+(function () {
+	"use strict";
+	var root = document.getElementById("cp-root");
+	if (!root) return;
+
+	var RESOURCES = [
+		["coins", "Altın"], ["wood", "Odun"], ["food", "Yiyecek"], ["stone", "Taş"],
+		["cash", "Nakit"], ["mana", "Mana"], ["potion", "İksir"]
+	];
+	var QUICK_ADD = [[10000, "+10 bin"], [100000, "+100 bin"], [1000000, "+1 milyon"]];
+	var ISLE_NAMES = { "100000046": "Pharaohs", "100000047": "Elven Empire" };
+	var RACES = { h: "İnsan", t: "Trol", n: "Nötr", e: "Düşman" };
+	var LAST_MSG_KEY = "se-cheat-last-message";
+	var AUTORELOAD_KEY = "se-cheat-autoreload";
+
+	var state = null;
+	var busy = false;
+
+	function el(id) { return document.getElementById(id); }
+	function fmt(n) { return (typeof n === "number" && isFinite(n)) ? n.toLocaleString("tr-TR") : "–"; }
+	function dur(sec) {
+		sec = Math.max(0, Math.floor(sec));
+		var d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60);
+		if (d > 0) return d + " gün " + h + " sa";
+		if (h > 0) return h + " sa " + m + " dk";
+		return m + " dk";
+	}
+	function parseAmount(text) {
+		text = String(text || "").trim().replace(/[.\s]/g, "");
+		if (!/^-?\d+$/.test(text)) return null;
+		return parseInt(text, 10);
+	}
+
+	function showMsg(text, kind) {
+		var box = el("cp-msg");
+		box.textContent = text;
+		box.className = "cp-msg show " + (kind === "err" ? "err" : "ok");
+	}
+
+	function setBusy(on) {
+		busy = on;
+		var buttons = root.querySelectorAll("button");
+		for (var i = 0; i < buttons.length; i++) buttons[i].disabled = on;
+	}
+
+	function api(method, path, body) {
+		var opts = { method: method, credentials: "same-origin", headers: { "Accept": "application/json" } };
+		if (method === "POST") {
+			opts.headers["Content-Type"] = "application/json";
+			opts.body = JSON.stringify(body || {});
+		}
+		return fetch("/cheat/api/" + path, opts).then(function (r) {
+			return r.json().then(function (j) { return j; }, function () {
+				return { ok: false, error: "Sunucudan geçersiz cevap (HTTP " + r.status + ")." };
+			});
+		}, function () {
+			return { ok: false, error: "Sunucuya ulaşılamadı." };
+		});
+	}
+
+	function reloadGame() {
+		if (window.SE_APP && typeof window.SE_APP.reloadGame === "function") window.SE_APP.reloadGame();
+		else location.reload();
+	}
+
+	// ---- rendering (every number comes from the save, through /cheat/api/state) ----
+	function buildResourceRows() {
+		var list = el("cp-res-list");
+		var html = "";
+		for (var i = 0; i < RESOURCES.length; i++) {
+			var key = RESOURCES[i][0], label = RESOURCES[i][1];
+			html += '<div class="cp-res">' +
+				'<div class="cp-top"><span>' + label + '</span><span class="cp-val" id="cp-r-' + key + '">–</span></div>' +
+				'<div class="cp-row">' +
+				'<input type="text" inputmode="numeric" id="cp-in-' + key + '" placeholder="yeni değer">' +
+				'<button type="button" data-cp="res-set" data-res="' + key + '">Ayarla</button>';
+			for (var j = 0; j < QUICK_ADD.length; j++) {
+				html += '<button type="button" data-cp="res-add" data-res="' + key + '" data-amount="' + QUICK_ADD[j][0] + '">' + QUICK_ADD[j][1] + '</button>';
+			}
+			html += '</div></div>';
+		}
+		list.innerHTML = html;
+	}
+
+	function hoursLabel(sec) {
+		return sec % 86400 === 0 ? (sec / 86400) + " gün" : (sec / 3600) + " saat";
+	}
+
+	function renderLimits(lim) {
+		var f = lim.fill;
+		el("cp-fill-hint").textContent = "Her kaynağı en az şu değere çıkarır (fazlası varsa dokunmaz): " +
+			"altın " + fmt(f.coins) + ", odun " + fmt(f.wood) + ", yiyecek " + fmt(f.food) + ", taş " + fmt(f.stone) +
+			", nakit " + fmt(f.cash) + ", mana " + fmt(f.mana) + ", iksir " + fmt(f.potion) +
+			". Üst sınır " + fmt(lim.max_amount) + ".";
+		el("cp-item-count-label").textContent = "Adet (1–" + lim.add_item_max + ")";
+		var cnt = el("cp-item-count");
+		cnt.max = String(lim.add_item_max);
+		var box = el("cp-ff-buttons");
+		if (!box.childNodes.length) {
+			for (var i = 0; i < lim.fast_forward.length; i++) {
+				var b = document.createElement("button");
+				b.type = "button";
+				b.setAttribute("data-cp", "ff");
+				b.setAttribute("data-sec", String(lim.fast_forward[i]));
+				b.textContent = hoursLabel(lim.fast_forward[i]);
+				b.disabled = busy;
+				box.appendChild(b);
+			}
+		}
+		el("cp-shield-give").textContent = "Kalkan ver (" + lim.shield_give_hours + " saat)";
+	}
+
+	function render(s) {
+		state = s;
+		renderLimits(s.limits);
+		el("cp-name").textContent = s.name;
+		el("cp-s-level").textContent = s.level + " / " + s.max_level;
+		el("cp-s-xp").textContent = fmt(s.xp);
+		for (var i = 0; i < RESOURCES.length; i++) {
+			var key = RESOURCES[i][0];
+			el("cp-s-" + key).textContent = fmt(s[key]);
+			el("cp-r-" + key).textContent = fmt(s[key]);
+		}
+		el("cp-s-xpnext").textContent = (typeof s.xp_next === "number")
+			? "Sonraki seviye için gereken XP: " + fmt(s.xp_next) : "";
+
+		var lvl = el("cp-level-in");
+		lvl.max = String(s.max_level);
+		el("cp-level-hint").textContent = "Şu an " + s.level + ". seviye. En yüksek " + s.max_level +
+			" (oyun daha üstünü göstermez). XP, seçilen seviyenin başlangıç değerine ayarlanır.";
+
+		var q = s.quests;
+		el("cp-l-quests").textContent = q.unlocked + " / " + q.total;
+		var gates = [];
+		for (var g = 0; g < q.level_gates.length; g++) {
+			var gate = q.level_gates[g];
+			gates.push((ISLE_NAMES[gate.id] || ("#" + gate.id)) + " " + gate.level + ". seviye");
+		}
+		el("cp-l-quests-hint").textContent =
+			"Zeplin Harita 3 (Celestial, Mythological, Necro, Dragons, Monsters) ve Harita 4 (Pharaohs, Elven Empire) canavar adaları dahil." +
+			(gates.length ? " Oyun bazı adalar için ayrıca seviye ister: " + gates.join(", ") + "." : "");
+		el("cp-l-qtimers").textContent = q.entries_used + " / " + q.cooldowns;
+		el("cp-l-land").textContent = s.land.owned + " / " + s.land.total;
+		el("cp-l-surv").textContent = s.survival.open + " / " + s.survival.total + " harita, " + s.survival.lives + " can";
+		el("cp-t-queues").textContent = s.queues.count + " kuyruk, " + s.queues.units + " birim";
+		el("cp-p-shield").textContent = s.shield.remaining > 0 ? dur(s.shield.remaining) + " kaldı" : "yok";
+		el("cp-p-cd").textContent = s.shield.cooldown_remaining > 0 ? dur(s.shield.cooldown_remaining) : "yok";
+	}
+
+	function refresh() {
+		return api("GET", "state").then(function (j) {
+			if (j.ok) render(j.state);
+			else showMsg(j.error || "Durum alınamadı.", "err");
+		});
+	}
+
+	// ---- actions: apply -> saved on the server -> reload the game (default) ----
+	function act(path, body) {
+		if (busy) return;
+		setBusy(true);
+		var autoreload = el("cp-autoreload").checked;
+		var app = window.SE_APP;
+		// With auto reload: first let the game send its last commands (SE_APP.flushThen), then apply the cheat and
+		// reload at once. Otherwise those commands were lost by the reload, or arrived after the cheat with old
+		// values (rt_publish_score / rt_level_up overwrite xp and level).
+		var flushed = autoreload && app && typeof app.flushThen === "function";
+		(flushed ? app.flushThen : function (fn) { fn(); })(function () {
+		api("POST", path, body).then(function (j) {
+			setBusy(false);
+			if (!j.ok) {
+				if (flushed && typeof app.hideSaving === "function") app.hideSaving();
+				showMsg(j.error || "İşlem yapılamadı.", "err");
+				return;
+			}
+			render(j.state);
+			if (autoreload) {
+				try { sessionStorage.setItem(LAST_MSG_KEY, j.message); } catch (e) {}
+				showMsg(j.message + " Oyun yeniden yükleniyor…", "ok");
+				setBusy(true);
+				if (flushed) location.reload();	// already waited for the game's commands
+				else reloadGame();
+			} else {
+				showMsg(j.message, "ok");
+				el("cp-pending").className = "cp-pending show";
+			}
+		});
+		});
+	}
+
+	// ---- item search ----
+	var searchTimer = null;
+	var searchSeq = 0;
+	function searchItems() {
+		var q = el("cp-item-q").value.trim();
+		var type = el("cp-item-type").value;
+		var seq = ++searchSeq;
+		api("GET", "items?q=" + encodeURIComponent(q) + "&type=" + encodeURIComponent(type)).then(function (j) {
+			if (seq !== searchSeq) return;
+			var list = el("cp-item-list");
+			if (!j.ok) { list.innerHTML = ""; showMsg(j.error || "Arama yapılamadı.", "err"); return; }
+			el("cp-item-info").textContent = j.total > j.items.length
+				? j.total + " sonuçtan ilk " + j.items.length + " tanesi gösteriliyor."
+				: j.total + " sonuç.";
+			if (!j.items.length) { list.innerHTML = '<div class="cp-empty">Sonuç yok.</div>'; return; }
+			list.innerHTML = "";
+			for (var i = 0; i < j.items.length; i++) {
+				var it = j.items[i];
+				var row = document.createElement("div");
+				row.className = "cp-item";
+				var info = document.createElement("div");
+				info.className = "cp-iname";
+				var nm = document.createElement("div");
+				nm.textContent = it.name;
+				nm.title = it.name;
+				var meta = document.createElement("small");
+				meta.textContent = "#" + it.id + " · " + it.type_label + " · sv. " + it.min_level +
+					(it.race ? " · " + (RACES[it.race] || it.race) : "");
+				info.appendChild(nm);
+				info.appendChild(meta);
+				var btn = document.createElement("button");
+				btn.type = "button";
+				btn.textContent = "Ekle";
+				btn.setAttribute("data-cp", "add-item");
+				btn.setAttribute("data-id", String(it.id));
+				btn.disabled = busy;
+				row.appendChild(info);
+				row.appendChild(btn);
+				list.appendChild(row);
+			}
+		});
+	}
+	function scheduleSearch() {
+		clearTimeout(searchTimer);
+		searchTimer = setTimeout(searchItems, 250);
+	}
+
+	// ---- clicks ----
+	root.addEventListener("click", function (ev) {
+		var btn = ev.target.closest ? ev.target.closest("button[data-cp]") : null;
+		if (!btn || btn.disabled) return;
+		var what = btn.getAttribute("data-cp");
+		var res = btn.getAttribute("data-res");
+
+		if (what === "refresh") { refresh(); return; }
+		if (what === "reload") { reloadGame(); return; }
+		if (what === "fill") { act("resources", { mode: "fill" }); return; }
+		if (what === "res-add") {
+			var add = {}; add[res] = parseInt(btn.getAttribute("data-amount"), 10);
+			act("resources", { mode: "add", values: add });
+			return;
+		}
+		if (what === "res-set") {
+			var value = parseAmount(el("cp-in-" + res).value);
+			if (value === null || value < 0) { showMsg("Geçerli bir sayı yaz (ör. 250000).", "err"); return; }
+			var set = {}; set[res] = value;
+			act("resources", { mode: "set", values: set });
+			return;
+		}
+		if (what === "level-set") {
+			var lv = parseAmount(el("cp-level-in").value);
+			if (lv === null) { showMsg("Geçerli bir seviye yaz.", "err"); return; }
+			if (state && lv < state.level && !confirm("Seviye " + state.level + " → " + lv + " düşürülsün mü?")) return;
+			act("level", { level: lv, rewards: el("cp-level-rewards").checked });
+			return;
+		}
+		if (what === "level-up") { act("level", { delta: 1, rewards: el("cp-level-rewards").checked }); return; }
+		if (what === "add-item") {
+			var count = parseAmount(el("cp-item-count").value);
+			var maxCount = state ? state.limits.add_item_max : 1;
+			if (count === null || count < 1 || count > maxCount) { showMsg("Adet 1 ile " + maxCount + " arasında olmalı.", "err"); return; }
+			act("add_item", { item_id: parseInt(btn.getAttribute("data-id"), 10), count: count });
+			return;
+		}
+		if (what === "ff") { act("fast_forward", { seconds: parseInt(btn.getAttribute("data-sec"), 10) }); return; }
+		if (what === "shield") { act("shield", { action: btn.getAttribute("data-action") }); return; }
+		// one-click actions: unlock_quests, reset_quest_timers, unlock_land, survival, finish_queues, nests, pvp_reset
+		act(what, {});
+	});
+	el("cp-item-q").addEventListener("input", scheduleSearch);
+	el("cp-item-type").addEventListener("change", searchItems);
+	el("cp-item-q").addEventListener("keydown", function (ev) { if (ev.key === "Enter") searchItems(); });
+
+	var auto = el("cp-autoreload");
+	try { if (localStorage.getItem(AUTORELOAD_KEY) === "0") auto.checked = false; } catch (e) {}
+	auto.addEventListener("change", function () {
+		try { localStorage.setItem(AUTORELOAD_KEY, auto.checked ? "1" : "0"); } catch (e) {}
+	});
+
+	buildResourceRows();
+	try {
+		var last = sessionStorage.getItem(LAST_MSG_KEY);
+		if (last) { sessionStorage.removeItem(LAST_MSG_KEY); showMsg("Uygulandı: " + last, "ok"); }
+	} catch (e) {}
+
+	window.SE_CHEATS = { refresh: refresh };
+})();
+</script>
