@@ -61,8 +61,11 @@ def cmd_buy(player, cmd, args, gameversion, last_town_id):
 	if not is_free:
 		if not pay_resource_type(player, _map, item["cost_type"], int(int(item["cost"]) * price_mult)):
 			return False
-		
-	add_map_currency(_map, "xp", int(item["xp"]))
+		# The player's own purchase (CommandManager.buy, is_free 0) takes the cost and adds the item's xp
+		# in the client too. A free buy (is_free = Constants.PARAM_DONT_MODIFY_RESOURCES = 1: the quest camps
+		# and idle trolls of MapInitializer.buyElementNoResources, a unit leaving the stables) changes
+		# neither in the client, so it gives no xp here (a Rhino Rider of the idle trolls gave +80 per load).
+		add_map_currency(_map, "xp", int(item["xp"]))
 	map_add_item(_map, item_id, x, y, orientation = orientation, userid = player["playerInfo"]["pid"])
 
 	register_bought_unit(player, item_id, town_id)
