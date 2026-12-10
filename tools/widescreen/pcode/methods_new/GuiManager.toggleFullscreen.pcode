@@ -1,0 +1,150 @@
+method
+   name null
+   flag HAS_OPTIONAL
+   param QName(PackageNamespace("flash.events"),"MouseEvent")
+   optional Null()
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 2
+      localcount 2
+      initscopedepth 11
+      maxscopedepth 12
+      
+      code
+         getlocal0
+         pushscope
+         getlex QName(PackageNamespace("core"),"Base")
+         jump ofs0011
+         bitxor
+         nextvalue
+         coerce_s
+         typeof
+         newactivation
+         lshift
+         lessthan
+         greaterequals
+         add
+ofs0011:
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"tutorialMode")
+         convert_b
+         dup
+         iftrue ofs003d
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"currentFriend")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"QUEST_SHIP")
+         equals
+         dup
+         iftrue ofs003d
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"currentFriend")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"QUEST_SHIP_2")
+         equals
+ofs003d:
+         dup
+         iftrue ofs0058
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         jump ofs0054
+         pushwith
+         istypelate
+         multiply
+         convert_u
+         newactivation
+         strictequals
+         getlocal0
+         pushfalse
+         subtract
+ofs0054:
+         getproperty QName(PackageNamespace(""),"bModeSpy")
+         convert_b
+ofs0058:
+         dup
+         iffalse ofs0066
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"bAllowAdminPanel")
+         not
+ofs0066:
+         iffalse ofs006b
+         returnvoid
+ofs006b:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"options_panel")
+         getproperty Multiname("bf",[PrivateNamespace("*","3"),PackageNamespace(""),PackageNamespace("GUI"),PrivateNamespace("*","13"),PackageInternalNs("GUI"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-FQ"),StaticProtectedNs("_-FQ"),StaticProtectedNs("GuiMC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlocal0
+         getproperty QName(PackageNamespace(""),"options_panel")
+         getproperty Multiname("bf",[PrivateNamespace("*","3"),PackageNamespace(""),PackageNamespace("GUI"),PrivateNamespace("*","13"),PackageInternalNs("GUI"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-FQ"),StaticProtectedNs("_-FQ"),StaticProtectedNs("GuiMC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("visible",[PrivateNamespace("*","3"),PackageNamespace(""),PackageNamespace("GUI"),PrivateNamespace("*","13"),PackageInternalNs("GUI"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-FQ"),StaticProtectedNs("_-FQ"),StaticProtectedNs("GuiMC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         not
+         setproperty Multiname("visible",[PrivateNamespace("*","3"),PackageNamespace(""),PackageNamespace("GUI"),PrivateNamespace("*","13"),PackageInternalNs("GUI"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-FQ"),StaticProtectedNs("_-FQ"),StaticProtectedNs("GuiMC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         jump ofs008d
+         getlocal2
+         getlocal1
+         subtract_i
+         bitor
+         pushnan
+         greaterequals
+         multiply
+         equals
+         coerce_s
+ofs008d:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"options_panel")
+         getproperty Multiname("bfo",[PrivateNamespace("*","3"),PackageNamespace(""),PackageNamespace("GUI"),PrivateNamespace("*","13"),PackageInternalNs("GUI"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-FQ"),StaticProtectedNs("_-FQ"),StaticProtectedNs("GuiMC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlocal0
+         getproperty QName(PackageNamespace(""),"options_panel")
+         getproperty Multiname("bfo",[PrivateNamespace("*","3"),PackageNamespace(""),PackageNamespace("GUI"),PrivateNamespace("*","13"),PackageInternalNs("GUI"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-FQ"),StaticProtectedNs("_-FQ"),StaticProtectedNs("GuiMC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("visible",[PrivateNamespace("*","3"),PackageNamespace(""),PackageNamespace("GUI"),PrivateNamespace("*","13"),PackageInternalNs("GUI"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-FQ"),StaticProtectedNs("_-FQ"),StaticProtectedNs("GuiMC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         not
+         setproperty Multiname("visible",[PrivateNamespace("*","3"),PackageNamespace(""),PackageNamespace("GUI"),PrivateNamespace("*","13"),PackageInternalNs("GUI"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-FQ"),StaticProtectedNs("_-FQ"),StaticProtectedNs("GuiMC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+Ltry:
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         getproperty QName(PackageNamespace(""),"available")
+         iffalse Lorig
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "SE_APP.toggleFullScreen"
+         callpropvoid QName(PackageNamespace(""),"call"), 1
+Ltryend:
+         jump ofs00da
+Lcatch:
+         getlocal0
+         pushscope
+         pop
+Lorig:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         getproperty QName(PackageNamespace(""),"displayState")
+         getlex QName(PackageNamespace("flash.display"),"StageDisplayState")
+         getproperty QName(PackageNamespace(""),"NORMAL")
+         ifeq ofs00ca
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         getlex QName(PackageNamespace("flash.display"),"StageDisplayState")
+         getproperty QName(PackageNamespace(""),"NORMAL")
+         setproperty QName(PackageNamespace(""),"displayState")
+         jump ofs00da
+ofs00ca:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         getlex QName(PackageNamespace("flash.display"),"StageDisplayState")
+         getproperty QName(PackageNamespace(""),"FULL_SCREEN")
+         setproperty QName(PackageNamespace(""),"displayState")
+ofs00da:
+         returnvoid
+      end ; code
+      try from Ltry to Ltryend target Lcatch type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"e") end
+   end ; body
+end ; method

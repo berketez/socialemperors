@@ -1,0 +1,160 @@
+method
+   name null
+   param QName(PackageNamespace("flash.events"),"MouseEvent")
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 16
+      localcount 5
+      initscopedepth 11
+      maxscopedepth 12
+      
+      code
+         getlocal0
+         pushscope
+         pushfalse
+         setlocal3
+Lsu_try:
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         getproperty QName(PackageNamespace(""),"available")
+         iffalse Lsu_tryend
+         getlocal1
+         getproperty QName(PackageNamespace(""),"currentTarget")
+         dup
+         getproperty QName(PackageNamespace(""),"stage")
+         callproperty QName(PackageNamespace(""),"getBounds"), 1
+         setlocal 4
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "SE_APP.speedUp"
+         pushstring "queue"
+         getlocal0
+         getproperty QName(PrivateNamespace("*","5"),"_soulMixerBuilding")
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"loaded")
+         getproperty QName(PackageNamespace(""),"attrs")
+         getproperty QName(PackageNamespace(""),"bq")
+         coerce_s
+         getlocal 4
+         getproperty QName(PackageNamespace(""),"x")
+         getlocal 4
+         getproperty QName(PackageNamespace(""),"y")
+         getlocal 4
+         getproperty QName(PackageNamespace(""),"width")
+         getlocal 4
+         getproperty QName(PackageNamespace(""),"height")
+         getlex QName(PackageNamespace(""),"Math")
+         getlex QName(PackageNamespace("managers"),"BuildingQueueManager")
+         getproperty QName(PackageNamespace(""),"me")
+         getlocal0
+         getproperty QName(PrivateNamespace("*","5"),"_soulMixerBuilding")
+         callproperty QName(PackageNamespace(""),"getData"), 1
+         getproperty QName(PackageNamespace(""),"processingUnitTimeRemaining")
+         pushshort 3600
+         divide
+         callproperty QName(PackageNamespace(""),"ceil"), 1
+         callproperty QName(PackageNamespace(""),"call"), 8
+         pushtrue
+         strictequals
+         setlocal3
+Lsu_tryend:
+         jump Lsu_after
+Lsu_catch:
+         getlocal0
+         pushscope
+         pop
+Lsu_after:
+         getlocal3
+         iffalse Lsu_orig
+         returnvoid
+Lsu_orig:
+         getlex QName(PackageNamespace("managers"),"BuildingQueueManager")
+         jump ofs0012
+         bitand
+         equals
+         checkfilter
+         pushwith
+         istypelate
+         decrement
+         getglobalscope
+         equals
+         decrement_i
+ofs0012:
+         getproperty QName(PackageNamespace(""),"me")
+         getlocal0
+         getproperty QName(PrivateNamespace("*","5"),"_soulMixerBuilding")
+         callproperty QName(PackageNamespace(""),"getData"), 1
+         coerce QName(PackageNamespace("managers.BuildingQueue"),"BuildingQueueData")
+         setlocal2
+         getlocal2
+         callproperty QName(PackageNamespace(""),"canAffordSpeedUp"), 0
+         iffalse ofs00a4
+         getlex QName(PackageNamespace("managers"),"BuildingQueueManager")
+         getproperty QName(PackageNamespace(""),"me")
+         getlocal0
+         getproperty QName(PrivateNamespace("*","5"),"_soulMixerBuilding")
+         callpropvoid QName(PackageNamespace(""),"speedUp"), 1
+         jump ofs0046
+         not
+         subtract_i
+         decrement
+         convert_d
+         pushtrue
+         getlocal2
+         typeof
+         pushtrue
+         multiply_i
+ofs0046:
+         getlocal0
+         getlocal0
+         getproperty QName(PrivateNamespace("*","5"),"_soulMixerBuilding")
+         callpropvoid QName(PrivateNamespace("*","5"),"onUnitCompleted"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"ps")
+         jump ofs0063
+         modulo
+         convert_o
+         lessequals
+         bitor
+         popscope
+         getglobalscope
+         convert_i
+         divide
+         pushnan
+ofs0063:
+         findpropstrict QName(PackageNamespace("core"),"NumberParticle")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"x")
+         getlex QName(PackageNamespace(""),"remaining")
+         getproperty QName(PackageNamespace(""),"x")
+         add
+         getlocal0
+         getproperty QName(PackageNamespace(""),"y")
+         getlex QName(PackageNamespace(""),"remaining")
+         getproperty QName(PackageNamespace(""),"y")
+         add
+         findpropstrict QName(PackageNamespace(""),"String")
+         pushstring "-"
+         getlex QName(PackageNamespace(""),"remaining")
+         getproperty Multiname("btnSpeedUp",[PackageNamespace(""),PrivateNamespace("*","62"),PrivateNamespace("*","5"),PackageNamespace("popups"),PackageInternalNs("popups"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-1z"),StaticProtectedNs("_-1z"),StaticProtectedNs("PopupSoulMixerMC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("lbl",[PackageNamespace(""),PrivateNamespace("*","62"),PrivateNamespace("*","5"),PackageNamespace("popups"),PackageInternalNs("popups"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-1z"),StaticProtectedNs("_-1z"),StaticProtectedNs("PopupSoulMixerMC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("text",[PackageNamespace(""),PrivateNamespace("*","62"),PrivateNamespace("*","5"),PackageNamespace("popups"),PackageInternalNs("popups"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-1z"),StaticProtectedNs("_-1z"),StaticProtectedNs("PopupSoulMixerMC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         add
+         callproperty QName(PackageNamespace(""),"String"), 1
+         newarray 1
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"TEXT_GREEN")
+         newarray 1
+         pushbyte 2
+         constructprop QName(PackageNamespace("core"),"NumberParticle"), 5
+         callpropvoid QName(PackageNamespace(""),"addParticle"), 1
+         jump ofs00aa
+ofs00a4:
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*","5"),"openPopupNoCash"), 0
+ofs00aa:
+         returnvoid
+      end ; code
+      try from Lsu_try to Lsu_tryend target Lsu_catch type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"e") end
+   end ; body
+end ; method

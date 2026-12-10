@@ -1,0 +1,155 @@
+method
+   name null
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 3
+      localcount 2
+      initscopedepth 10
+      maxscopedepth 11
+      
+      code
+         getlocal0
+         pushscope
+         getlex QName(PackageNamespace("core"),"Base")
+         jump ofs0011
+         getlocal2
+         rshift
+         modulo
+         convert_b
+         istypelate
+         dxnslate
+         lshift
+         nextvalue
+         convert_d
+ofs0011:
+         getproperty QName(PackageNamespace(""),"Main")
+         pushstring "200-tut1"
+         callpropvoid QName(PackageNamespace(""),"trackGameStatus"), 1
+         findpropstrict QName(PackageNamespace(""),"parseInt")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"playerInfo")
+         getproperty Multiname("completed_tutorial",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         callproperty QName(PackageNamespace(""),"parseInt"), 1
+         pushbyte 0
+         equals
+         dup
+         iffalse ofs003e
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"townID")
+         pushbyte 0
+         equals
+ofs003e:
+         iffalse ofs00bc
+         getlocal0
+         pushtrue
+         dup
+         setlocal1
+         setproperty QName(PackageNamespace(""),"tutorialMode")
+         getlocal1
+         kill 1
+         pop
+         getlocal0
+         pushtrue
+         dup
+         setlocal1
+         setproperty QName(PackageNamespace(""),"mapLocked")
+         getlocal1
+         kill 1
+         pop
+         getlocal0
+         pushbyte 0
+         jump ofs0068
+         getlocal2
+         bitxor
+         pushscope
+         hasnext
+         dxnslate
+         pushnull
+         convert_o
+         multiply
+         lshift
+ofs0068:
+         dup
+         setlocal1
+         setproperty QName(PackageNamespace(""),"startingTutorialStep")
+         getlocal1
+         kill 1
+         pop
+         getlocal0
+         findpropstrict QName(PackageNamespace("core"),"TutorialMain")
+         constructprop QName(PackageNamespace("core"),"TutorialMain"), 0
+         dup
+         setlocal1
+         setproperty QName(PackageNamespace(""),"tutorial")
+         getlocal1
+         kill 1
+         pop
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tutorial")
+         callpropvoid QName(PackageNamespace(""),"addChild"), 1
+         findpropstrict QName(PackageNamespace("core"),"TutorialMain")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tutorial")
+         callproperty QName(PackageNamespace("core"),"TutorialMain"), 1
+         getlex QName(PackageNamespace("core"),"TutorialMain")
+         getproperty QName(PackageNamespace(""),"TUTORIAL_COMPLETED")
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"onTutorialCompleted")
+         callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Gui")
+         callpropvoid QName(PackageNamespace(""),"hideViralButtonForTutorial"), 0
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Gui")
+         callpropvoid QName(PackageNamespace(""),"onFullScreenChange"), 0
+         jump ofs00b8
+         bitor
+         decrement_i
+         bitnot
+         modulo
+         swap
+         rshift
+         dxnslate
+         strictequals
+         setlocal3
+ofs00b8:
+         jump ofs00fa
+ofs00bc:
+         getlex QName(PackageNamespace("com.socialpoint.debug"),"Tracing")
+         pushstring "TUTORIAL COMPLETED"
+         callpropvoid QName(PackageNamespace(""),"Trace"), 1
+         getlocal0
+         pushfalse
+         dup
+         setlocal1
+         setproperty QName(PackageNamespace(""),"mapLocked")
+         getlocal1
+         kill 1
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"settings")
+         getproperty Multiname("data",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("neighborDate",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlocal0
+         getproperty QName(PackageNamespace(""),"startDate")
+         ifeq ofs00fa
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"neighbourTimer")
+         callpropvoid QName(PackageNamespace(""),"stop"), 0
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"neighbourTimer")
+         getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+         getproperty QName(PackageNamespace(""),"TIMER")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"timedNeighborPopup")
+         callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+ofs00fa:
+         returnvoid
+      end ; code
+   end ; body
+end ; method

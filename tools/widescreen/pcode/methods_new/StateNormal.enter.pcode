@@ -1,0 +1,270 @@
+method
+   name null
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 3
+      localcount 3
+      initscopedepth 5
+      maxscopedepth 6
+      
+      code
+         getlocal0
+         pushscope
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         jump ofs0012
+         typeof
+         pushwith
+         convert_u
+         pushundefined
+         instanceof
+         setlocal2
+         decrement_i
+         lshift
+         convert_u
+ofs0012:
+         getproperty QName(PackageNamespace(""),"topLeft")
+         getlex QName(PackageNamespace("core.constants"),"GameMode")
+         getproperty QName(PackageNamespace(""),"NORMAL")
+         callpropvoid QName(PackageNamespace(""),"gotoAndStop"), 1
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"topLeft")
+         pushtrue
+         setproperty QName(PackageNamespace(""),"visible")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"topLeft")
+         getproperty Multiname("coinText",[PrivateNamespace("*","448"),PackageNamespace(""),PackageNamespace("GUI.states"),PrivateNamespace("*","952"),PackageInternalNs("GUI.states"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-E-"),StaticProtectedNs("_-E-"),StaticProtectedNs("_-6K"),StaticProtectedNs("Object")])
+         pushtrue
+         setproperty Multiname("visible",[PrivateNamespace("*","448"),PackageNamespace(""),PackageNamespace("GUI.states"),PrivateNamespace("*","952"),PackageInternalNs("GUI.states"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-E-"),StaticProtectedNs("_-E-"),StaticProtectedNs("_-6K"),StaticProtectedNs("Object")])
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"topLeft")
+         getproperty Multiname("stoneText",[PrivateNamespace("*","448"),PackageNamespace(""),PackageNamespace("GUI.states"),PrivateNamespace("*","952"),PackageInternalNs("GUI.states"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-E-"),StaticProtectedNs("_-E-"),StaticProtectedNs("_-6K"),StaticProtectedNs("Object")])
+         pushtrue
+         setproperty Multiname("visible",[PrivateNamespace("*","448"),PackageNamespace(""),PackageNamespace("GUI.states"),PrivateNamespace("*","952"),PackageInternalNs("GUI.states"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-E-"),StaticProtectedNs("_-E-"),StaticProtectedNs("_-6K"),StaticProtectedNs("Object")])
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"topLeft")
+         getproperty Multiname("foodText",[PrivateNamespace("*","448"),PackageNamespace(""),PackageNamespace("GUI.states"),PrivateNamespace("*","952"),PackageInternalNs("GUI.states"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-E-"),StaticProtectedNs("_-E-"),StaticProtectedNs("_-6K"),StaticProtectedNs("Object")])
+         pushtrue
+         setproperty Multiname("visible",[PrivateNamespace("*","448"),PackageNamespace(""),PackageNamespace("GUI.states"),PrivateNamespace("*","952"),PackageInternalNs("GUI.states"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-E-"),StaticProtectedNs("_-E-"),StaticProtectedNs("_-6K"),StaticProtectedNs("Object")])
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"topLeft")
+         getproperty Multiname("woodText",[PrivateNamespace("*","448"),PackageNamespace(""),PackageNamespace("GUI.states"),PrivateNamespace("*","952"),PackageInternalNs("GUI.states"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-E-"),StaticProtectedNs("_-E-"),StaticProtectedNs("_-6K"),StaticProtectedNs("Object")])
+         pushtrue
+         setproperty Multiname("visible",[PrivateNamespace("*","448"),PackageNamespace(""),PackageNamespace("GUI.states"),PrivateNamespace("*","952"),PackageInternalNs("GUI.states"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-E-"),StaticProtectedNs("_-E-"),StaticProtectedNs("_-6K"),StaticProtectedNs("Object")])
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"cash")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"mouseEnabled")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"cash")
+         pushtrue
+         setproperty QName(PackageNamespace(""),"visible")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"addCashButton")
+         pushtrue
+         setproperty QName(PackageNamespace(""),"visible")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"bgBar")
+         pushtrue
+         setproperty QName(PackageNamespace(""),"visible")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"_viralButtonPanel")
+         pushnull
+         ifne ofs009b
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         callpropvoid QName(PackageNamespace(""),"createViralButtons"), 0
+         jump ofs00a5
+ofs009b:
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"_viralButtonPanel")
+         callpropvoid QName(PackageNamespace(""),"show"), 0
+ofs00a5:
+         findpropstrict QName(PackageNamespace("GUI"),"ShieldDisplay")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"topRight")
+         constructprop QName(PackageNamespace("GUI"),"ShieldDisplay"), 1
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"iLevel")
+         pushbyte 6
+         ifnlt ofs00e1
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"topRight")
+         getproperty QName(PackageNamespace(""),"hudShield")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"visible")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getlex QName(PackageNamespace("managers"),"PlayerStatus")
+         getproperty QName(PackageNamespace(""),"EVT_LEVEL_UP")
+         getlocal0
+         getproperty QName(PrivateNamespace("*","448"),"onPlayerLevelUp")
+         callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+         jump ofs00ed
+ofs00e1:
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"topRight")
+         getproperty QName(PackageNamespace(""),"hudShield")
+         pushtrue
+         setproperty QName(PackageNamespace(""),"visible")
+ofs00ed:
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         callpropvoid QName(PackageNamespace(""),"showMagicBox"), 0
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         callpropvoid QName(PackageNamespace(""),"setPlayerInfo"), 0
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"options_panel")
+         pushshort -435
+         setproperty QName(PackageNamespace(""),"y")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"recuadroInfo")
+         pushbyte 123
+         setproperty QName(PackageNamespace(""),"y")
+         jump ofs0124
+         add_i
+         greaterequals
+         strictequals
+         getglobalscope
+         bitor
+         hasnext
+         setlocal3
+         multiply_i
+         getlocal2
+ofs0124:
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         pushtrue
+         setproperty QName(PackageNamespace(""),"recuadroShowed")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         callpropvoid QName(PackageNamespace(""),"hideRecuadro"), 0
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"barraAttackArriba")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"visible")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"btnExit")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"visible")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"experienceBar")
+         pushtrue
+         setproperty QName(PackageNamespace(""),"visible")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"topRight")
+         pushtrue
+         setproperty QName(PackageNamespace(""),"visible")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"questProgressButton")
+         getlex QName(PackageNamespace("flash.events"),"MouseEvent")
+         getproperty QName(PackageNamespace(""),"CLICK")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"openQuestProgressPopup")
+         callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"questProgressButton")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"visible")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"mcTrolls")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"visible")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Sound")
+         callpropvoid QName(PackageNamespace(""),"startMusic"), 0
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         callpropvoid QName(PackageNamespace(""),"setMouseToInquire"), 0
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         callpropvoid QName(PackageNamespace(""),"createButtonsHerramientas"), 0
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"skinMap")
+         setproperty QName(PackageNamespace(""),"skinMap")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"normalMouse")
+         pushstring "btnArrow"
+         callproperty QName(PackageNamespace(""),"getChildByName"), 1
+         getlex QName(PackageNamespace("flash.display"),"SimpleButton")
+         astypelate
+         coerce QName(PackageNamespace("flash.display"),"SimpleButton")
+         setlocal1
+         getlocal1
+         pushtrue
+         setproperty QName(PackageNamespace(""),"visible")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"normalMouse")
+         pushstring "btnNoArrow"
+         callproperty QName(PackageNamespace(""),"getChildByName"), 1
+         getlex QName(PackageNamespace("flash.display"),"SimpleButton")
+         astypelate
+         coerce QName(PackageNamespace("flash.display"),"SimpleButton")
+         setlocal2
+         getlocal2
+         pushfalse
+         setproperty QName(PackageNamespace(""),"visible")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         callpropvoid QName(PackageNamespace(""),"addMisionBox"), 0
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"storeButton")
+         pushtrue
+         setproperty QName(PackageNamespace(""),"visible")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"achievementsButton")
+         pushtrue
+         setproperty QName(PackageNamespace(""),"visible")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         jump ofs0210
+         convert_s
+         not
+         lshift
+         getlocal1
+         decrement_i
+         add_i
+         getglobalscope
+         swap
+         pushnan
+ofs0210:
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"giftButton")
+         pushtrue
+         setproperty QName(PackageNamespace(""),"visible")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"btnSelectAll")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"visible")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"btnSelectSpecials")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"visible")
+         getlocal0
+         findpropstrict QName(PackageNamespace("flash.utils"),"Timer")
+         pushshort 1000
+         constructprop QName(PackageNamespace("flash.utils"),"Timer"), 1
+         initproperty QName(PrivateNamespace("*","448"),"timer")
+         getlocal0
+         getproperty QName(PrivateNamespace("*","448"),"timer")
+         getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+         getproperty QName(PackageNamespace(""),"TIMER")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"check")
+         callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+         getlocal0
+         getproperty QName(PrivateNamespace("*","448"),"timer")
+         callpropvoid QName(PackageNamespace(""),"start"), 0
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         callpropvoid QName(PackageNamespace(""),"onFullScreenChange"), 0
+         returnvoid
+      end ; code
+   end ; body
+end ; method

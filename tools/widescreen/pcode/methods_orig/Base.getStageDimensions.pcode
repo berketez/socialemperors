@@ -1,0 +1,67 @@
+method
+   name null
+   returns QName(PackageNamespace(""),"Object")
+   
+   body
+      maxstack 4
+      localcount 2
+      initscopedepth 10
+      maxscopedepth 11
+      
+      code
+         getlocal0
+         pushscope
+         pushnull
+         jump ofs0010
+         dup
+         astypelate
+         bitxor
+         lshift
+         urshift
+         nextvalue
+         pushundefined
+         greaterthan
+         multiply
+ofs0010:
+         coerce QName(PackageNamespace("flash.display"),"Stage")
+         setlocal1
+         jump ofs0021
+         pushnull
+         astypelate
+         greaterthan
+         decrement_i
+         swap
+         convert_u
+         add
+         istypelate
+         convert_d
+ofs0021:
+         getlocal0
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         coerce QName(PackageNamespace("flash.display"),"Stage")
+         setlocal1
+         getlocal1
+         getproperty QName(PackageNamespace(""),"displayState")
+         getlex QName(PackageNamespace("flash.display"),"StageDisplayState")
+         getproperty QName(PackageNamespace(""),"FULL_SCREEN")
+         ifne ofs004a
+         pushstring "width"
+         getlocal1
+         getproperty QName(PackageNamespace(""),"fullScreenWidth")
+         pushstring "height"
+         getlocal1
+         getproperty QName(PackageNamespace(""),"fullScreenHeight")
+         newobject 2
+         returnvalue
+ofs004a:
+         pushstring "width"
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"STAGE_WIDTH")
+         pushstring "height"
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"STAGE_HEIGHT")
+         newobject 2
+         returnvalue
+      end ; code
+   end ; body
+end ; method

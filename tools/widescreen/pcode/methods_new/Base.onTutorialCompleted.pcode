@@ -1,0 +1,68 @@
+method
+   name null
+   param QName(PackageNamespace("flash.events"),"Event")
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 3
+      localcount 3
+      initscopedepth 10
+      maxscopedepth 11
+      
+      code
+         getlocal0
+         pushscope
+         findpropstrict QName(PackageNamespace("core"),"TutorialMain")
+         jump ofs001f
+         getlocal0
+         negate_i
+         hasnext
+         negate_i
+         increment_i
+         getlocal0
+         increment
+         bitor
+         newactivation
+         jump ofs0016
+ofs0016:
+         decrement
+         setlocal2
+         bitxor
+         istypelate
+         modulo
+         greaterequals
+         istypelate
+         istypelate
+         convert_b
+ofs001f:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tutorial")
+         callproperty QName(PackageNamespace("core"),"TutorialMain"), 1
+         getlex QName(PackageNamespace("core"),"TutorialMain")
+         getproperty QName(PackageNamespace(""),"TUTORIAL_COMPLETED")
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"onTutorialCompleted")
+         callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Gui")
+         callpropvoid QName(PackageNamespace(""),"onFullScreenChange"), 0
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"ENABLE_FAKE_FRIENDS")
+         iffalse ofs0042
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*"),"testABFakeNeighbours"), 0
+ofs0042:
+         getlocal0
+         pushbyte -1
+         dup
+         setlocal2
+         initproperty QName(PrivateNamespace("*"),"tutorialAfterPopupStep")
+         getlocal2
+         kill 2
+         pop
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"checkForNextAfterTutorialPopup"), 0
+         returnvoid
+      end ; code
+   end ; body
+end ; method

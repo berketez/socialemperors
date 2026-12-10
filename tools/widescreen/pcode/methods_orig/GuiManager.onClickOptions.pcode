@@ -1,0 +1,41 @@
+method
+   name null
+   flag HAS_OPTIONAL
+   param QName(PackageNamespace("flash.events"),"Event")
+   optional Null()
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 1
+      localcount 2
+      initscopedepth 11
+      maxscopedepth 12
+      
+      code
+         getlocal0
+         pushscope
+         getlocal0
+         jump ofs0010
+         not
+         swap
+         getglobalscope
+         getlocal1
+         hasnext
+         astypelate
+         typeof
+         increment_i
+         rshift
+ofs0010:
+         getproperty QName(PrivateNamespace("*","3"),"bOptionsHidden")
+         iffalse ofs0021
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"onUnrollOptions"), 0
+         jump ofs0026
+ofs0021:
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"onRollOptions"), 0
+ofs0026:
+         returnvoid
+      end ; code
+   end ; body
+end ; method

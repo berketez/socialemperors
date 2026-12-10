@@ -1,0 +1,107 @@
+method
+   name null
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 5
+      localcount 4
+      initscopedepth 5
+      maxscopedepth 6
+      
+      code
+         getlocal0
+         pushscope
+         getlocal0
+         jump ofs0013
+         multiply
+         kill 2
+         dup
+         setlocal2
+         pushtrue
+         setlocal2
+         increment_i
+         inclocal_i 2
+         inclocal 2
+ofs0013:
+         getproperty QName(PrivateNamespace("*","342"),"hud")
+         pushnull
+         ifne ofs001c
+         returnvoid
+ofs001c:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         coerce QName(PackageNamespace("flash.display"),"Stage")
+         setlocal1
+         pushbyte 0
+         convert_d
+         setlocal2
+         getlocal1
+         getproperty QName(PackageNamespace(""),"displayState")
+         getlex QName(PackageNamespace("flash.display"),"StageDisplayState")
+         getproperty QName(PackageNamespace(""),"FULL_SCREEN")
+         jump ofs0043
+         add
+         checkfilter
+         convert_i
+         checkfilter
+         getlocal2
+         inclocal_i 2
+         setlocal2
+         getlocal2
+         multiply
+ofs0043:
+         ifne ofs0052
+         getlocal1
+         getproperty QName(PackageNamespace(""),"fullScreenHeight")
+         convert_d
+         setlocal2
+         jump ofs0069
+ofs0052:
+         pushshort 600
+         convert_d
+         setlocal2
+         jump ofs0069
+         inclocal 2
+         kill 2
+         kill 2
+         greaterequals
+         kill 2
+         subtract
+         inclocal 2
+         setlocal2
+         setlocal2
+ofs0069:
+         getlocal0
+         getproperty QName(PrivateNamespace("*","342"),"hud")
+         findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+         pushbyte 0
+         getlocal2
+         pushbyte 50
+         subtract
+         constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+         callproperty QName(PackageNamespace(""),"globalToLocal"), 1
+         coerce QName(PackageNamespace("flash.geom"),"Point")
+         setlocal3
+         getlocal0
+         getproperty QName(PrivateNamespace("*","342"),"hud")
+         getproperty QName(PackageNamespace(""),"btnAttack")
+         getlocal3
+         getproperty QName(PackageNamespace(""),"y")
+         setproperty QName(PackageNamespace(""),"y")
+         getlocal0
+         getproperty QName(PrivateNamespace("*","342"),"hud")
+         getproperty QName(PackageNamespace(""),"btnFindNext")
+         getlocal3
+         getproperty QName(PackageNamespace(""),"y")
+         setproperty QName(PackageNamespace(""),"y")
+         getlocal0
+         getproperty QName(PrivateNamespace("*","342"),"hud")
+         getproperty QName(PackageNamespace(""),"btnMyTown")
+         getlocal3
+         getproperty QName(PackageNamespace(""),"y")
+         setproperty QName(PackageNamespace(""),"y")
+         returnvoid
+      end ; code
+   end ; body
+end ; method

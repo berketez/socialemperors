@@ -1,0 +1,28 @@
+method
+   name null
+   returns QName(PackageNamespace(""),"Object")
+
+   body
+      maxstack 4
+      localcount 2
+      initscopedepth 10
+      maxscopedepth 11
+
+      code
+         getlocal0
+         pushscope
+         getlocal0
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         coerce QName(PackageNamespace("flash.display"),"Stage")
+         setlocal1
+         pushstring "width"
+         getlocal1
+         getproperty QName(PackageNamespace(""),"stageWidth")
+         pushstring "height"
+         getlocal1
+         getproperty QName(PackageNamespace(""),"stageHeight")
+         newobject 2
+         returnvalue
+      end ; code
+   end ; body
+end ; method

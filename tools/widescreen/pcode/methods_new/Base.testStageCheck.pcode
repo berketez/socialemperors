@@ -1,0 +1,133 @@
+method
+   name null
+   flag HAS_OPTIONAL
+   param QName(PackageNamespace("flash.events"),"Event")
+   optional Null()
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 3
+      localcount 2
+      initscopedepth 10
+      maxscopedepth 11
+      
+      code
+         getlocal0
+         pushscope
+         getlocal0
+         jump ofs0010
+         not
+         hasnext
+         coerce_a
+         urshift
+         urshift
+         increment
+         divide
+         decrement
+         pushwith
+ofs0010:
+         getlex QName(PackageNamespace("flash.events"),"Event")
+         getproperty QName(PackageNamespace(""),"ADDED_TO_STAGE")
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"testStageCheck")
+         callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+         getlocal0
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         pushnull
+         ifeq ofs0040
+         getlocal0
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         getlex QName(PackageNamespace("flash.display"),"StageScaleMode")
+         getproperty QName(PackageNamespace(""),"NO_SCALE")
+         setproperty QName(PackageNamespace(""),"scaleMode")
+         getlocal0
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         getlex QName(PackageNamespace("flash.display"),"StageAlign")
+         getproperty QName(PackageNamespace(""),"TOP_LEFT")
+         setproperty QName(PackageNamespace(""),"align")
+ofs0040:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"canStart")
+         convert_b
+         dup
+         iffalse ofs006d
+         pop
+         getlocal0
+         jump ofs0059
+         dxnslate
+         negate_i
+         getlocal3
+         pushundefined
+         newactivation
+         pushwith
+         pushwith
+         divide
+         getlocal2
+ofs0059:
+         getproperty QName(PackageNamespace(""),"fontsLoader")
+         coerce_a
+         convert_b
+         dup
+         iffalse ofs006d
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"fontsLoader")
+         getproperty QName(PackageNamespace(""),"loaded")
+         coerce_a
+         convert_b
+ofs006d:
+         iffalse ofs009d
+         getlocal0
+         getproperty QName(PackageNamespace(""),"timerWaitingKeyboard")
+         pushnull
+         ifeq ofs0093
+         getlocal0
+         getproperty QName(PackageNamespace(""),"timerWaitingKeyboard")
+         callpropvoid QName(PackageNamespace(""),"stop"), 0
+         jump ofs008e
+         convert_u
+         pushtrue
+         pushnull
+         rshift
+         not
+         convert_u
+         equals
+         pop
+         pushwith
+ofs008e:
+         getlocal0
+         pushnull
+         initproperty QName(PackageNamespace(""),"timerWaitingKeyboard")
+ofs0093:
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*"),"mainLoaded"), 0
+         jump ofs00d1
+ofs009d:
+         getlocal0
+         pushtrue
+         initproperty QName(PackageNamespace(""),"bDenyDealSpot")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"timerWaitingKeyboard")
+         pushnull
+         ifne ofs00d1
+         getlocal0
+         findpropstrict QName(PackageNamespace("flash.utils"),"Timer")
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"TIMER_WAITING_KEYBOARD")
+         constructprop QName(PackageNamespace("flash.utils"),"Timer"), 1
+         setproperty QName(PackageNamespace(""),"timerWaitingKeyboard")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"timerWaitingKeyboard")
+         callpropvoid QName(PackageNamespace(""),"start"), 0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"timerWaitingKeyboard")
+         getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+         getproperty QName(PackageNamespace(""),"TIMER")
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"testStageCheck")
+         callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+ofs00d1:
+         returnvoid
+      end ; code
+   end ; body
+end ; method

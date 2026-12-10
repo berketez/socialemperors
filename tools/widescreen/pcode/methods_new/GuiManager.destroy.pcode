@@ -1,0 +1,159 @@
+method
+   name null
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 3
+      localcount 4
+      initscopedepth 11
+      maxscopedepth 12
+      
+      code
+         getlocal0
+         pushscope
+         pushundefined
+         jump ofs0012
+         setlocal2
+         negate
+         kill 2
+         coerce_a
+         nextname
+         astypelate
+         lessthan
+         inclocal_i 2
+         pushwith
+ofs0012:
+         coerce_a
+         setlocal1
+         findproperty QName(PackageNamespace(""),"mouseChildren")
+         pushfalse
+         initproperty QName(PackageNamespace(""),"mouseChildren")
+         findproperty QName(PackageNamespace(""),"mouseEnabled")
+         pushfalse
+         initproperty QName(PackageNamespace(""),"mouseEnabled")
+         pushbyte 0
+         setlocal2
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buttons")
+         coerce_a
+         setlocal3
+         jump ofs0040
+ofs002f:
+         label
+         getlocal3
+         getlocal2
+         nextvalue
+         coerce_a
+         setlocal1
+         getlocal1
+         pushnull
+         ifeq ofs0040
+         getlocal1
+         callpropvoid Multiname("destroy",[PrivateNamespace("*","3"),PackageNamespace(""),PackageNamespace("GUI"),PrivateNamespace("*","13"),PackageInternalNs("GUI"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-FQ"),StaticProtectedNs("_-FQ"),StaticProtectedNs("GuiMC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")]), 0
+ofs0040:
+         hasnext2 3, 2
+         iftrue ofs002f
+         kill 3
+         kill 2
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         getlex QName(PackageNamespace("flash.events"),"FullScreenEvent")
+         getproperty QName(PackageNamespace(""),"FULL_SCREEN")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"onFullScreenChange")
+         callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         getlex QName(PackageNamespace("flash.events"),"Event")
+         getproperty QName(PackageNamespace(""),"RESIZE")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"onFullScreenChange")
+         callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+         jump ofs0070
+         hasnext
+         inclocal_i 2
+         convert_d
+         pushfalse
+         declocal 2
+         negate_i
+         inclocal_i 2
+         declocal 2
+         increment_i
+ofs0070:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buttons")
+         pushbyte 7
+         getproperty MultinameL([PrivateNamespace("*","3"),PackageNamespace(""),PackageNamespace("GUI"),PrivateNamespace("*","13"),PackageInternalNs("GUI"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-FQ"),StaticProtectedNs("_-FQ"),StaticProtectedNs("GuiMC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("flash.events"),"MouseEvent")
+         getproperty QName(PackageNamespace(""),"CLICK")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"onFullScreenChange")
+         callpropvoid Multiname("removeEventListener",[PrivateNamespace("*","3"),PackageNamespace(""),PackageNamespace("GUI"),PrivateNamespace("*","13"),PackageInternalNs("GUI"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-FQ"),StaticProtectedNs("_-FQ"),StaticProtectedNs("GuiMC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")]), 2
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"returnHome")
+         getlex QName(PackageNamespace("flash.events"),"MouseEvent")
+         getproperty QName(PackageNamespace(""),"MOUSE_DOWN")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"returnToMap")
+         callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"normalMouse")
+         getlex QName(PackageNamespace("flash.events"),"MouseEvent")
+         getproperty QName(PackageNamespace(""),"MOUSE_DOWN")
+         getlocal0
+         getproperty QName(PrivateNamespace("*","3"),"openMouseMenu")
+         callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"bulldozer")
+         getlex QName(PackageNamespace("flash.events"),"MouseEvent")
+         getproperty QName(PackageNamespace(""),"MOUSE_DOWN")
+         getlocal0
+         jump ofs00c9
+         nextvalue
+         inclocal 2
+         getlocal0
+         add
+         declocal_i 2
+         negate
+         negate
+         pushnan
+         equals
+ofs00c9:
+         getproperty QName(PrivateNamespace("*","3"),"bulldozeMouse")
+         callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+         getlocal0
+         getproperty QName(PackageNamespace(""),"topRight")
+         getproperty QName(PackageNamespace(""),"nameText")
+         getlex QName(PackageNamespace("flash.events"),"MouseEvent")
+         getproperty QName(PackageNamespace(""),"MOUSE_OVER")
+         getlocal0
+         getproperty QName(PrivateNamespace("*","3"),"showExperienceToolTip")
+         callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+         getlocal0
+         getproperty QName(PackageNamespace(""),"topRight")
+         getproperty QName(PackageNamespace(""),"nameText")
+         getlex QName(PackageNamespace("flash.events"),"MouseEvent")
+         getproperty QName(PackageNamespace(""),"MOUSE_OUT")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"hideToolTip")
+         callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+         getlocal0
+         getproperty QName(PackageNamespace(""),"topRight")
+         getproperty QName(PackageNamespace(""),"nameText")
+         getlex QName(PackageNamespace("flash.events"),"MouseEvent")
+         getproperty QName(PackageNamespace(""),"MOUSE_DOWN")
+         getlocal0
+         getproperty QName(PrivateNamespace("*","3"),"popUpNameTown")
+         callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+         getlex QName(PackageNamespace(""),"parent")
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"removeChild"), 1
+         returnvoid
+      end ; code
+   end ; body
+end ; method

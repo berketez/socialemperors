@@ -1,0 +1,353 @@
+method
+   name null
+   returns QName(PackageNamespace(""),"void")
+
+   body
+      maxstack 6
+      localcount 5
+      initscopedepth 5
+      maxscopedepth 6
+
+      code
+         getlocal0
+         pushscope
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         coerce QName(PackageNamespace("flash.display"),"Stage")
+         setlocal1
+         getlocal1
+         iftrue Lstage
+         getlex QName(PackageNamespace("utils"),"DebugErrors")
+         pushstring "Stage is NULL when setting full screen mode"
+         callpropvoid QName(PackageNamespace(""),"throwError"), 1
+         returnvoid
+Lstage:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"tutorialMode")
+         iffalse Lwide
+         getlocal1
+         getlex QName(PackageNamespace("flash.display"),"StageScaleMode")
+         getproperty QName(PackageNamespace(""),"SHOW_ALL")
+         setproperty QName(PackageNamespace(""),"scaleMode")
+         getlocal1
+         pushstring ""
+         setproperty QName(PackageNamespace(""),"align")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         pushbyte 0
+         setproperty QName(PackageNamespace(""),"x")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         pushshort 525
+         setproperty QName(PackageNamespace(""),"y")
+         pushbyte 0
+         getlocal0
+         getproperty QName(PrivateNamespace("*","448"),"fullscreenYShift")
+         subtract
+         convert_i
+         setlocal3
+         getlocal0
+         pushbyte 0
+         setproperty QName(PrivateNamespace("*","448"),"fullscreenYShift")
+         getlocal0
+         pushbyte 0
+         setproperty QName(PrivateNamespace("*","448"),"fullscreenXShift")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"experienceBar")
+         dup
+         getproperty QName(PackageNamespace(""),"y")
+         getlocal3
+         add
+         setproperty QName(PackageNamespace(""),"y")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"topLeft")
+         dup
+         getproperty QName(PackageNamespace(""),"y")
+         getlocal3
+         add
+         setproperty QName(PackageNamespace(""),"y")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"topRight")
+         dup
+         getproperty QName(PackageNamespace(""),"y")
+         getlocal3
+         add
+         setproperty QName(PackageNamespace(""),"y")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"barraAttackArriba")
+         dup
+         getproperty QName(PackageNamespace(""),"y")
+         getlocal3
+         add
+         setproperty QName(PackageNamespace(""),"y")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"cash")
+         dup
+         getproperty QName(PackageNamespace(""),"y")
+         getlocal3
+         add
+         setproperty QName(PackageNamespace(""),"y")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"addCashButton")
+         dup
+         getproperty QName(PackageNamespace(""),"y")
+         getlocal3
+         add
+         setproperty QName(PackageNamespace(""),"y")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"zoomSlider")
+         pushshort 736
+         setproperty QName(PackageNamespace(""),"x")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"bgBar")
+         pushbyte -49
+         setproperty QName(PackageNamespace(""),"y")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"missionBox")
+         pushnull
+         ifeq LmissionT
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"missionBox")
+         callpropvoid QName(PackageNamespace(""),"adjustToScreen"), 0
+LmissionT:
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"viralButtonPanel")
+         pushnull
+         ifeq LviralT
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"viralButtonPanel")
+         pushshort 760
+         setproperty QName(PackageNamespace(""),"x")
+LviralT:
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"storeWindow")
+         pushnull
+         ifeq Lcenter
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"storeWindow")
+         pushshort -500
+         setproperty Multiname("y",[PrivateNamespace("*","448"),PackageNamespace(""),PackageNamespace("GUI.states"),PrivateNamespace("*","952"),PackageInternalNs("GUI.states"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-E-"),StaticProtectedNs("_-E-"),StaticProtectedNs("_-6K"),StaticProtectedNs("Object")])
+         jump Lcenter
+Lwide:
+         getlocal1
+         getlex QName(PackageNamespace("flash.display"),"StageScaleMode")
+         getproperty QName(PackageNamespace(""),"NO_SCALE")
+         setproperty QName(PackageNamespace(""),"scaleMode")
+         getlocal1
+         getlex QName(PackageNamespace("flash.display"),"StageAlign")
+         getproperty QName(PackageNamespace(""),"TOP_LEFT")
+         setproperty QName(PackageNamespace(""),"align")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         callproperty QName(PackageNamespace(""),"getStageDimensions"), 0
+         coerce QName(PackageNamespace(""),"Object")
+         setlocal2
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getlocal2
+         getproperty Multiname("height",[PrivateNamespace("*","448"),PackageNamespace(""),PackageNamespace("GUI.states"),PrivateNamespace("*","952"),PackageInternalNs("GUI.states"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-E-"),StaticProtectedNs("_-E-"),StaticProtectedNs("_-6K"),StaticProtectedNs("Object")])
+         pushbyte 125
+         subtract
+         setproperty QName(PackageNamespace(""),"y")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getlocal2
+         getproperty Multiname("width",[PrivateNamespace("*","448"),PackageNamespace(""),PackageNamespace("GUI.states"),PrivateNamespace("*","952"),PackageInternalNs("GUI.states"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-E-"),StaticProtectedNs("_-E-"),StaticProtectedNs("_-6K"),StaticProtectedNs("Object")])
+         pushbyte 2
+         divide
+         pushshort 380
+         subtract
+         setproperty QName(PackageNamespace(""),"x")
+         getlocal0
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"x")
+         setproperty QName(PrivateNamespace("*","448"),"fullscreenXShift")
+         pushshort 525
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"y")
+         subtract
+         convert_i
+         setlocal 4
+         getlocal 4
+         getlocal0
+         getproperty QName(PrivateNamespace("*","448"),"fullscreenYShift")
+         subtract
+         convert_i
+         setlocal3
+         getlocal0
+         getlocal 4
+         setproperty QName(PrivateNamespace("*","448"),"fullscreenYShift")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"experienceBar")
+         dup
+         getproperty QName(PackageNamespace(""),"y")
+         getlocal3
+         add
+         setproperty QName(PackageNamespace(""),"y")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"topLeft")
+         dup
+         getproperty QName(PackageNamespace(""),"y")
+         getlocal3
+         add
+         setproperty QName(PackageNamespace(""),"y")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"topRight")
+         dup
+         getproperty QName(PackageNamespace(""),"y")
+         getlocal3
+         add
+         setproperty QName(PackageNamespace(""),"y")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"barraAttackArriba")
+         dup
+         getproperty QName(PackageNamespace(""),"y")
+         getlocal3
+         add
+         setproperty QName(PackageNamespace(""),"y")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"cash")
+         dup
+         getproperty QName(PackageNamespace(""),"y")
+         getlocal3
+         add
+         setproperty QName(PackageNamespace(""),"y")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"addCashButton")
+         dup
+         getproperty QName(PackageNamespace(""),"y")
+         getlocal3
+         add
+         setproperty QName(PackageNamespace(""),"y")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"zoomSlider")
+         getlocal2
+         getproperty Multiname("width",[PrivateNamespace("*","448"),PackageNamespace(""),PackageNamespace("GUI.states"),PrivateNamespace("*","952"),PackageInternalNs("GUI.states"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-E-"),StaticProtectedNs("_-E-"),StaticProtectedNs("_-6K"),StaticProtectedNs("Object")])
+         pushbyte 24
+         subtract
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"x")
+         subtract
+         setproperty QName(PackageNamespace(""),"x")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"bgBar")
+         pushbyte 0
+         setproperty QName(PackageNamespace(""),"y")
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"missionBox")
+         pushnull
+         ifeq Lmission
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"missionBox")
+         callpropvoid QName(PackageNamespace(""),"adjustToScreen"), 0
+Lmission:
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"viralButtonPanel")
+         pushnull
+         ifeq Lviral
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"viralButtonPanel")
+         pushshort 760
+         getlocal2
+         getproperty Multiname("width",[PrivateNamespace("*","448"),PackageNamespace(""),PackageNamespace("GUI.states"),PrivateNamespace("*","952"),PackageInternalNs("GUI.states"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-E-"),StaticProtectedNs("_-E-"),StaticProtectedNs("_-6K"),StaticProtectedNs("Object")])
+         pushshort 760
+         subtract
+         pushbyte 2
+         divide
+         add
+         setproperty QName(PackageNamespace(""),"x")
+Lviral:
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"storeWindow")
+         pushnull
+         ifeq Lstore
+         getlex QName(ProtectedNamespace("_-6K"),"gm")
+         getproperty QName(PackageNamespace(""),"storeWindow")
+         getlocal2
+         getproperty Multiname("height",[PrivateNamespace("*","448"),PackageNamespace(""),PackageNamespace("GUI.states"),PrivateNamespace("*","952"),PackageInternalNs("GUI.states"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-E-"),StaticProtectedNs("_-E-"),StaticProtectedNs("_-6K"),StaticProtectedNs("Object")])
+         negate
+         pushbyte 2
+         divide
+         pushshort 150
+         subtract
+         setproperty Multiname("y",[PrivateNamespace("*","448"),PackageNamespace(""),PackageNamespace("GUI.states"),PrivateNamespace("*","952"),PackageInternalNs("GUI.states"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-E-"),StaticProtectedNs("_-E-"),StaticProtectedNs("_-6K"),StaticProtectedNs("Object")])
+Lstore:
+Lcenter:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         callpropvoid QName(PackageNamespace(""),"centerBuildings"), 0
+Ltry:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         getproperty QName(PackageNamespace(""),"confirmWindow")
+         pushnull
+         ifeq Lconfirm
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         callpropvoid QName(PackageNamespace(""),"centerConfirmWindow"), 0
+Lconfirm:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         getproperty QName(PackageNamespace(""),"alertWindow")
+         pushnull
+         ifeq Lalert
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         callpropvoid QName(PackageNamespace(""),"centerAlertWindow"), 0
+Lalert:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"bGamePaused")
+         iffalse Lpause
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"mcCortinaPaused")
+         pushnull
+         ifeq Lpause
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"mcGamePaused")
+         pushnull
+         ifeq Lpause
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"mcCortinaPaused")
+         getlocal1
+         getproperty QName(PackageNamespace(""),"stageWidth")
+         setproperty QName(PackageNamespace(""),"scaleX")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"mcCortinaPaused")
+         getlocal1
+         getproperty QName(PackageNamespace(""),"stageHeight")
+         setproperty QName(PackageNamespace(""),"scaleY")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"mcGamePaused")
+         getlocal1
+         getproperty QName(PackageNamespace(""),"stageWidth")
+         pushbyte 2
+         divide
+         setproperty QName(PackageNamespace(""),"x")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"mcGamePaused")
+         getlocal1
+         getproperty QName(PackageNamespace(""),"stageHeight")
+         pushbyte 2
+         divide
+         setproperty QName(PackageNamespace(""),"y")
+Lpause:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         callpropvoid QName(PackageNamespace(""),"centerPopups"), 0
+Ltryend:
+         jump Lret
+Lcatch:
+         getlocal0
+         pushscope
+         pop
+Lret:
+         returnvoid
+      end ; code
+      try from Ltry to Ltryend target Lcatch type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"e") end
+   end ; body
+end ; method

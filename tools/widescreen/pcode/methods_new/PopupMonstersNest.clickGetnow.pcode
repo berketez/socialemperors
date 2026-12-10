@@ -1,0 +1,143 @@
+method
+   name null
+   param QName(PackageNamespace("flash.events"),"MouseEvent")
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 16
+      localcount 6
+      initscopedepth 11
+      maxscopedepth 12
+      
+      code
+         getlocal0
+         pushscope
+         pushfalse
+         setlocal 4
+Lsu_try:
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         getproperty QName(PackageNamespace(""),"available")
+         iffalse Lsu_tryend
+         getlocal1
+         getproperty QName(PackageNamespace(""),"currentTarget")
+         dup
+         getproperty QName(PackageNamespace(""),"stage")
+         callproperty QName(PackageNamespace(""),"getBounds"), 1
+         setlocal 5
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "SE_APP.speedUp"
+         pushstring "monsterNest"
+         pushstring ""
+         getlocal 5
+         getproperty QName(PackageNamespace(""),"x")
+         getlocal 5
+         getproperty QName(PackageNamespace(""),"y")
+         getlocal 5
+         getproperty QName(PackageNamespace(""),"width")
+         getlocal 5
+         getproperty QName(PackageNamespace(""),"height")
+         getlocal0
+         callproperty QName(PrivateNamespace("*","31"),"getCash"), 0
+         callproperty QName(PackageNamespace(""),"call"), 8
+         pushtrue
+         strictequals
+         setlocal 4
+Lsu_tryend:
+         jump Lsu_after
+Lsu_catch:
+         getlocal0
+         pushscope
+         pop
+Lsu_after:
+         getlocal 4
+         iffalse Lsu_orig
+         returnvoid
+Lsu_orig:
+         getlocal0
+         jump ofs0011
+         pushfalse
+         setlocal2
+         setlocal2
+         declocal 2
+         rshift
+         instanceof
+         add_i
+         setlocal2
+         swap
+ofs0011:
+         callproperty QName(PrivateNamespace("*","31"),"getCash"), 0
+         convert_i
+         setlocal2
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getlocal2
+         getlex QName(PackageNamespace("core.statics"),"CostType")
+         getproperty QName(PackageNamespace(""),"CASH")
+         callproperty QName(PackageNamespace(""),"canAfford"), 2
+         iffalse ofs008e
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         jump ofs003d
+         inclocal 2
+         bitxor
+         add_i
+         declocal 2
+         declocal 2
+         astypelate
+         setlocal2
+         astypelate
+         popscope
+ofs003d:
+         pushbyte 0
+         getlocal2
+         negate
+         callpropvoid QName(PackageNamespace(""),"adjustStats"), 2
+         getlocal0
+         getlex QName(PackageNamespace("core"),"Base")
+         jump ofs0058
+         inclocal 2
+         increment
+         declocal 2
+         pushscope
+         getlocal2
+         getlocal2
+         bitor
+         getlocal2
+         kill 2
+ofs0058:
+         getproperty QName(PackageNamespace(""),"Player")
+         pushbyte 0
+         dup
+         setlocal3
+         setproperty QName(PackageNamespace(""),"timeStampTakeCareMonster")
+         getlocal3
+         kill 3
+         initproperty QName(PrivateNamespace("*","31"),"_time")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Commands")
+         pushstring "cmd"
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"CMD_MONSTER_BUY_STEP_CASH")
+         pushstring "args"
+         getlocal2
+         newarray 1
+         newobject 2
+         pushtrue
+         callpropvoid QName(PackageNamespace(""),"addCommand"), 2
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*","31"),"finishCountdown"), 0
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*","31"),"stepReady"), 0
+         jump ofs009b
+ofs008e:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         getlex QName(PackageNamespace("core.statics"),"CostType")
+         getproperty QName(PackageNamespace(""),"CASH")
+         callpropvoid QName(PackageNamespace(""),"moneyConfirm"), 1
+ofs009b:
+         returnvoid
+      end ; code
+      try from Lsu_try to Lsu_tryend target Lsu_catch type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"e") end
+   end ; body
+end ; method

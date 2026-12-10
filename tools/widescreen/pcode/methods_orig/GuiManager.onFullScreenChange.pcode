@@ -1,0 +1,43 @@
+method
+   name null
+   flag HAS_OPTIONAL
+   param QName(PackageNamespace("flash.events"),"FullScreenEvent")
+   optional Null()
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 2
+      localcount 3
+      initscopedepth 11
+      maxscopedepth 12
+      
+      code
+         getlocal0
+         pushscope
+         pushnull
+         jump ofs0010
+         getlocal2
+         modulo
+         lessthan
+         pushnull
+         convert_d
+         pushnan
+         urshift
+         negate_i
+         add
+ofs0010:
+         coerce QName(PackageNamespace("flash.geom"),"Point")
+         setlocal2
+         getlocal0
+         getproperty QName(PackageNamespace(""),"sigFullScreenChange")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         getproperty QName(PackageNamespace(""),"displayState")
+         callpropvoid QName(PackageNamespace(""),"dispatch"), 1
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"onRollOptions"), 0
+         returnvoid
+      end ; code
+   end ; body
+end ; method

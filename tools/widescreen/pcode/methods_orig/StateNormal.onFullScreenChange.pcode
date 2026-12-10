@@ -1,0 +1,40 @@
+method
+   name null
+   param QName(PackageNamespace(""),"String")
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 2
+      localcount 2
+      initscopedepth 5
+      maxscopedepth 6
+      
+      code
+         getlocal0
+         pushscope
+         getlocal1
+         jump ofs0010
+         lshift
+         negate_i
+         greaterequals
+         negate
+         astypelate
+         bitor
+         decrement
+         pushundefined
+         nextvalue
+ofs0010:
+         getlex QName(PackageNamespace("flash.display"),"StageDisplayState")
+         getproperty QName(PackageNamespace(""),"FULL_SCREEN")
+         ifne ofs0024
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*","448"),"setFullScreen"), 0
+         jump ofs002a
+ofs0024:
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*","448"),"setNormalScreen"), 0
+ofs002a:
+         returnvoid
+      end ; code
+   end ; body
+end ; method

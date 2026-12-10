@@ -1,0 +1,62 @@
+method
+   name null
+   flag HAS_OPTIONAL
+   param QName(PackageNamespace("flash.events"),"Event")
+   optional Null()
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 8
+      localcount 3
+      initscopedepth 11
+      maxscopedepth 12
+      
+      code
+         getlocal0
+         pushscope
+Ltry:
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         getproperty QName(PackageNamespace(""),"available")
+         iffalse Ltryend
+         getlocal0
+         getproperty QName(PackageNamespace(""),"options_panel")
+         getproperty Multiname("bo",[PrivateNamespace("*","3"),PackageNamespace(""),PackageNamespace("GUI"),PrivateNamespace("*","13"),PackageInternalNs("GUI"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-FQ"),StaticProtectedNs("_-FQ"),StaticProtectedNs("GuiMC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlocal0
+         getproperty QName(PackageNamespace(""),"stage")
+         callproperty Multiname("getBounds",[PrivateNamespace("*","3"),PackageNamespace(""),PackageNamespace("GUI"),PrivateNamespace("*","13"),PackageInternalNs("GUI"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-FQ"),StaticProtectedNs("_-FQ"),StaticProtectedNs("GuiMC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")]), 1
+         setlocal2
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "SE_APP.gameOptions"
+         getlocal0
+         getproperty QName(PrivateNamespace("*","3"),"bOptionsHidden")
+         getlocal2
+         getproperty QName(PackageNamespace(""),"x")
+         getlocal2
+         getproperty QName(PackageNamespace(""),"y")
+         getlocal2
+         getproperty QName(PackageNamespace(""),"width")
+         getlocal2
+         getproperty QName(PackageNamespace(""),"height")
+         callpropvoid QName(PackageNamespace(""),"call"), 6
+Ltryend:
+         jump Lgo
+Lcatch:
+         getlocal0
+         pushscope
+         pop
+Lgo:
+         getlocal0
+         getproperty QName(PrivateNamespace("*","3"),"bOptionsHidden")
+         iffalse Lroll
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"onUnrollOptions"), 0
+         jump Lend
+Lroll:
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"onRollOptions"), 0
+Lend:
+         returnvoid
+      end ; code
+      try from Ltry to Ltryend target Lcatch type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"e") end
+   end ; body
+end ; method

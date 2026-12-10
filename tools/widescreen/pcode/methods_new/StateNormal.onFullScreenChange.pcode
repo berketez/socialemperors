@@ -1,0 +1,20 @@
+method
+   name null
+   param QName(PackageNamespace(""),"String")
+   returns QName(PackageNamespace(""),"void")
+
+   body
+      maxstack 2
+      localcount 2
+      initscopedepth 5
+      maxscopedepth 6
+
+      code
+         getlocal0
+         pushscope
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*","448"),"setFullScreen"), 0
+         returnvoid
+      end ; code
+   end ; body
+end ; method

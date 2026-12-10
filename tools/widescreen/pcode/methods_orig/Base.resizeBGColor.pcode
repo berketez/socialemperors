@@ -1,0 +1,51 @@
+method
+   name null
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 5
+      localcount 1
+      initscopedepth 10
+      maxscopedepth 11
+      
+      code
+         getlocal0
+         pushscope
+         getlocal0
+         jump ofs0010
+         convert_d
+         convert_s
+         popscope
+         popscope
+         decrement
+         astypelate
+         convert_o
+         strictequals
+         multiply_i
+ofs0010:
+         getproperty QName(PackageNamespace(""),"backGroundColorShape")
+         pushnull
+         ifeq ofs0043
+         getlocal0
+         getproperty QName(PackageNamespace(""),"backGroundColorShape")
+         getproperty QName(PackageNamespace(""),"graphics")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bgColor")
+         callpropvoid QName(PackageNamespace(""),"beginFill"), 1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"backGroundColorShape")
+         getproperty QName(PackageNamespace(""),"graphics")
+         pushbyte 0
+         dup
+         getlocal0
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         getproperty QName(PackageNamespace(""),"stageWidth")
+         getlocal0
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         getproperty QName(PackageNamespace(""),"stageHeight")
+         callpropvoid QName(PackageNamespace(""),"drawRect"), 4
+ofs0043:
+         returnvoid
+      end ; code
+   end ; body
+end ; method

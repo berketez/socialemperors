@@ -1,0 +1,101 @@
+method
+   name null
+   param QName(PackageNamespace("flash.display"),"DisplayObject")
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 4
+      localcount 4
+      initscopedepth 11
+      maxscopedepth 12
+      
+      code
+         getlocal0
+         pushscope
+         findpropstrict QName(PackageNamespace(""),"setChildIndex")
+         jump ofs0014
+         declocal 2
+         getglobalscope
+         inclocal_i 2
+         swap
+         negate
+         dup
+         checkfilter
+         getlocal2
+         nextvalue
+ofs0014:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"storeWindow")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"numChildren")
+         decrement
+         callpropvoid QName(PackageNamespace(""),"setChildIndex"), 2
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         callproperty QName(PackageNamespace(""),"getStageDimensions"), 0
+         coerce QName(PackageNamespace(""),"Object")
+         setlocal2
+         getlocal0
+         getproperty QName(PrivateNamespace("*","3"),"buttonCover")
+         jump ofs0043
+         kill 2
+         getlocal2
+         inclocal_i 2
+         kill 2
+         popscope
+         inclocal 2
+         declocal_i 2
+         add
+         inclocal_i 2
+ofs0043:
+         getlocal2
+         getproperty Multiname("width",[PrivateNamespace("*","3"),PackageNamespace(""),PackageNamespace("GUI"),PrivateNamespace("*","13"),PackageInternalNs("GUI"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-FQ"),StaticProtectedNs("_-FQ"),StaticProtectedNs("GuiMC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         pushdouble 1.2
+         multiply
+         setproperty QName(PackageNamespace(""),"width")
+         getlocal0
+         getproperty QName(PrivateNamespace("*","3"),"buttonCover")
+         jump ofs0061
+         coerce_a
+         multiply
+         convert_i
+         kill 2
+         setlocal3
+         swap
+         kill 2
+         declocal 2
+         bitnot
+ofs0061:
+         getlocal2
+         getproperty Multiname("height",[PrivateNamespace("*","3"),PackageNamespace(""),PackageNamespace("GUI"),PrivateNamespace("*","13"),PackageInternalNs("GUI"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-FQ"),StaticProtectedNs("_-FQ"),StaticProtectedNs("GuiMC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         pushdouble 1.2
+         multiply
+         setproperty QName(PackageNamespace(""),"height")
+         getlocal0
+         getproperty QName(PrivateNamespace("*","3"),"buttonCover")
+         getproperty QName(PackageNamespace(""),"parent")
+         findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+         pushbyte 0
+         dup
+         constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+         callproperty QName(PackageNamespace(""),"globalToLocal"), 1
+         coerce QName(PackageNamespace("flash.geom"),"Point")
+         setlocal3
+         getlocal0
+         getproperty QName(PrivateNamespace("*","3"),"buttonCover")
+         getlocal3
+         getproperty QName(PackageNamespace(""),"x")
+         pushbyte 5
+         subtract
+         setproperty QName(PackageNamespace(""),"x")
+         getlocal0
+         getproperty QName(PrivateNamespace("*","3"),"buttonCover")
+         getlocal3
+         getproperty QName(PackageNamespace(""),"y")
+         pushbyte 5
+         subtract
+         setproperty QName(PackageNamespace(""),"y")
+         returnvoid
+      end ; code
+   end ; body
+end ; method

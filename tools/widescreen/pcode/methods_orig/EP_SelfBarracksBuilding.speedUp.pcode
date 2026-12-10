@@ -1,0 +1,44 @@
+method
+   name null
+   param QName(PackageNamespace("flash.events"),"MouseEvent")
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 2
+      localcount 3
+      initscopedepth 11
+      maxscopedepth 12
+      
+      code
+         getlocal0
+         pushscope
+         getlex QName(PackageNamespace("managers"),"BuildingQueueManager")
+         jump ofs0012
+         lessequals
+         bitxor
+         bitand
+         istypelate
+         negate_i
+         add
+         setlocal3
+         pushnull
+         lessthan
+ofs0012:
+         getproperty QName(PackageNamespace(""),"me")
+         getlocal0
+         getproperty QName(ProtectedNamespace("_-74"),"building")
+         callproperty QName(PackageNamespace(""),"speedUp"), 1
+         convert_b
+         setlocal2
+         getlocal2
+         iftrue ofs0031
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         getlex QName(PackageNamespace("core.statics"),"CostType")
+         getproperty QName(PackageNamespace(""),"CASH")
+         callpropvoid QName(PackageNamespace(""),"moneyConfirm"), 1
+ofs0031:
+         returnvoid
+      end ; code
+   end ; body
+end ; method

@@ -1,0 +1,97 @@
+method
+   name null
+   param QName(PackageNamespace("flash.events"),"MouseEvent")
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 5
+      localcount 3
+      initscopedepth 11
+      maxscopedepth 12
+      
+      code
+         getlocal0
+         pushscope
+         getlocal0
+         jump ofs0010
+         dup
+         nextname
+         pushnan
+         bitnot
+         pushnull
+         pushnull
+         increment
+         dxnslate
+         multiply
+ofs0010:
+         callproperty QName(PrivateNamespace("*","14"),"getCash"), 0
+         convert_i
+         setlocal2
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getlocal2
+         getlex QName(PackageNamespace("core.statics"),"CostType")
+         getproperty QName(PackageNamespace(""),"CASH")
+         callproperty QName(PackageNamespace(""),"canAfford"), 2
+         iffalse ofs0086
+         jump ofs0036
+         not
+         lessequals
+         convert_d
+         instanceof
+         setlocal3
+         negate
+         pushscope
+         getglobalscope
+         bitxor
+ofs0036:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         pushbyte 0
+         getlocal2
+         jump ofs004a
+         multiply_i
+         greaterequals
+         pushtrue
+         bitnot
+         add
+         popscope
+         bitxor
+         not
+         getlocal0
+ofs004a:
+         negate
+         callpropvoid QName(PackageNamespace(""),"adjustStats"), 2
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         pushbyte 0
+         setproperty QName(PackageNamespace(""),"timeStampTakeCare")
+         getlex QName(PackageNamespace(""),"SIG_SPEEDUP_DRAGON")
+         callpropvoid QName(PackageNamespace(""),"dispatch"), 0
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Commands")
+         pushstring "cmd"
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"CMD_DRAGON_BUY_STEP_CASH")
+         pushstring "args"
+         getlocal2
+         newarray 1
+         newobject 2
+         pushtrue
+         callpropvoid QName(PackageNamespace(""),"addCommand"), 2
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*","14"),"finishCountdown"), 0
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*","14"),"stepReady"), 0
+         jump ofs0093
+ofs0086:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         getlex QName(PackageNamespace("core.statics"),"CostType")
+         getproperty QName(PackageNamespace(""),"CASH")
+         callpropvoid QName(PackageNamespace(""),"moneyConfirm"), 1
+ofs0093:
+         returnvoid
+      end ; code
+   end ; body
+end ; method

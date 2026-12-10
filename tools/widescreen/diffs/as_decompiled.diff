@@ -1,0 +1,543 @@
+--- fixed/core/Base.as
++++ wide/core/Base.as
+@@ -1595,7 +1595,7 @@
+          this.removeEventListener(Event.ADDED_TO_STAGE,this.testStageCheck);
+          if(this.getStage() != null)
+          {
+-            this.getStage().scaleMode = StageScaleMode.EXACT_FIT;
++            this.getStage().scaleMode = StageScaleMode.NO_SCALE;
+             this.getStage().align = StageAlign.TOP_LEFT;
+          }
+          if(this.canStart && (Boolean(this.fontsLoader) && Boolean(this.fontsLoader.loaded)))
+@@ -1976,7 +1976,7 @@
+          if(this.getStage() != null)
+          {
+             this.getStage().quality = "medium";
+-            this.getStage().scaleMode = StageScaleMode.EXACT_FIT;
++            this.getStage().scaleMode = StageScaleMode.NO_SCALE;
+             this.getStage().align = StageAlign.TOP_LEFT;
+          }
+          try
+@@ -5195,6 +5195,7 @@
+       private function onTutorialCompleted(param1:Event) : void
+       {
+          TutorialMain(this.tutorial).removeEventListener(TutorialMain.TUTORIAL_COMPLETED,this.onTutorialCompleted);
++         Base.Gui.onFullScreenChange();
+          if(Config.ENABLE_FAKE_FRIENDS)
+          {
+             this.testABFakeNeighbours();
+@@ -5244,6 +5245,7 @@
+             this.addChild(this.tutorial);
+             TutorialMain(this.tutorial).addEventListener(TutorialMain.TUTORIAL_COMPLETED,this.onTutorialCompleted);
+             Base.Gui.hideViralButtonForTutorial();
++            Base.Gui.onFullScreenChange();
+          }
+          else
+          {
+@@ -8523,7 +8525,7 @@
+             this.bgColor = param1;
+             this.backGroundColorShape = new Sprite();
+             this.backGroundColorShape.graphics.beginFill(this.bgColor);
+-            this.backGroundColorShape.graphics.drawRect(0,0,this.getStage().fullScreenWidth,this.getStage().fullScreenHeight);
++            this.backGroundColorShape.graphics.drawRect(0,0,this.getStage().stageWidth,this.getStage().stageHeight);
+             addChildAt(this.backGroundColorShape,0);
+          }
+       }
+@@ -8532,6 +8534,7 @@
+       {
+          if(this.backGroundColorShape != null)
+          {
++            this.backGroundColorShape.graphics.clear();
+             this.backGroundColorShape.graphics.beginFill(this.bgColor);
+             this.backGroundColorShape.graphics.drawRect(0,0,this.getStage().stageWidth,this.getStage().stageHeight);
+          }
+@@ -8752,18 +8755,10 @@
+       
+       public function getStageDimensions() : Object
+       {
+-         var _loc1_:Stage = null;
+-         _loc1_ = this.getStage();
+-         if(_loc1_.displayState == StageDisplayState.FULL_SCREEN)
+-         {
+-            return {
+-               "width":_loc1_.fullScreenWidth,
+-               "height":_loc1_.fullScreenHeight
+-            };
+-         }
++         var _loc1_:Stage = this.getStage();
+          return {
+-            "width":Config.STAGE_WIDTH,
+-            "height":Config.STAGE_HEIGHT
++            "width":_loc1_.stageWidth,
++            "height":_loc1_.stageHeight
+          };
+       }
+    }
+--- fixed/GUI/states/StateNormal.as
++++ wide/GUI/states/StateNormal.as
+@@ -8,7 +8,7 @@
+    import core.constants.GameMode;
+    import flash.display.SimpleButton;
+    import flash.display.Stage;
+-   import flash.display.StageDisplayState;
++   import flash.display.StageAlign;
+    import flash.display.StageScaleMode;
+    import flash.events.Event;
+    import flash.events.MouseEvent;
+@@ -102,6 +102,7 @@
+          this.timer = new Timer(1000);
+          this.timer.addEventListener(TimerEvent.TIMER,this.check);
+          this.timer.start();
++         gm.onFullScreenChange();
+       }
+       
+       public function update() : void
+@@ -127,14 +128,7 @@
+       
+       private function onFullScreenChange(param1:String) : void
+       {
+-         if(param1 == StageDisplayState.FULL_SCREEN)
+-         {
+-            this.setFullScreen();
+-         }
+-         else
+-         {
+-            this.setNormalScreen();
+-         }
++         this.setFullScreen();
+       }
+       
+       private function setNormalScreen() : void
+@@ -209,31 +203,98 @@
+             DebugErrors.throwError("Stage is NULL when setting full screen mode");
+             return;
+          }
+-         _loc1_.scaleMode = StageScaleMode.NO_SCALE;
+-         var _loc2_:Object = Base.Main.getStageDimensions();
+-         gm.y = _loc2_.height - 125;
+-         gm.x = _loc2_.width / 2 - 380;
+-         this.fullscreenXShift = gm.x;
+-         this.fullscreenYShift = 525 - gm.y;
+-         gm.experienceBar.y += this.fullscreenYShift;
+-         gm.topLeft.y += this.fullscreenYShift;
+-         gm.topRight.y += this.fullscreenYShift;
+-         gm.barraAttackArriba.y += this.fullscreenYShift;
+-         gm.cash.y += this.fullscreenYShift;
+-         gm.zoomSlider.x = _loc2_.width - 24 - gm.x;
+-         gm.addCashButton.y += this.fullscreenYShift;
+-         gm.bgBar.y = 0;
+-         if(gm.missionBox != null)
++         if(Base.Main.tutorialMode)
+          {
+-            gm.missionBox.adjustToScreen();
++            _loc1_.scaleMode = StageScaleMode.SHOW_ALL;
++            _loc1_.align = "";
++            gm.x = 0;
++            gm.y = 525;
++            var _loc3_:int = 0 - this.fullscreenYShift;
++            this.fullscreenYShift = 0;
++            this.fullscreenXShift = 0;
++            gm.experienceBar.y += _loc3_;
++            gm.topLeft.y += _loc3_;
++            gm.topRight.y += _loc3_;
++            gm.barraAttackArriba.y += _loc3_;
++            gm.cash.y += _loc3_;
++            gm.addCashButton.y += _loc3_;
++            gm.zoomSlider.x = 736;
++            gm.bgBar.y = -49;
++            if(gm.missionBox != null)
++            {
++               gm.missionBox.adjustToScreen();
++            }
++            if(gm.viralButtonPanel != null)
++            {
++               gm.viralButtonPanel.x = 760;
++            }
++            if(gm.storeWindow != null)
++            {
++               gm.storeWindow.y = -500;
++            }
+          }
+-         if(gm.viralButtonPanel != null)
++         else
+          {
+-            gm.viralButtonPanel.x = 760 + (_loc2_.width - 760) / 2;
++            _loc1_.scaleMode = StageScaleMode.NO_SCALE;
++            _loc1_.align = StageAlign.TOP_LEFT;
++            var _loc2_:Object = Base.Main.getStageDimensions();
++            gm.y = _loc2_.height - 125;
++            gm.x = _loc2_.width / 2 - 380;
++            this.fullscreenXShift = gm.x;
++            var _loc4_:int = 525 - gm.y;
++            _loc3_ = _loc4_ - this.fullscreenYShift;
++            this.fullscreenYShift = _loc4_;
++            gm.experienceBar.y += _loc3_;
++            gm.topLeft.y += _loc3_;
++            gm.topRight.y += _loc3_;
++            gm.barraAttackArriba.y += _loc3_;
++            gm.cash.y += _loc3_;
++            gm.addCashButton.y += _loc3_;
++            gm.zoomSlider.x = _loc2_.width - 24 - gm.x;
++            gm.bgBar.y = 0;
++            if(gm.missionBox != null)
++            {
++               gm.missionBox.adjustToScreen();
++            }
++            if(gm.viralButtonPanel != null)
++            {
++               gm.viralButtonPanel.x = 760 + (_loc2_.width - 760) / 2;
++            }
++            if(gm.storeWindow != null)
++            {
++               gm.storeWindow.y = -_loc2_.height / 2 - 150;
++            }
+          }
+          Base.Main.centerBuildings();
+-         Base.PopUp.centerPopups();
+-         Base.Gui.storeWindow.y = -_loc2_.height / 2 - 150;
++         try
++         {
++            if(Base.PopUp.confirmWindow != null)
++            {
++               Base.PopUp.centerConfirmWindow();
++            }
++            if(Base.PopUp.alertWindow != null)
++            {
++               Base.PopUp.centerAlertWindow();
++            }
++            if(Base.Main.bGamePaused)
++            {
++               if(Base.Main.mcCortinaPaused != null)
++               {
++                  if(Base.Main.mcGamePaused != null)
++                  {
++                     Base.Main.mcCortinaPaused.scaleX = _loc1_.stageWidth;
++                     Base.Main.mcCortinaPaused.scaleY = _loc1_.stageHeight;
++                     Base.Main.mcGamePaused.x = _loc1_.stageWidth / 2;
++                     Base.Main.mcGamePaused.y = _loc1_.stageHeight / 2;
++                  }
++               }
++            }
++            Base.PopUp.centerPopups();
++         }
++         catch(e:Error)
++         {
++            e;
++         }
+       }
+       
+       private function onPlayerLevelUp(param1:Event) : void
+--- fixed/GUI/states/StateSpy.as
++++ wide/GUI/states/StateSpy.as
+@@ -177,11 +177,11 @@
+          var _loc2_:Number = 0;
+          if(_loc1_.displayState == StageDisplayState.FULL_SCREEN)
+          {
+-            _loc2_ = _loc1_.fullScreenHeight;
++            _loc2_ = _loc1_.stageHeight;
+          }
+          else
+          {
+-            _loc2_ = 600;
++            _loc2_ = _loc1_.stageHeight;
+          }
+          var _loc3_:Point = this.hud.globalToLocal(new Point(0,_loc2_ - 50));
+          this.hud.btnAttack.y = _loc3_.y;
+--- fixed/GUI/GuiManager.as
++++ wide/GUI/GuiManager.as
+@@ -39,6 +39,7 @@
+    import flash.events.TimerEvent;
+    import flash.external.ExternalInterface;
+    import flash.geom.Point;
++   import flash.geom.Rectangle;
+    import flash.text.TextField;
+    import flash.ui.Keyboard;
+    import flash.utils.Timer;
+@@ -215,6 +216,7 @@
+          this.etcNames = new Array(Language.getLiteral(Language.TOOLTIP_MULTI),Language.getLiteral(Language.TOOLTIP_ELIMINAR),Language.getLiteral(Language.TOOLTIP_INVITACIONES_AMIGOS),Language.getLiteral(Language.TOOLTIP_REGALOS),Language.getLiteral(Language.TOOLTIP_RECOLECTAR),Language.getLiteral(Language.TOOLTIP_TIENDA));
+          super();
+          Base.Main.getStage().addEventListener(FullScreenEvent.FULL_SCREEN,this.onFullScreenChange);
++         Base.Main.getStage().addEventListener(Event.RESIZE,this.onFullScreenChange);
+          this.startX = param1;
+          this.startY = param2;
+          this.panelCollection.visible = false;
+@@ -343,6 +345,18 @@
+       
+       public function onClickOptions(param1:Event = null) : void
+       {
++         try
++         {
++            if(ExternalInterface.available)
++            {
++               var _loc2_:* = this.options_panel.bo.getBounds(this.stage);
++               ExternalInterface.call("SE_APP.gameOptions",this.bOptionsHidden,_loc2_.x,_loc2_.y,_loc2_.width,_loc2_.height);
++            }
++         }
++         catch(e:Error)
++         {
++            e;
++         }
+          if(this.bOptionsHidden)
+          {
+             this.onUnrollOptions();
+@@ -810,6 +824,7 @@
+             }
+          }
+          Base.Main.getStage().removeEventListener(FullScreenEvent.FULL_SCREEN,this.onFullScreenChange);
++         Base.Main.getStage().removeEventListener(Event.RESIZE,this.onFullScreenChange);
+          this.buttons[7].removeEventListener(MouseEvent.CLICK,this.onFullScreenChange);
+          this.bgBar.returnHome.removeEventListener(MouseEvent.MOUSE_DOWN,this.returnToMap);
+          this.bgBar.normalMouse.removeEventListener(MouseEvent.MOUSE_DOWN,this.openMouseMenu);
+@@ -1175,11 +1190,23 @@
+          this.zoomSlider.setValue(param1);
+       }
+       
+-      public function onFullScreenChange(param1:FullScreenEvent = null) : void
++      public function onFullScreenChange(param1:Event = null) : void
+       {
+-         var _loc2_:Point = null;
+          this.sigFullScreenChange.dispatch(Base.Main.getStage().displayState);
+          this.onRollOptions();
++         Base.Main.resizeBGColor();
++         if(this.buttonCover != null)
++         {
++            if(this.buttonCover.parent != null)
++            {
++               var _loc2_:Object = Base.Main.getStageDimensions();
++               this.buttonCover.width = _loc2_.width * 1.2;
++               this.buttonCover.height = _loc2_.height * 1.2;
++               var _loc3_:Point = this.buttonCover.parent.globalToLocal(new Point(0,0));
++               this.buttonCover.x = _loc3_.x - 5;
++               this.buttonCover.y = _loc3_.y - 5;
++            }
++         }
+       }
+       
+       private function setToFullScreen(... rest) : void
+@@ -1365,13 +1392,29 @@
+          }
+          this.options_panel.bf.visible = !this.options_panel.bf.visible;
+          this.options_panel.bfo.visible = !this.options_panel.bfo.visible;
+-         if(Base.Main.getStage().displayState != StageDisplayState.NORMAL)
++         try
+          {
+-            Base.Main.getStage().displayState = StageDisplayState.NORMAL;
+-         }
+-         else
++            if(ExternalInterface.available)
++            {
++               ExternalInterface.call("SE_APP.toggleFullScreen");
++            }
++            else
++            {
++               addr00be:
++               if(Base.Main.getStage().displayState != StageDisplayState.NORMAL)
++               {
++                  Base.Main.getStage().displayState = StageDisplayState.NORMAL;
++               }
++               else
++               {
++                  Base.Main.getStage().displayState = StageDisplayState.FULL_SCREEN;
++               }
++            }
++         }
++         catch(e:Error)
+          {
+-            Base.Main.getStage().displayState = StageDisplayState.FULL_SCREEN;
++            e;
++            §§goto(addr00be);
+          }
+       }
+       
+--- fixed/popups/MissionPopup.as
++++ wide/popups/MissionPopup.as
+@@ -963,10 +963,7 @@
+       {
+          var _loc1_:Object = Base.Main.getStageDimensions();
+          var _loc2_:int = 0;
+-         if(Base.Main.getStage().displayState == StageDisplayState.FULL_SCREEN)
+-         {
+-            _loc2_ = -_loc1_.height / 2;
+-         }
++         _loc2_ = Math.max(825,_loc1_.height - 125) - this.parent.y - _loc1_.height / 2;
+          var _loc3_:Point = globalToLocal(new Point(0,0));
+          mcGoal1.x = _loc3_.x + 37;
+          mcGoal2.x = _loc3_.x + 37;
+--- fixed/popups/PopupSoulMixer.as
++++ wide/popups/PopupSoulMixer.as
+@@ -27,6 +27,8 @@
+    import flash.display.MovieClip;
+    import flash.events.Event;
+    import flash.events.MouseEvent;
++   import flash.external.ExternalInterface;
++   import flash.geom.Rectangle;
+    import flash.system.ApplicationDomain;
+    import managers.BuildingQueue.BuildingQueueData;
+    import managers.BuildingQueueManager;
+@@ -917,6 +919,24 @@
+       
+       private function onBtnSpeedUp(param1:MouseEvent) : void
+       {
++         var _loc3_:Boolean = false;
++         try
++         {
++            if(ExternalInterface.available)
++            {
++               var _temp_1:* = param1.currentTarget;
++               var _loc4_:* = _temp_1.getBounds(_temp_1.stage);
++               _loc3_ = ExternalInterface.call("SE_APP.speedUp","queue",this._soulMixerBuilding.buildingReference.loaded.attrs.bq,_loc4_.x,_loc4_.y,_loc4_.width,_loc4_.height,Math.ceil(BuildingQueueManager.me.getData(this._soulMixerBuilding).processingUnitTimeRemaining / 3600)) === true;
++            }
++         }
++         catch(e:Error)
++         {
++            e;
++         }
++         if(_loc3_)
++         {
++            return;
++         }
+          var _loc2_:BuildingQueueData = BuildingQueueManager.me.getData(this._soulMixerBuilding);
+          if(_loc2_.canAffordSpeedUp())
+          {
+--- fixed/GUI/extendedPortraits/EP_SelfBarracksBuilding.as
++++ wide/GUI/extendedPortraits/EP_SelfBarracksBuilding.as
+@@ -19,6 +19,8 @@
+    import flash.events.Event;
+    import flash.events.MouseEvent;
+    import flash.events.TimerEvent;
++   import flash.external.ExternalInterface;
++   import flash.geom.Rectangle;
+    import flash.utils.Timer;
+    import managers.BuildingQueue.BuildingQueueData;
+    import managers.BuildingQueueManager;
+@@ -119,6 +121,24 @@
+       
+       public function speedUp(param1:MouseEvent) : void
+       {
++         var _loc3_:Boolean = false;
++         try
++         {
++            if(ExternalInterface.available)
++            {
++               var _temp_1:* = param1.currentTarget;
++               var _loc4_:* = _temp_1.getBounds(_temp_1.stage);
++               _loc3_ = ExternalInterface.call("SE_APP.speedUp","queue",this.building.buildingReference.loaded.attrs.bq,_loc4_.x,_loc4_.y,_loc4_.width,_loc4_.height,int(Math.ceil(BuildingQueueManager.me.getData(this.building).remainingSeconds / 3600)) * Config.COST_SPEED_UP_UNIT_QUEUE) === true;
++            }
++         }
++         catch(e:Error)
++         {
++            e;
++         }
++         if(_loc3_)
++         {
++            return;
++         }
+          var _loc2_:Boolean = BuildingQueueManager.me.speedUp(this.building);
+          if(!_loc2_)
+          {
+--- fixed/popups/PopupDragons.as
++++ wide/popups/PopupDragons.as
+@@ -13,6 +13,7 @@
+    import flash.display.*;
+    import flash.events.*;
+    import flash.external.*;
++   import flash.geom.Rectangle;
+    import flash.net.*;
+    import flash.text.*;
+    import flash.utils.Timer;
+@@ -439,6 +440,24 @@
+       
+       private function clickGetnow(param1:MouseEvent) : void
+       {
++         var _loc3_:Boolean = false;
++         try
++         {
++            if(ExternalInterface.available)
++            {
++               var _temp_1:* = param1.currentTarget;
++               var _loc4_:* = _temp_1.getBounds(_temp_1.stage);
++               _loc3_ = ExternalInterface.call("SE_APP.speedUp","dragonNest","",_loc4_.x,_loc4_.y,_loc4_.width,_loc4_.height,this.getCash()) === true;
++            }
++         }
++         catch(e:Error)
++         {
++            e;
++         }
++         if(_loc3_)
++         {
++            return;
++         }
+          var _loc2_:int = this.getCash();
+          if(Base.Player.canAfford(_loc2_,CostType.CASH))
+          {
+--- fixed/popups/PopupMonstersNest.as
++++ wide/popups/PopupMonstersNest.as
+@@ -11,6 +11,7 @@
+    import flash.display.*;
+    import flash.events.*;
+    import flash.external.*;
++   import flash.geom.Rectangle;
+    import flash.net.*;
+    import flash.text.*;
+    import flash.utils.Timer;
+@@ -303,6 +304,24 @@
+       
+       private function clickGetnow(param1:MouseEvent) : void
+       {
++         var _loc4_:Boolean = false;
++         try
++         {
++            if(ExternalInterface.available)
++            {
++               var _temp_1:* = param1.currentTarget;
++               var _loc5_:* = _temp_1.getBounds(_temp_1.stage);
++               _loc4_ = ExternalInterface.call("SE_APP.speedUp","monsterNest","",_loc5_.x,_loc5_.y,_loc5_.width,_loc5_.height,this.getCash()) === true;
++            }
++         }
++         catch(e:Error)
++         {
++            e;
++         }
++         if(_loc4_)
++         {
++            return;
++         }
+          var _loc2_:int = this.getCash();
+          if(Base.Player.canAfford(_loc2_,CostType.CASH))
+          {
+--- fixed/popups/PopupDragonRiderTraining.as
++++ wide/popups/PopupDragonRiderTraining.as
+@@ -18,6 +18,8 @@
+    import flash.events.Event;
+    import flash.events.MouseEvent;
+    import flash.events.TimerEvent;
++   import flash.external.ExternalInterface;
++   import flash.geom.Rectangle;
+    import flash.text.TextField;
+    import flash.utils.Timer;
+    import flash.utils.getTimer;
+@@ -248,6 +250,24 @@
+       
+       private function clickGetNow(param1:MouseEvent) : void
+       {
++         var _loc3_:Boolean = false;
++         try
++         {
++            if(ExternalInterface.available)
++            {
++               var _temp_1:* = param1.currentTarget;
++               var _loc4_:* = _temp_1.getBounds(_temp_1.stage);
++               _loc3_ = ExternalInterface.call("SE_APP.speedUp","rider","",_loc4_.x,_loc4_.y,_loc4_.width,_loc4_.height,this.cashRider) === true;
++            }
++         }
++         catch(e:Error)
++         {
++            e;
++         }
++         if(_loc3_)
++         {
++            return;
++         }
+          var _loc2_:int = 0;
+          if(Base.Player.canAfford(this.cashRider,CostType.CASH))
+          {

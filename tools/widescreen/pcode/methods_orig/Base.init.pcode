@@ -1,0 +1,673 @@
+method
+   name null
+   flag NEED_ACTIVATION
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 7
+      localcount 3
+      initscopedepth 11
+      maxscopedepth 18
+      trait slot QName(PackageInternalNs("core"),"pingTimer")
+         slotid 1
+         type QName(PackageNamespace("flash.utils"),"Timer")
+      end ; trait
+      trait slot QName(PackageInternalNs("core"),"gi")
+         slotid 2
+         type QName(PackageNamespace(""),"int")
+      end ; trait
+      trait slot QName(PackageInternalNs("core"),"isAdminConfig")
+         slotid 3
+         type QName(PackageNamespace(""),"Boolean")
+      end ; trait
+      trait slot QName(PackageInternalNs("core"),"spriteParticle")
+         slotid 4
+         type QName(PackageNamespace("flash.display"),"MovieClip")
+      end ; trait
+      
+      code
+         getlocal0
+         pushscope
+         newactivation
+         jump ofs0010
+         not
+         instanceof
+         pushnull
+         lessthan
+         bitnot
+         nextvalue
+         nextname
+         getlocal1
+         newactivation
+ofs0010:
+         dup
+         setlocal1
+         pushscope
+         getlocal0
+         pushstring "120-init"
+         callpropvoid QName(PackageNamespace(""),"trackGameStatus"), 1
+         getscopeobject 1
+         findpropstrict QName(PackageNamespace("flash.utils"),"Timer")
+         pushbyte 5
+         pushbyte 60
+         multiply
+         pushshort 1000
+         multiply
+         constructprop QName(PackageNamespace("flash.utils"),"Timer"), 1
+         coerce QName(PackageNamespace("flash.utils"),"Timer")
+         setslot 1
+         getscopeobject 1
+         getslot 1
+         callpropvoid QName(PackageNamespace(""),"start"), 0
+         getscopeobject 1
+         getslot 1
+         getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+         getproperty QName(PackageNamespace(""),"TIMER")
+         newfunction 14
+         callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+         getscopeobject 1
+         pushbyte 0
+         setslot 2
+         getlocal0
+         getproperty QName(PackageNamespace(""),"mcPreloading")
+         pushnull
+         ifeq ofs0062
+         findpropstrict QName(PackageNamespace(""),"removeChild")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"mcPreloading")
+         callpropvoid QName(PackageNamespace(""),"removeChild"), 1
+         getlocal0
+         pushnull
+         initproperty QName(PackageNamespace(""),"mcPreloading")
+ofs0062:
+         getlocal0
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         pushnull
+         ifeq ofs0091
+         getlocal0
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         pushstring "medium"
+         setproperty QName(PackageNamespace(""),"quality")
+         getlocal0
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         getlex QName(PackageNamespace("flash.display"),"StageScaleMode")
+         getproperty QName(PackageNamespace(""),"EXACT_FIT")
+         setproperty QName(PackageNamespace(""),"scaleMode")
+         getlocal0
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         getlex QName(PackageNamespace("flash.display"),"StageAlign")
+         getproperty QName(PackageNamespace(""),"TOP_LEFT")
+         setproperty QName(PackageNamespace(""),"align")
+ofs0091:
+         getlex QName(PackageNamespace(""),"parent")
+         getproperty QName(PackageNamespace(""),"parent")
+         pushnull
+         ifeq ofs00a6
+         getlex QName(PackageNamespace(""),"Object")
+         getglobalscope
+         getlex QName(PackageNamespace(""),"parent")
+         call 1
+         callpropvoid Multiname("destroyPreloader",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")]), 0
+ofs00a6:
+         jump ofs00cc
+ofs00aa:
+         getlocal0
+         pushscope
+         getlocal1
+         pushscope
+         newcatch 0
+         dup
+         setlocal2
+         dup
+         pushscope
+         swap
+         setslot 1
+         getlex QName(PackageNamespace("com.socialpoint.debug"),"Tracing")
+         pushstring "Error al destroyPreloader: "
+         getscopeobject 2
+         getslot 1
+         getproperty QName(PackageNamespace(""),"message")
+         add
+         callpropvoid QName(PackageNamespace(""),"Trace"), 1
+         popscope
+         kill 2
+ofs00cc:
+         getlocal0
+         pushstring "121-init"
+         callpropvoid QName(PackageNamespace(""),"trackGameStatus"), 1
+         getscopeobject 1
+         pushbyte 0
+         setslot 2
+         jump ofs00fd
+ofs00df:
+         label
+         getlocal0
+         getproperty QName(PackageNamespace(""),"gifts")
+         getscopeobject 1
+         getslot 2
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("staticData",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         pushbyte 0
+         setproperty Multiname("frame",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getscopeobject 1
+         getslot 2
+         increment_i
+         getscopeobject 1
+         swap
+         setslot 2
+ofs00fd:
+         getscopeobject 1
+         getslot 2
+         getlocal0
+         getproperty QName(PackageNamespace(""),"gifts")
+         getproperty QName(PackageNamespace(""),"length")
+         iflt ofs00df
+         getlocal0
+         findpropstrict QName(PackageNamespace("flash.display"),"Sprite")
+         constructprop QName(PackageNamespace("flash.display"),"Sprite"), 0
+         setproperty QName(PackageNamespace(""),"buildingLayer")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingLayer")
+         pushshort 380
+         setproperty QName(PackageNamespace(""),"x")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingLayer")
+         pushshort 300
+         setproperty QName(PackageNamespace(""),"y")
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingLayer")
+         callpropvoid QName(PackageNamespace(""),"addChild"), 1
+         getlocal0
+         findpropstrict QName(PackageNamespace("flash.display"),"Sprite")
+         constructprop QName(PackageNamespace("flash.display"),"Sprite"), 0
+         setproperty QName(PackageNamespace(""),"overTileLayer")
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"overTileLayer")
+         callpropvoid QName(PackageNamespace(""),"addChild"), 1
+         getlocal0
+         findpropstrict QName(PackageNamespace("flash.display"),"Sprite")
+         constructprop QName(PackageNamespace("flash.display"),"Sprite"), 0
+         setproperty QName(PackageNamespace(""),"cursorLayer")
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"cursorLayer")
+         callpropvoid QName(PackageNamespace(""),"addChild"), 1
+         getlocal0
+         pushstring "122-init"
+         callpropvoid QName(PackageNamespace(""),"trackGameStatus"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         callpropvoid QName(PackageNamespace(""),"Init"), 0
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*"),"setUpGrid"), 0
+         getlocal0
+         pushbyte 0
+         setproperty QName(PackageNamespace(""),"iteracionSetUpBuildings")
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*"),"setUpBuildings"), 0
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"overTileLayer")
+         findpropstrict QName(PackageNamespace("core"),"BuildOutline")
+         getlocal0
+         pushbyte 0
+         dup
+         constructprop QName(PackageNamespace("core"),"BuildOutline"), 3
+         callproperty Multiname("addChild",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")]), 1
+         setproperty QName(PackageNamespace(""),"buildingOutline")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingOutline")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"mouseEnabled")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingOutline")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"mouseChildren")
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"overTileLayer")
+         findpropstrict QName(PackageNamespace("core"),"BuildOutline")
+         getlocal0
+         pushbyte 0
+         dup
+         constructprop QName(PackageNamespace("core"),"BuildOutline"), 3
+         callproperty Multiname("addChild",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")]), 1
+         setproperty QName(PackageNamespace(""),"buildingHighlight")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingHighlight")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"mouseEnabled")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingOutline")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"mouseChildren")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"overTileLayer")
+         pushfalse
+         setproperty Multiname("mouseEnabled",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlocal0
+         getproperty QName(PackageNamespace(""),"overTileLayer")
+         pushfalse
+         setproperty Multiname("mouseChildren",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlocal0
+         pushstring "123-init"
+         callpropvoid QName(PackageNamespace(""),"trackGameStatus"), 1
+         getlocal0
+         findpropstrict QName(PackageNamespace("managers"),"Projectiles")
+         constructprop QName(PackageNamespace("managers"),"Projectiles"), 0
+         initproperty QName(PackageNamespace(""),"projectiles")
+         findpropstrict QName(PackageNamespace(""),"addChild")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"projectiles")
+         callpropvoid QName(PackageNamespace(""),"addChild"), 1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"projectiles")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"mouseEnabled")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"projectiles")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"mouseChildren")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"projectiles")
+         pushshort 380
+         setproperty QName(PackageNamespace(""),"x")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"projectiles")
+         pushshort 300
+         setproperty QName(PackageNamespace(""),"y")
+         getscopeobject 1
+         pushfalse
+         setslot 3
+         getscopeobject 1
+         getslot 3
+         iftrue ofs024d
+ofs0217:
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*"),"_initStep"), 0
+ofs021c:
+         jump ofs0249
+ofs0220:
+         getlocal0
+         pushscope
+         getlocal1
+         pushscope
+         newcatch 1
+         dup
+         setlocal2
+         dup
+         pushscope
+         swap
+         setslot 1
+         findpropstrict QName(PackageNamespace(""),"onError")
+         getscopeobject 2
+         getslot 1
+         callpropvoid QName(PackageNamespace(""),"onError"), 1
+         getlex QName(PackageNamespace("com.socialpoint.debug"),"Tracing")
+         getscopeobject 2
+         getslot 1
+         callproperty QName(PackageNamespace(""),"getStackTrace"), 0
+         callpropvoid QName(PackageNamespace(""),"Trace"), 1
+         popscope
+         kill 2
+ofs0249:
+         jump ofs0252
+ofs024d:
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*"),"_initStep"), 0
+ofs0252:
+         getlocal0
+         pushstring "125-init"
+         callpropvoid QName(PackageNamespace(""),"trackGameStatus"), 1
+         getscopeobject 1
+         findpropstrict QName(PackageNamespace("flash.display"),"MovieClip")
+         constructprop QName(PackageNamespace("flash.display"),"MovieClip"), 0
+         coerce QName(PackageNamespace("flash.display"),"MovieClip")
+         setslot 4
+         getlocal0
+         getscopeobject 1
+         getslot 4
+         callpropvoid QName(PackageNamespace(""),"addChild"), 1
+         getlocal0
+         findpropstrict QName(PackageNamespace("core"),"ParticleSystem")
+         jump ofs027f
+         greaterthan
+         pop
+         divide
+         getlocal2
+         istypelate
+         pushwith
+         multiply
+         lessthan
+         astypelate
+ofs027f:
+         getscopeobject 1
+         getslot 4
+         constructprop QName(PackageNamespace("core"),"ParticleSystem"), 1
+         setproperty QName(PackageNamespace(""),"ps")
+         getscopeobject 1
+         getslot 4
+         pushfalse
+         setproperty QName(PackageNamespace(""),"mouseEnabled")
+         getscopeobject 1
+         getslot 4
+         pushfalse
+         setproperty QName(PackageNamespace(""),"mouseChildren")
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"harvestTimer")
+         callpropvoid QName(PackageNamespace(""),"start"), 0
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"harvestTimer")
+         getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+         getproperty QName(PackageNamespace(""),"TIMER")
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"onTimerHouseTick")
+         callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"FEATURE_MAGICBOX")
+         iffalse ofs02ce
+         getlex QName(PackageNamespace("core"),"Base")
+         getlex QName(PackageNamespace("core"),"MagicManager")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Items")
+         getproperty QName(PackageNamespace(""),"magicList")
+         callproperty QName(PackageNamespace(""),"getInstance"), 1
+         setproperty QName(PackageNamespace(""),"Magic")
+ofs02ce:
+         getlocal0
+         pushstring "126-init"
+         callpropvoid QName(PackageNamespace(""),"trackGameStatus"), 1
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"FEATURE_MAGICBOX")
+         iffalse ofs0330
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"currentRace")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"FACTION_HUMAN")
+         equals
+         dup
+         iffalse ofs0300
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"iLevel")
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"LEVEL_MAGIC")
+         lessthan
+ofs0300:
+         iffalse ofs031a
+         getlex QName(PackageNamespace("managers.goals"),"GoalsManager")
+         getproperty QName(PackageNamespace(""),"instance")
+         pushtrue
+         setproperty QName(PackageNamespace(""),"bActive")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Magic")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"bActive")
+         jump ofs032c
+ofs031a:
+         getlex QName(PackageNamespace("managers.goals"),"GoalsManager")
+         getproperty QName(PackageNamespace(""),"instance")
+         pushtrue
+         setproperty QName(PackageNamespace(""),"bActive")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Magic")
+         pushtrue
+         setproperty QName(PackageNamespace(""),"bActive")
+ofs032c:
+         jump ofs0356
+ofs0330:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"currentRace")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"FACTION_HUMAN")
+         ifne ofs034d
+         getlex QName(PackageNamespace("managers.goals"),"GoalsManager")
+         getproperty QName(PackageNamespace(""),"instance")
+         pushtrue
+         setproperty QName(PackageNamespace(""),"bActive")
+         jump ofs0356
+ofs034d:
+         getlex QName(PackageNamespace("managers.goals"),"GoalsManager")
+         getproperty QName(PackageNamespace(""),"instance")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"bActive")
+ofs0356:
+         getlocal0
+         pushstring "127-init"
+         callpropvoid QName(PackageNamespace(""),"trackGameStatus"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Commands")
+         callpropvoid QName(PackageNamespace(""),"Init2"), 0
+         getlocal0
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"iDefaultMap")
+         setproperty QName(PackageNamespace(""),"townID")
+         getlocal0
+         findpropstrict QName(PackageNamespace(""),"CursorMC")
+         constructprop QName(PackageNamespace(""),"CursorMC"), 0
+         setproperty QName(PackageNamespace(""),"currentCursor")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"currentCursor")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"mouseEnabled")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"currentCursor")
+         pushbyte 1
+         callpropvoid QName(PackageNamespace(""),"gotoAndStop"), 1
+         getlocal0
+         findpropstrict QName(PackageNamespace("flash.display"),"Sprite")
+         constructprop QName(PackageNamespace("flash.display"),"Sprite"), 0
+         setproperty QName(PackageNamespace(""),"cursorLayer")
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"cursorLayer")
+         callpropvoid QName(PackageNamespace(""),"addChild"), 1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"cursorLayer")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"currentCursor")
+         callpropvoid Multiname("addChild",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")]), 1
+         getlocal0
+         pushstring "128-init"
+         callpropvoid QName(PackageNamespace(""),"trackGameStatus"), 1
+         getlocal0
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         getlex QName(PackageNamespace("flash.events"),"MouseEvent")
+         getproperty QName(PackageNamespace(""),"MOUSE_DOWN")
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"startMapDrag")
+         callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+         getlocal0
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         getlex QName(PackageNamespace("flash.events"),"MouseEvent")
+         getproperty QName(PackageNamespace(""),"MOUSE_UP")
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"stopMapDrag")
+         callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+         getlocal0
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         getlex QName(PackageNamespace("flash.events"),"Event")
+         getproperty QName(PackageNamespace(""),"MOUSE_LEAVE")
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"stopMapDrag")
+         callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+         getlocal0
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         getlex QName(PackageNamespace("flash.events"),"MouseEvent")
+         getproperty QName(PackageNamespace(""),"MOUSE_WHEEL")
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"zoomMap")
+         callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+         getlocal0
+         pushstring "129a-init"
+         callpropvoid QName(PackageNamespace(""),"trackGameStatus"), 1
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         getproperty QName(PackageNamespace(""),"available")
+         iffalse ofs04ae
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "zoomMap"
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"zoomMap")
+         callpropvoid QName(PackageNamespace(""),"addCallback"), 2
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "hideBookmarkButton"
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"hideBookmarkButton")
+         callpropvoid QName(PackageNamespace(""),"addCallback"), 2
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "hideLikeButton"
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"hideLikeButton")
+         callpropvoid QName(PackageNamespace(""),"addCallback"), 2
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "hideGiftsButton"
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"hideGiftsButton")
+         callpropvoid QName(PackageNamespace(""),"addCallback"), 2
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "hideNeighborButton"
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"hideNeighborButton")
+         callpropvoid QName(PackageNamespace(""),"addCallback"), 2
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "exitFullScreen"
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"exitFullScreen")
+         callpropvoid QName(PackageNamespace(""),"addCallback"), 2
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "openStore"
+         getlocal0
+         getproperty QName(PackageNamespace(""),"openStore")
+         callpropvoid QName(PackageNamespace(""),"addCallback"), 2
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "openTrolls"
+         getlocal0
+         getproperty QName(PackageNamespace(""),"openTrolls")
+         callpropvoid QName(PackageNamespace(""),"addCallback"), 2
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "enableFlashAdVideoButton"
+         getlocal0
+         getproperty QName(PackageNamespace(""),"enableFlashAdVideoButton")
+         callpropvoid QName(PackageNamespace(""),"addCallback"), 2
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "forceReloadInfo"
+         getlocal0
+         getproperty QName(PackageNamespace(""),"reloadPlayerInfo")
+         callpropvoid QName(PackageNamespace(""),"addCallback"), 2
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "showLikeButton"
+         getlocal0
+         getproperty QName(PackageNamespace(""),"showLikeButton")
+         callpropvoid QName(PackageNamespace(""),"addCallback"), 2
+ofs04ae:
+         getlocal0
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"BG_SKIN_COLORS")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"skinMap")
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         callpropvoid QName(PackageNamespace(""),"changeBGColor"), 1
+         getlocal0
+         pushstring "129b-init"
+         callpropvoid QName(PackageNamespace(""),"trackGameStatus"), 1
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"enableMap"), 0
+         getlocal0
+         findpropstrict QName(PackageNamespace(""),"String")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Items")
+         getproperty QName(PackageNamespace(""),"globals")
+         getproperty Multiname("COLLECT_VARIABLE_IDS",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         callproperty QName(PackageNamespace(""),"String"), 1
+         pushstring ","
+         callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"split"), 1
+         initproperty QName(PackageNamespace(""),"arIdsCollect")
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"tutorialCheck"), 0
+         getlocal0
+         findpropstrict QName(PackageNamespace("flash.text"),"TextField")
+         constructprop QName(PackageNamespace("flash.text"),"TextField"), 0
+         initproperty QName(PackageNamespace(""),"debugTFTile")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"debugTFTile")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"selectable")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"debugTFTile")
+         findpropstrict QName(PackageNamespace("flash.text"),"TextFormat")
+         pushstring "Calibri"
+         pushbyte 16
+         pushbyte 0
+         pushtrue
+         constructprop QName(PackageNamespace("flash.text"),"TextFormat"), 4
+         setproperty QName(PackageNamespace(""),"defaultTextFormat")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"debugTFTile")
+         pushshort 150
+         setproperty QName(PackageNamespace(""),"width")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingLayer")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"debugTFTile")
+         callpropvoid QName(PackageNamespace(""),"addChild"), 1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"debugTFTile")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"mouseEnabled")
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*"),"storeCollidingItemsToStorage"), 0
+         jump ofs0547
+         setlocal3
+         nextname
+         getlocal0
+         convert_s
+         nextname
+         setlocal2
+         convert_s
+         getglobalscope
+         subtract_i
+ofs0547:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Commands")
+         pushstring "cmd"
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"CMD_GAME_STATUS")
+         pushstring "args"
+         pushstring "MapLoaded"
+         pushstring "INIT"
+         getlocal0
+         getproperty QName(PackageNamespace(""),"spRefCat")
+         newarray 3
+         newobject 2
+         pushtrue
+         callpropvoid QName(PackageNamespace(""),"addCommand"), 2
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         getproperty QName(PackageNamespace(""),"available")
+         iffalse ofs057e
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "flashInitialized"
+         callpropvoid QName(PackageNamespace(""),"call"), 1
+ofs057e:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tutorial")
+         iffalse ofs0596
+         getlex QName(PackageNamespace("managers.goals"),"GoalsManager")
+         getproperty QName(PackageNamespace(""),"instance")
+         getproperty QName(PackageNamespace(""),"sigGoalsFinished")
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"checkTutorialStep14")
+         callpropvoid QName(PackageNamespace(""),"add"), 1
+ofs0596:
+         returnvoid
+      end ; code
+      try from ofs0091 to ofs00a6 target ofs00aa type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"e") end
+      try from ofs0217 to ofs021c target ofs0220 type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"e") end
+   end ; body
+end ; method

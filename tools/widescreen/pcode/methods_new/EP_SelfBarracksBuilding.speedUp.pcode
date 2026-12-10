@@ -1,0 +1,104 @@
+method
+   name null
+   param QName(PackageNamespace("flash.events"),"MouseEvent")
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 16
+      localcount 5
+      initscopedepth 11
+      maxscopedepth 12
+      
+      code
+         getlocal0
+         pushscope
+         pushfalse
+         setlocal3
+Lsu_try:
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         getproperty QName(PackageNamespace(""),"available")
+         iffalse Lsu_tryend
+         getlocal1
+         getproperty QName(PackageNamespace(""),"currentTarget")
+         dup
+         getproperty QName(PackageNamespace(""),"stage")
+         callproperty QName(PackageNamespace(""),"getBounds"), 1
+         setlocal 4
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "SE_APP.speedUp"
+         pushstring "queue"
+         getlocal0
+         getproperty QName(ProtectedNamespace("_-74"),"building")
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"loaded")
+         getproperty QName(PackageNamespace(""),"attrs")
+         getproperty QName(PackageNamespace(""),"bq")
+         coerce_s
+         getlocal 4
+         getproperty QName(PackageNamespace(""),"x")
+         getlocal 4
+         getproperty QName(PackageNamespace(""),"y")
+         getlocal 4
+         getproperty QName(PackageNamespace(""),"width")
+         getlocal 4
+         getproperty QName(PackageNamespace(""),"height")
+         getlex QName(PackageNamespace(""),"Math")
+         getlex QName(PackageNamespace("managers"),"BuildingQueueManager")
+         getproperty QName(PackageNamespace(""),"me")
+         getlocal0
+         getproperty QName(ProtectedNamespace("_-74"),"building")
+         callproperty QName(PackageNamespace(""),"getData"), 1
+         getproperty QName(PackageNamespace(""),"remainingSeconds")
+         pushshort 3600
+         divide
+         callproperty QName(PackageNamespace(""),"ceil"), 1
+         convert_i
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"COST_SPEED_UP_UNIT_QUEUE")
+         multiply
+         callproperty QName(PackageNamespace(""),"call"), 8
+         pushtrue
+         strictequals
+         setlocal3
+Lsu_tryend:
+         jump Lsu_after
+Lsu_catch:
+         getlocal0
+         pushscope
+         pop
+Lsu_after:
+         getlocal3
+         iffalse Lsu_orig
+         returnvoid
+Lsu_orig:
+         getlex QName(PackageNamespace("managers"),"BuildingQueueManager")
+         jump ofs0012
+         lessequals
+         bitxor
+         bitand
+         istypelate
+         negate_i
+         add
+         setlocal3
+         pushnull
+         lessthan
+ofs0012:
+         getproperty QName(PackageNamespace(""),"me")
+         getlocal0
+         getproperty QName(ProtectedNamespace("_-74"),"building")
+         callproperty QName(PackageNamespace(""),"speedUp"), 1
+         convert_b
+         setlocal2
+         getlocal2
+         iftrue ofs0031
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         getlex QName(PackageNamespace("core.statics"),"CostType")
+         getproperty QName(PackageNamespace(""),"CASH")
+         callpropvoid QName(PackageNamespace(""),"moneyConfirm"), 1
+ofs0031:
+         returnvoid
+      end ; code
+      try from Lsu_try to Lsu_tryend target Lsu_catch type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"e") end
+   end ; body
+end ; method

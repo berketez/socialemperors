@@ -1,0 +1,246 @@
+method
+   name null
+   flag HAS_OPTIONAL
+   param QName(PackageNamespace(""),"int")
+   param QName(PackageNamespace(""),"int")
+   optional Integer(0)
+   optional Integer(0)
+   returns null
+   
+   body
+      maxstack 14
+      localcount 3
+      initscopedepth 11
+      maxscopedepth 12
+      
+      code
+         getlocal0
+         pushscope
+         getlocal0
+         jump ofs0010
+         bitxor
+         modulo
+         pushtrue
+         nextname
+         rshift
+         decrement
+         pushscope
+         decrement
+         add
+ofs0010:
+         findpropstrict QName(PackageNamespace(""),"GuiCover")
+         constructprop QName(PackageNamespace(""),"GuiCover"), 0
+         initproperty QName(PrivateNamespace("*","3"),"_guiCover")
+         getlocal0
+         findpropstrict QName(PackageNamespace("core.dataStore"),"Stack")
+         constructprop QName(PackageNamespace("core.dataStore"),"Stack"), 0
+         initproperty QName(PrivateNamespace("*","3"),"_guiCoverStack")
+         getlocal0
+         findpropstrict QName(PackageNamespace("org.osflash.signals"),"Signal")
+         getlex QName(PackageNamespace(""),"String")
+         constructprop QName(PackageNamespace("org.osflash.signals"),"Signal"), 1
+         initproperty QName(PackageNamespace(""),"sigFullScreenChange")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getlex QName(PackageNamespace("managers"),"PlayerStatus")
+         getproperty QName(PackageNamespace(""),"EVT_LEVEL_UP")
+         getlocal0
+         getproperty QName(PrivateNamespace("*","3"),"onLevelUp")
+         callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+         getlocal0
+         findpropstrict QName(PackageNamespace(""),"Array")
+         pushbyte 0
+         constructprop QName(PackageNamespace(""),"Array"), 1
+         initproperty QName(PackageNamespace(""),"tabs")
+         getlocal0
+         findpropstrict QName(PackageNamespace(""),"Array")
+         pushbyte 0
+         constructprop QName(PackageNamespace(""),"Array"), 1
+         initproperty QName(PackageNamespace(""),"buttons")
+         getlocal0
+         findpropstrict QName(PackageNamespace(""),"AudioSheet")
+         pushbyte 0
+         dup
+         constructprop QName(PackageNamespace(""),"AudioSheet"), 2
+         initproperty QName(PackageNamespace(""),"audioSprites")
+         getlocal0
+         findpropstrict QName(PackageNamespace(""),"Array")
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"MENU_VECINOS")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"MENU_CASAS")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"MENU_DECORACIONES")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"MENU_DEFENSAS")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"MENU_EJERCITO")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"MENU_EXPANSION")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"MENU_REGALOS")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"MENU_MARAVILLAS")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         constructprop QName(PackageNamespace(""),"Array"), 8
+         initproperty QName(PrivateNamespace("*","3"),"tabNames")
+         getlocal0
+         findpropstrict QName(PackageNamespace(""),"Array")
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"TOOLTIP_ORO")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"TOOLTIP_CASH")
+         jump ofs00e2
+         typeof
+         rshift
+         astypelate
+         convert_u
+         negate_i
+         convert_s
+         greaterthan
+         pushfalse
+         dxnslate
+ofs00e2:
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"TOOLTIP_TROFEOS")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"TOOLTIP_FALTA_POCO")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"TOOLTIP_MUSICA")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"TOOLTIP_EFECTOS_SONIDO")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"TOOLTIP_FOTOS")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"TOOLTIP_PANTALLA_COMPLETA")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"TOOLTIP_CALIDAD")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"TOOLTIP_VOLVER")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"TOOLTIP_TE_GUSTA")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         constructprop QName(PackageNamespace(""),"Array"), 11
+         initproperty QName(PrivateNamespace("*","3"),"topNames")
+         getlocal0
+         findpropstrict QName(PackageNamespace(""),"Array")
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"TOOLTIP_MULTI")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"TOOLTIP_ELIMINAR")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"TOOLTIP_INVITACIONES_AMIGOS")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"TOOLTIP_REGALOS")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"TOOLTIP_RECOLECTAR")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"TOOLTIP_TIENDA")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         constructprop QName(PackageNamespace(""),"Array"), 6
+         initproperty QName(PrivateNamespace("*","3"),"etcNames")
+         getlocal0
+         constructsuper 0
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         getlex QName(PackageNamespace("flash.events"),"FullScreenEvent")
+         jump ofs01a5
+         newactivation
+         pushwith
+         lshift
+         subtract_i
+         bitand
+         equals
+         setlocal3
+         getlocal2
+         pushtrue
+ofs01a5:
+         getproperty QName(PackageNamespace(""),"FULL_SCREEN")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"onFullScreenChange")
+         callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         getlex QName(PackageNamespace("flash.events"),"Event")
+         getproperty QName(PackageNamespace(""),"RESIZE")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"onFullScreenChange")
+         callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+         getlocal0
+         getlocal1
+         initproperty QName(PrivateNamespace("*","3"),"startX")
+         getlocal0
+         getlocal2
+         initproperty QName(PrivateNamespace("*","3"),"startY")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"panelCollection")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"visible")
+         findproperty QName(PackageNamespace(""),"x")
+         getlocal1
+         initproperty QName(PackageNamespace(""),"x")
+         findproperty QName(PackageNamespace(""),"y")
+         getlocal2
+         initproperty QName(PackageNamespace(""),"y")
+         getlocal0
+         findpropstrict QName(PackageNamespace("GUI"),"RecuadroInfoNew")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"recuadroInfo")
+         constructprop QName(PackageNamespace("GUI"),"RecuadroInfoNew"), 1
+         initproperty QName(PackageNamespace(""),"recuadroInfo")
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*","3"),"_initializeStateMachine"), 0
+         returnvoid
+      end ; code
+   end ; body
+end ; method

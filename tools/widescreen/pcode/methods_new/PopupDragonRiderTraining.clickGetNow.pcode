@@ -1,0 +1,151 @@
+method
+   name null
+   param QName(PackageNamespace("flash.events"),"MouseEvent")
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 16
+      localcount 5
+      initscopedepth 11
+      maxscopedepth 12
+      
+      code
+         getlocal0
+         pushscope
+         pushfalse
+         setlocal3
+Lsu_try:
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         getproperty QName(PackageNamespace(""),"available")
+         iffalse Lsu_tryend
+         getlocal1
+         getproperty QName(PackageNamespace(""),"currentTarget")
+         dup
+         getproperty QName(PackageNamespace(""),"stage")
+         callproperty QName(PackageNamespace(""),"getBounds"), 1
+         setlocal 4
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "SE_APP.speedUp"
+         pushstring "rider"
+         pushstring ""
+         getlocal 4
+         getproperty QName(PackageNamespace(""),"x")
+         getlocal 4
+         getproperty QName(PackageNamespace(""),"y")
+         getlocal 4
+         getproperty QName(PackageNamespace(""),"width")
+         getlocal 4
+         getproperty QName(PackageNamespace(""),"height")
+         getlocal0
+         getproperty QName(PrivateNamespace("*","96"),"cashRider")
+         callproperty QName(PackageNamespace(""),"call"), 8
+         pushtrue
+         strictequals
+         setlocal3
+Lsu_tryend:
+         jump Lsu_after
+Lsu_catch:
+         getlocal0
+         pushscope
+         pop
+Lsu_after:
+         getlocal3
+         iffalse Lsu_orig
+         returnvoid
+Lsu_orig:
+         pushbyte 0
+         jump ofs0011
+         greaterthan
+         typeof
+         bitor
+         dup
+         bitxor
+         coerce_a
+         rshift
+         modulo
+         convert_s
+ofs0011:
+         setlocal2
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getlocal0
+         getproperty QName(PrivateNamespace("*","96"),"cashRider")
+         getlex QName(PackageNamespace("core.statics"),"CostType")
+         getproperty QName(PackageNamespace(""),"CASH")
+         callproperty QName(PackageNamespace(""),"canAfford"), 2
+         iffalse ofs009f
+         getlex QName(PackageNamespace("popups"),"PopupDragonRiderTraining")
+         pushtrue
+         setproperty QName(PrivateNamespace("*","96"),"playerBuysAnfetamines")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Commands")
+         pushstring "cmd"
+         getlex QName(PackageNamespace("core"),"Constants")
+         jump ofs0044
+         hasnext
+         strictequals
+         greaterequals
+         getlocal3
+         pushtrue
+         strictequals
+         coerce_a
+         increment_i
+         getglobalscope
+ofs0044:
+         getproperty QName(PackageNamespace(""),"CMD_RIDER_BUY_STEP_CASH")
+         pushstring "args"
+         getlocal0
+         getproperty QName(PrivateNamespace("*","96"),"cashRider")
+         newarray 1
+         newobject 2
+         pushtrue
+         callpropvoid QName(PackageNamespace(""),"addCommand"), 2
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         jump ofs0067
+         negate_i
+         pushundefined
+         convert_i
+         increment
+         lshift
+         setlocal2
+         getglobalscope
+         subtract_i
+         lessequals
+ofs0067:
+         pushbyte 0
+         getlocal0
+         getproperty QName(PrivateNamespace("*","96"),"cashRider")
+         negate
+         callpropvoid QName(PackageNamespace(""),"adjustStats"), 2
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"lastServerTimestamp")
+         getlex QName(PackageNamespace(""),"Math")
+         findpropstrict QName(PackageNamespace("flash.utils"),"getTimer")
+         callproperty QName(PackageNamespace("flash.utils"),"getTimer"), 0
+         pushshort 1000
+         divide
+         callproperty QName(PackageNamespace(""),"round"), 1
+         add
+         convert_i
+         setlocal2
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         pushbyte 0
+         setproperty QName(PackageNamespace(""),"dragonRiderTrainingTimestamp")
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*","96"),"finishCountdown"), 0
+         jump ofs00ac
+ofs009f:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         getlex QName(PackageNamespace("core.statics"),"CostType")
+         getproperty QName(PackageNamespace(""),"CASH")
+         callpropvoid QName(PackageNamespace(""),"moneyConfirm"), 1
+ofs00ac:
+         returnvoid
+      end ; code
+      try from Lsu_try to Lsu_tryend target Lsu_catch type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"e") end
+   end ; body
+end ; method
