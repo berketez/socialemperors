@@ -296,9 +296,25 @@ def apply_patches():
 			f = os.path.join(CONFIG_PATCH_DIR, patch_file)
 			apply_config_patch(f)
 
+	apply_language_fixes()
 	apply_goals()
 	num = len(__game_config["goals"])
 	log.info(f" * Loaded {num} goals")
+
+def apply_language_fixes():
+	"Fill literals whose text was lost ('[id]-KEY' placeholders shown in the game) from config/language_fixes_en.json."
+	path = os.path.join(CONFIG_DIR, "language_fixes_en.json")
+	if not os.path.exists(path):
+		return
+	fixes = json.load(open(path, 'r', encoding='utf-8'))
+	fixed = 0
+	for entry in __game_config.get("localization_strings", []):
+		key = str(entry.get("id", ""))
+		text = str(entry.get("text", ""))
+		if key in fixes and text.startswith(f"[{key}]-"):
+			entry["text"] = fixes[key]
+			fixed += 1
+	log.info(f" * Language fixes applied: {fixed}")
 
 def apply_mods():
 	log.info(" [+] Applying mods...")
