@@ -9,15 +9,24 @@ This project is dedicated to preserving this Flash game so that it's not lost to
 > It is not part of the upstream project and the Social Emperors team does not support it: please report problems with it here, not on their Discord.
 >
 > - **macOS app** (`macos/`): a double-click app (Swift + WebKit + Ruffle 0.8.0 with a bundled Python server). Saves go to `~/Library/Application Support/SocialEmpires`. Build with `macos/build.sh`, install with `macos/install.sh`; details in `macos/README.md` (Turkish).
-> - **Widescreen 1.4.07 client** (`SocialEmpires1.4.07sec_wide.swf`): the game uses the whole window, in the game's own full-screen layout. `tools/widescreen/` shows how it was made.
+> - **Widescreen 1.4.07 client** (`SocialEmpires1.4.07sec_wide.swf`): the game uses the whole window, in the game's own full-screen layout. `tools/widescreen/` shows how it was made: every change is a replaced method body in p-code.
 > - **Gameplay**
+>   - The home-map quest chain is back. The princess camp comes first, then the chapters after it. The 1.0.1–1.4.07 clients no longer started any chapter and sold the camps on every load. Chapters 14–29 start without errors but were not all played through.
+>   - Smarter units in battle:
+>     - Units fight back when they are attacked.
+>     - Idle allies nearby come to help.
+>     - After a kill, archers pick their next target from where they stand.
+>     - A unit with no path to its target tries the nearest enemies instead.
+>     - A defender that stopped on its way back to its post no longer stays deaf.
 >   - Tournaments in the arena against bot empires.
 >   - 60 bot empires for PvP.
 >   - A cheat panel for local single player.
->   - The game's own "finish now" buttons offer a paid speed-up of 1/4/8/24 hours.
+>   - The game's own "finish now" buttons offer a paid speed-up of 1/4/8/24 hours. It is applied at once, without reloading the game.
 >   - A "skip tutorial" option.
 >   - Timers keep running while the app is closed.
 > - **Fixes**
+>   - The rotate button works again on buildings whose sprite has only one direction: the building is mirrored.
+>   - Free buys (quest camps, idle trolls) no longer give xp on every load.
 >   - 89 game texts that showed as `[id]-KEY` placeholders now have English text.
 >   - Survival map 2 is restored: it had been overwritten by a copy of map 1 in `d59ae7e9fa` / `8687eded47`.
 > - Three commits from KamelK31's PR #48 are included, with his authorship: safe saves, desync fixes, and optional no-regeneration.
