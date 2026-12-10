@@ -5,6 +5,7 @@ import traceback
 from datetime import datetime
 from sessions import session, save_session, save_lock
 from op import *
+from speedup import cmd_speed_up_timer
 
 CMD_STATUS_OK = 0
 CMD_STATUS_NOT_IMPLEMENTED = 1
@@ -61,6 +62,7 @@ commands = {
 	"pop_unit":							cmd_pop_unit,
 	"push_queue_unit":					cmd_push_queue_unit,
 	"speed_up_queue":					cmd_speed_up_queue,
+	"speed_up_timer":					cmd_speed_up_timer,		# widescreen client: paid 1/4/8/24 h speed-up (speedup.py)
 	"pop_queue_unit":					cmd_pop_queue_unit,
 	"unqueue_unit":						cmd_unqueue_unit,
 	"buy_powerups":						cmd_sm_powerup,			# soul mixer powerup

@@ -1,10 +1,13 @@
-{# "Hızlandır" window for the macOS app (Berke 2026-12-10: "4 saat hızlandır para, 8 saat 2 katı para", and the choice
-   belongs in the screen that waits). The game's own "finish now / get now" buttons (Soul Mixer, barracks, dragon and
-   monster nest, dragon rider) call SE_APP.speedUp(kind, ref, x, y, w, h, price) in the widescreen
-   client; app_play.html then calls SE_SPEEDUP.openFor(kind, ref, price) and this window offers 1/4/8/24 hours or
-   "finish now" for that timer. PAID with the player's own cash at the game's rate (cheats.py /cheat/api/speedup);
-   "finish now" never costs more than the game's button asked. The client keeps its timers in memory, so the game is
-   saved and reloaded after a speed-up. Every number shown comes from the save. SE_SPEEDUP.open() lists all timers. #}
+{# "Hızlandır" window for the macOS app (Berke 2026-12-10: "4 saat hızlandır para, 8 saat 2 katı para"; the choice
+   belongs in the screen that waits, and the time must drop at once, several times in a row, with no save-and-reload).
+   The game's own "finish now / get now" buttons (Soul Mixer, barracks, dragon and monster nest, dragon rider) call
+   SE_APP.speedUp(kind, ref, x, y, w, h, price, remaining, cash) in the widescreen client; app_play.html then calls
+   SE_SPEEDUP.openFor(...) and this window offers 1/4/8/24 hours or "finish now" for that timer, at the game's rate
+   (1 cash per hour; "finish now" never costs more than the game's button asked).
+   - Live (the client has its seSpeedUp callback): the game applies the choice itself (timer, cash, open popup) and
+     sends speed_up_timer to the server (speedup.py). The window stays open with the new time and cash.
+   - Older client: cheats.py /cheat/api/speedup applies it on the server, then the game is saved and reloaded.
+   Every number shown comes from the game or the save. SE_SPEEDUP.open() lists all timers. #}
 <style>
 	#se-speed { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center;
 		background: rgba(0,0,0,.55); }
@@ -49,7 +52,7 @@
 		<p class="info" id="se-speed-info">Yükleniyor…</p>
 		<div class="list" id="se-speed-list"></div>
 		<p class="msg" id="se-speed-msg"></p>
-		<p class="note">Hızlandırınca oyun kaydedilir ve yeniden yüklenir.</p>
+		<p class="note" id="se-speed-note">Süre anında düşer; istediğin kadar art arda hızlandırabilirsin.</p>
 		<div class="foot">
 			<button class="refresh" id="se-speed-refresh">Yenile</button>
 			<button class="close" id="se-speed-close">Kapat</button>
@@ -61,13 +64,16 @@
 (function () {
 	"use strict";
 	var MSG_KEY = "se-speedup-msg";
-	var RETRY_MS = 6000;		// the client sends its commands every few seconds: a timer just started may not be saved yet
+	var RETRY_MS = 6000;		// older client: a timer just started may not be on the server for a few seconds
+	var RATE = 1;				// cash per started hour: engine.SPEEDUP_COST_PER_HOUR (the list from the server says it too)
+	var STEPS = [1, 4, 8, 24];
 	var box = document.getElementById("se-speed");
 	var list = document.getElementById("se-speed-list");
 	var info = document.getElementById("se-speed-info");
 	var msg = document.getElementById("se-speed-msg");
+	var note = document.getElementById("se-speed-note");
 	var busy = false;
-	var target = null;			// {kind, ref, price} when opened from a game button, null = every timer
+	var target = null;			// {kind, ref, price, remaining, cash, live, title} from a game button; null = every timer
 	var retried = false;
 
 	function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
@@ -80,6 +86,7 @@
 		if (m && !d) parts.push(m + " dk");
 		return parts.join(" ") || "1 dk";
 	}
+	function hoursCost(seconds) { return Math.ceil(seconds / 3600) * RATE; }
 	function say(text, isErr) { msg.textContent = text || ""; msg.className = "msg" + (isErr ? " err" : ""); }
 	function api(method, body) {
 		var opts = { method: method, credentials: "same-origin", headers: {} };
@@ -88,13 +95,81 @@
 			return r.json().catch(function () { return { ok: false, error: "Sunucu cevabı okunamadı." }; });
 		}, function () { return { ok: false, error: "Sunucuya ulaşılamadı." }; });
 	}
+	var KIND_TITLES = { dragonNest: "Ejderha yuvası", monsterNest: "Canavar yuvası", rider: "Ejderha binicisi", queue: "Eğitim" };
+
+	// one timer: its title, time left and the choices
+	function timerCard(title, remaining, finishCost, cash, onChoose) {
+		var row = document.createElement("div");
+		row.className = "q";
+		var h = document.createElement("h3");
+		h.textContent = title;
+		var left = document.createElement("div");
+		left.className = "left";
+		left.textContent = "Kalan süre: " + duration(remaining);
+		var steps = document.createElement("div");
+		steps.className = "steps";
+		STEPS.forEach(function (hours) {
+			var cost = hours * RATE;
+			if (hours * 3600 >= remaining || cost >= finishCost) return;	// that is "finish now", never dearer
+			steps.appendChild(stepButton(hours + " saat · " + fmt(cost) + " 💵", false, cost > cash, function () { onChoose(hours * 3600, cost); }));
+		});
+		steps.appendChild(stepButton("Hemen bitir · " + fmt(finishCost) + " 💵", true, finishCost > cash, function () { onChoose(remaining, finishCost); }));
+		row.appendChild(h); row.appendChild(left); row.appendChild(steps);
+		return row;
+	}
+	function stepButton(label, finish, poor, onClick) {
+		var b = document.createElement("button");
+		b.textContent = label;
+		if (finish) b.className = "finish";
+		if (poor) { b.className += " poor"; b.title = "Yeterli nakit yok"; }
+		b.onclick = onClick;
+		return b;
+	}
+
+	// ---- live: the game applies the speed-up itself ---------------------------------------------------------------
+	function renderLive() {
+		list.textContent = "";
+		info.textContent = "Nakit: " + fmt(target.cash) + " · Fiyat: saati " + fmt(RATE) + " nakit";
+		var finish = hoursCost(target.remaining);
+		if (target.price !== null) finish = Math.min(finish, target.price);
+		list.appendChild(timerCard(target.title, target.remaining, finish, target.cash, liveSpeed));
+	}
+	function liveSpeed(seconds, cost) {
+		if (busy) return;
+		if (cost > target.cash) { say("Yeterli nakit yok: " + fmt(cost) + " gerekli, " + fmt(target.cash) + " var. Nakit: Hile Paneli → Kaynaklar.", true); return; }
+		var answer = window.SE_APP.gameSpeedUp(target.kind, target.ref, seconds, cost);
+		if (answer === "ok") {
+			var done = seconds >= target.remaining;
+			target.remaining = Math.max(0, target.remaining - seconds);
+			target.cash -= cost;
+			say((done ? "Bitti" : "⏩ " + Math.round(seconds / 3600) + " saat hızlandırıldı") + " · " + fmt(cost) + " nakit harcandı.");
+			if (done) { renderDone(); setTimeout(close, 900); } else renderLive();
+		} else if (answer === "nocash") {
+			say("Yeterli nakit yok. Nakit: Hile Paneli → Kaynaklar.", true);
+		} else if (answer === "notfound") {
+			say("Bu bekleme bitmiş görünüyor.", true);
+			setTimeout(close, 1200);
+		} else {
+			say("Oyun bu hızlandırmayı uygulayamadı (" + answer + ").", true);
+		}
+	}
+	function renderDone() {
+		list.textContent = "";
+		info.textContent = "Nakit: " + fmt(target.cash);
+		var e = document.createElement("div");
+		e.className = "empty";
+		e.textContent = "Bekleme bitti.";
+		list.appendChild(e);
+	}
+
+	// ---- older client: the server applies it, then the game is saved and reloaded ---------------------------------
 	function finishCost(t) {
 		return target && target.price !== null ? Math.min(t.finish_cost, target.price) : t.finish_cost;
 	}
-
-	function render(j) {
+	function renderList(j) {
 		list.textContent = "";
-		info.textContent = "Nakit: " + fmt(j.cash) + " · Fiyat: saati " + fmt(j.rate) + " nakit";
+		RATE = j.rate || RATE;
+		info.textContent = "Nakit: " + fmt(j.cash) + " · Fiyat: saati " + fmt(RATE) + " nakit";
 		var rows = j.timers.filter(function (t) {
 			return !target || (t.kind === target.kind && t.ref === target.ref);
 		});
@@ -107,54 +182,34 @@
 			}
 			var e = document.createElement("div");
 			e.className = "empty";
-			e.textContent = target
-				? "Bu bekleme bitmiş görünüyor. Bitmediyse birkaç saniye sonra Yenile'ye bas."
-				: "Şu an bekleyen bir şey yok.";
+			e.textContent = target ? "Bu bekleme bitmiş görünüyor. Bitmediyse birkaç saniye sonra Yenile'ye bas." : "Şu an bekleyen bir şey yok.";
 			list.appendChild(e);
 			return;
 		}
 		rows.forEach(function (t) {
-			var row = document.createElement("div");
-			row.className = "q";
-			var h = document.createElement("h3");
-			h.textContent = t.title + (t.detail ? " — " + t.detail : "");
-			var left = document.createElement("div");
-			left.className = "left";
-			left.textContent = "Kalan süre: " + duration(t.remaining);
-			var steps = document.createElement("div");
-			steps.className = "steps";
-			var finish = finishCost(t);
-			j.steps.forEach(function (hours) {
-				var cost = hours * j.rate;
-				if (hours * 3600 >= t.remaining || cost >= finish) return;	// that is "finish now", never dearer
-				steps.appendChild(stepButton(t, hours, hours + " saat · " + fmt(cost) + " 💵", cost, j.cash));
-			});
-			steps.appendChild(stepButton(t, "finish", "Hemen bitir · " + fmt(finish) + " 💵", finish, j.cash));
-			row.appendChild(h); row.appendChild(left); row.appendChild(steps);
-			list.appendChild(row);
+			list.appendChild(timerCard(t.title + (t.detail ? " — " + t.detail : ""), t.remaining, finishCost(t), j.cash, function (seconds, cost) {
+				serverSpeed(t, seconds >= t.remaining ? "finish" : Math.round(seconds / 3600));
+			}));
 		});
 	}
-	function stepButton(t, hours, label, cost, cash) {
-		var b = document.createElement("button");
-		b.textContent = label;
-		if (hours === "finish") b.className = "finish";
-		if (cost > cash) { b.className += " poor"; b.title = "Yeterli nakit yok"; }
-		b.onclick = function () { speed(t, hours); };
-		return b;
-	}
-
 	function load() {
 		say("");
 		return api("GET").then(function (j) {
 			if (!j.ok) { info.textContent = ""; say(j.error || "Liste alınamadı.", true); return; }
-			render(j);
+			if (target && target.live) {
+				// only the title of the live timer comes from the server (building and unit names)
+				var t = j.timers.filter(function (x) { return x.kind === target.kind && x.ref === target.ref; })[0];
+				if (t) { target.title = t.title + (t.detail ? " — " + t.detail : ""); renderLive(); }
+				return;
+			}
+			renderList(j);
 		});
 	}
 	function setBusy(on) {
 		busy = on;
 		Array.prototype.forEach.call(box.querySelectorAll("button"), function (b) { b.disabled = on; });
 	}
-	function speed(t, hours) {
+	function serverSpeed(t, hours) {
 		if (busy) return;
 		setBusy(true);
 		var app = window.SE_APP;
@@ -176,22 +231,34 @@
 			});
 		});
 	}
+
 	function show(t) {
 		target = t;
 		retried = false;
+		say("");
 		box.classList.add("open");
-		info.textContent = "Yükleniyor…";
 		list.textContent = "";
+		var live = !!(t && t.live);
+		note.textContent = live ? "Süre anında düşer; istediğin kadar art arda hızlandırabilirsin."
+			: "Hızlandırınca oyun kaydedilir ve yeniden yüklenir.";
+		if (live) renderLive(); else info.textContent = "Yükleniyor…";
 		load();
 	}
 	function close() { if (!busy) box.classList.remove("open"); }
+	function num(v) { return typeof v === "number" && isFinite(v) && v >= 0 ? v : null; }
 
 	window.SE_SPEEDUP = {
 		open: function () { show(null); },
-		// from a game button: kind queue|dragonNest|monsterNest|rider|temple, ref = bq for a queue, price = the button's
-		openFor: function (kind, ref, price) {
-			show({ kind: String(kind || "queue"), ref: ref == null ? "" : String(ref),
-				price: typeof price === "number" && isFinite(price) && price >= 0 ? Math.ceil(price) : null });
+		// from a game button: kind queue|dragonNest|monsterNest|rider, ref = bq for a queue, price = the button's
+		// price, remaining / cash = what the game shows (the widescreen client sends them with its seSpeedUp callback)
+		openFor: function (kind, ref, price, remaining, cash) {
+			var k = String(kind || "queue");
+			var p = num(price), r = num(remaining), c = num(cash);
+			var live = r !== null && r > 0 && c !== null && !!(window.SE_APP && typeof window.SE_APP.canGameSpeedUp === "function"
+				&& window.SE_APP.canGameSpeedUp());
+			show({ kind: k, ref: ref == null ? "" : String(ref), price: p === null ? null : Math.ceil(p),
+				remaining: r === null ? 0 : Math.ceil(r), cash: c === null ? 0 : Math.floor(c), live: live,
+				title: KIND_TITLES[k] || "Hızlandır" });
 		},
 		close: close
 	};
@@ -199,7 +266,7 @@
 	document.getElementById("se-speed-refresh").onclick = function () { if (!busy) { retried = true; load(); } };
 	box.addEventListener("click", function (ev) { if (ev.target === box) close(); });
 
-	// after the reload: say what was done
+	// after a reload (older client): say what was done
 	try {
 		var done = sessionStorage.getItem(MSG_KEY);
 		if (done) {

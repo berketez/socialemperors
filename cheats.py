@@ -38,9 +38,12 @@ import sessions
 from engine import (
 	timestamp_now, add_store_item, register_bought_unit, give_levelup_reward,
 	player_fast_forward, get_nest, get_rider, get_sb_temple, survival_arenas,
-	player_get_item_with_bq, SPEEDUP_COST_PER_HOUR,
+	SPEEDUP_COST_PER_HOUR,
 )
-from constants import Constant
+from speedup import (
+	SPEEDUP_STEPS_HOURS, SPEEDUP_MAX_PRICE, SPEEDUP_TIMERS, speedup_rows as _speedup_rows,
+	timer_ts, set_timer_ts,
+)
 from get_game_config import get_game_config, get_item_from_id
 from server_config import get_server_config
 
@@ -87,22 +90,7 @@ BUYABLE_LAND = (7, 8, 9, 12, 14, 17, 18, 19)
 
 SURVIVAL_LIVES = 3							# lives = 3 - len(survivalVidaTimeStamp) + survivalVidasExtra
 
-# Paid speed-up of the game's timers (Berke 2026-12-10: "4 saat hızlandır para, 2 katı para"; the choice belongs in
-# the screen that waits, so the game's own "finish now" buttons open it: SE_APP.speedUp in the widescreen client).
-# Price = hours skipped x the game's own rate (engine.SPEEDUP_COST_PER_HOUR = client Config.COST_SPEED_UP_UNIT_QUEUE,
-# 1 cash per started hour), so 8 hours cost twice 4 hours. "Finish now" never costs more than the game's button asks.
-SPEEDUP_STEPS_HOURS = (1, 4, 8, 24)
-SPEEDUP_MAX_PRICE = 100_000					# a price sent by the game's button is kept within this
-# Timers with a cash "get now" button besides the training queues: kind -> (privateState key, step seconds, title).
-# ts = when the wait started, 0 = ready (op._cmd_buy_step_nest & co. set 0 when the step is bought with cash).
-# Step times are the client's constants: PopupDragons / PopupMonstersNest / PopupBahamutSupremeInvocationTemple
-# _stepTime = 21600, PopupDragonRiderTraining STEP_TIME = 15 * 3600.
-SPEEDUP_TIMERS = {
-	"dragonNest":  (get_nest("dragon")["ts"], 6 * 3600, "Ejderha yuvası"),
-	"monsterNest": (get_nest("monster")["ts"], 6 * 3600, "Canavar yuvası"),
-	"rider":       (get_rider()["ts"], 15 * 3600, "Ejderha binicisi"),
-	"temple":      (get_sb_temple()["ts"], 6 * 3600, "Bahamut tapınağı"),
-}
+# Paid speed-up rules and timers: speedup.py (also used by the game's speed_up_timer command).
 
 ITEM_TYPES = {"u": "Birim", "b": "Bina"}
 
@@ -686,52 +674,9 @@ def _post_route(path, label, change):
 
 
 # --- paid speed-up (not a cheat: it costs cash) ---------------------------------------------------------------
-# A queue is privateState.barracksQueues[bq] = {ts, amount, unit, r}: ts = when the unit in progress started
-# (engine.push_queued_unit; it is not moved on when a unit pops). The client rebuilds it on load
-# (BuildingQueueData.setData): next unit at ts + T, barracks catch up ts + 2T, ...; ts = 0 -> all done at once.
-# So moving ts back by H hours = H hours of training done, and the game shows it after the reload.
-
-def _hours_cost(seconds):
-	return -(-int(seconds) // 3600) * SPEEDUP_COST_PER_HOUR
-
-
-def _speedup_rows(player, now):
-	"Every running timer: kind 'queue' (ref = bq) and the SPEEDUP_TIMERS kinds (ref '')."
-	rows = []
-	privateState = player["privateState"]
-	for bq, q in (privateState.get("barracksQueues") or {}).items():
-		amount = int(q.get("amount", 0) or 0)
-		if amount <= 0:
-			continue
-		found = player_get_item_with_bq(player, str(bq))
-		if not found:
-			continue
-		soulmixer = int(found[0][0]) == Constant.ID_BUILDING_SOUL_MIXER
-		building = get_item_from_id(found[0][0]) or {}
-		unit = get_item_from_id(q.get("unit")) or {}
-		per_unit = int(float(unit.get("sm_training_time" if soulmixer else "training_time") or 0))
-		ts = int(q.get("ts", 0) or 0)
-		# Soul Mixer: the unit in the mixer (what its SPEED UP button prices); barracks: the whole line of units
-		end = ts + per_unit * (1 if soulmixer else amount)
-		remaining = max(0, end - now) if ts > 0 else 0
-		rows.append({
-			"kind": "queue",
-			"ref": str(bq),
-			"title": "Soul Mixer" if soulmixer else building.get("name", "?"),
-			"detail": unit.get("name", "?") + ("" if soulmixer or amount == 1 else f" ×{amount}"),
-			"soulmixer": soulmixer,
-			"remaining": remaining,
-			"finish_cost": _hours_cost(remaining),
-		})
-	for kind, (key, step, title) in SPEEDUP_TIMERS.items():
-		ts = int(privateState.get(key, 0) or 0)
-		remaining = max(0, ts + step - now) if ts > 0 else 0
-		if remaining > 0:
-			rows.append({"kind": kind, "ref": "", "title": title, "detail": "", "soulmixer": False,
-				"remaining": remaining, "finish_cost": _hours_cost(remaining)})
-	rows.sort(key=lambda r: (not r["soulmixer"], -r["remaining"]))
-	return rows
-
+# The widescreen client applies a speed-up itself and sends speed_up_timer (speedup.py): no reload. These two
+# routes list the timers for the page and apply a speed-up on the server for a client without that callback
+# (the page then reloads the game).
 
 @cheats_bp.route("/speedup", methods=["GET"])
 def speedup_state():
@@ -763,8 +708,7 @@ def _cheat_speedup(player, _map, town_id, data):
 	if row is None or row["remaining"] <= 0:
 		raise CheatError("Bu bekleme zaten bitmiş ya da bulunamadı.")
 	finish_cost = row["finish_cost"] if price is None else min(row["finish_cost"], price)
-	privateState = player["privateState"]
-	ts = int(privateState["barracksQueues"][ref]["ts"]) if kind == "queue" else int(privateState[SPEEDUP_TIMERS[kind][0]])
+	ts = timer_ts(player, kind, ref)
 	if finish or hours * 3600 >= row["remaining"] or hours * SPEEDUP_COST_PER_HOUR >= finish_cost:
 		cost = finish_cost					# never more than finishing it
 		new_ts = 0							# like the game's own "finish now" (engine.player_speed_up_queue, buy step)
@@ -778,10 +722,7 @@ def _cheat_speedup(player, _map, town_id, data):
 		raise CheatError(f"Yeterli nakit yok: {_fmt(cost)} gerekli, {_fmt(cash)} var. "
 			"Nakit eklemek için Hile Paneli → Kaynaklar → Nakit.")
 	player["playerInfo"]["cash"] = cash - cost
-	if kind == "queue":
-		privateState["barracksQueues"][ref]["ts"] = new_ts
-	else:
-		privateState[SPEEDUP_TIMERS[kind][0]] = new_ts
+	set_timer_ts(player, kind, ref, new_ts)
 	label = row["title"] + (f" ({row['detail']})" if row["detail"] else "")
 	return f"{label} {what}: {_fmt(cost)} nakit harcandı."
 

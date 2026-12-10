@@ -197,3 +197,79 @@ def test_game_page_wiring(client, player):
 	# the "Uygulama" card (game's gear / ⌘,) replaced the HTML top bar; no separate speed-up button any more
 	assert 'id="se-settings"' in page and 'id="se-bar"' not in page and 'data-act="speedup"' not in page
 	assert "gameOptions" in page and "toggleFullScreen" in page and "openSettings" in page
+
+
+# --- the game's own command: the widescreen client applies the speed-up itself, no reload --------------------------
+
+import command
+from speedup import cmd_speed_up_timer
+
+
+def _cmd(save, *args):
+	return cmd_speed_up_timer(save, "speed_up_timer", list(args), CLIENT_SWF, 0)
+
+
+def test_command_moves_the_timer_five_times_in_a_row(client, player):
+	save = sessions.session(player)
+	save["playerInfo"]["cash"] = 100
+	start = timestamp_now()
+	queue = _add_queue(save, Constant.ID_BUILDING_SOUL_MIXER, 5, SOUL_UNIT, started=start)
+	for i in range(1, 6):
+		assert _cmd(save, "queue", "5", 3600, 1, 0)
+		assert queue["ts"] == start - i * 3600 and save["playerInfo"]["cash"] == 100 - i
+	# ActionScript numbers arrive as floats
+	assert _cmd(save, "queue", "5", 4 * 3600.0, 4.0, 0)
+	assert queue["ts"] == start - 9 * 3600 and save["playerInfo"]["cash"] == 91
+
+
+def test_command_finish_and_nest_price(client, player):
+	save = sessions.session(player)
+	ps = save["privateState"]
+	save["playerInfo"]["cash"] = 50
+	queue = _add_queue(save, Constant.ID_BUILDING_SOUL_MIXER, 5, SOUL_UNIT, started=timestamp_now())
+	remaining = int(get_item_from_id(SOUL_UNIT)["sm_training_time"])
+	assert _cmd(save, "queue", "5", remaining, -(-remaining // 3600), 0)		# finish = the rest, at the hourly price
+	assert queue["ts"] == 0 and save["playerInfo"]["cash"] == 50 - (-(-remaining // 3600))
+
+	key = get_nest("dragon")["ts"]
+	ps[key] = timestamp_now() - 3600			# 5 h left in a 6 h step
+	cash = save["playerInfo"]["cash"]
+	assert _cmd(save, "dragonNest", "", 5 * 3600, 3, 0)	# the game's "get now 3": cheaper than 5 hours, accepted
+	assert ps[key] == 0 and save["playerInfo"]["cash"] == cash - 3
+
+
+def test_command_refusals_change_nothing(client, player):
+	save = sessions.session(player)
+	save["playerInfo"]["cash"] = 2
+	start = timestamp_now()
+	queue = _add_queue(save, Constant.ID_BUILDING_SOUL_MIXER, 5, SOUL_UNIT, started=start)
+	assert not _cmd(save, "queue", "5", 3600, 5, 0)			# dearer than the game's rate
+	assert not _cmd(save, "queue", "5", 3 * 3600, 3, 0)		# not enough cash
+	assert not _cmd(save, "queue", "9", 3600, 1, 0)			# no such queue
+	assert not _cmd(save, "volcano", "", 3600, 1, 0)
+	assert not _cmd(save, "queue", "5", 0, 0, 0)
+	assert not _cmd(save, "queue", "5", "abc", 1, 0)
+	assert not cmd_speed_up_timer(save, "speed_up_timer", ["queue", "5", 3600, 1, 1], CLIENT_SWF, 0)	# other town
+	assert not _cmd(save, "rider", "", 3600, 1, 0)			# rider not training
+	assert queue["ts"] == start and save["playerInfo"]["cash"] == 2
+
+
+def test_command_is_in_the_game_command_table(client, player):
+	save = sessions.session(player)
+	save["playerInfo"]["cash"] = 10
+	start = timestamp_now()
+	queue = _add_queue(save, Constant.ID_BUILDING_SOUL_MIXER, 5, SOUL_UNIT, started=start)
+	assert command.commands["speed_up_timer"] is cmd_speed_up_timer
+	assert command.do_command(player, "speed_up_timer", ["queue", "5", 3600, 1, 0], CLIENT_SWF, 0) == command.CMD_STATUS_OK
+	assert queue["ts"] == start - 3600 and save["playerInfo"]["cash"] == 9
+
+
+def test_command_finish_priced_a_moment_ago_is_accepted(client, player):
+	"""The window priced 'finish now' from the time shown when it opened (3601 s = 2 cash); a second later the server
+	has 3599 s left. The client already took the cash, so the server must not refuse (a refusal reloads the game)."""
+	save = sessions.session(player)
+	save["playerInfo"]["cash"] = 10
+	per_unit = int(get_item_from_id(SOUL_UNIT)["sm_training_time"])
+	queue = _add_queue(save, Constant.ID_BUILDING_SOUL_MIXER, 5, SOUL_UNIT, started=timestamp_now() - per_unit + 3599)
+	assert _cmd(save, "queue", "5", 3601, 2, 0)
+	assert queue["ts"] == 0 and save["playerInfo"]["cash"] == 8

@@ -317,12 +317,25 @@
 				window.SE_SETTINGS.open(anchor);
 			},
 			// the game's own "finish now / get now" buttons (widescreen client: Soul Mixer, barracks, dragon / monster
-			// nest, dragon rider) open the tiered speed-up for that timer instead of paying at once.
-			// Returns true = handled; anything else makes the client run its original paid finish.
-			speedUp: function (kind, ref, gx, gy, gw, gh, price) {
+			// nest, dragon rider) open the tiered speed-up for that timer instead of paying at once. The client also
+			// tells the seconds left and the cash it shows. Returns true = handled; anything else makes the client run
+			// its original paid finish.
+			speedUp: function (kind, ref, gx, gy, gw, gh, price, remaining, cash) {
 				if (!window.SE_SPEEDUP) return false;
-				window.SE_SPEEDUP.openFor(kind, ref, price);
+				window.SE_SPEEDUP.openFor(kind, ref, price, remaining, cash);
 				return true;
+			},
+			// The chosen speed-up is applied by the game itself (its seSpeedUp callback: timer, cash, open popup) at once,
+			// and the game sends speed_up_timer to the server: no save-and-reload. Returns the game's answer
+			// ("ok", "nocash", "notfound", ...) or null when the client has no such callback (older client).
+			canGameSpeedUp: function () { return !!(player && typeof player.seSpeedUp === "function"); },
+			gameSpeedUp: function (kind, ref, seconds, cost) {
+				try {
+					if (player && typeof player.seSpeedUp === "function") return String(player.seSpeedUp(kind, ref, seconds, cost));
+				} catch (e) {
+					return "error";
+				}
+				return null;
 			},
 			// the game's own full screen button (widescreen client) and the card: the macOS window goes full screen
 			toggleFullScreen: function () {
