@@ -1029,6 +1029,157 @@ t = sub1(t, 'name "core.constants:GameMode/seSpeedUp"', "name null")
 init = int(re.search(r"initscopedepth (\d+)", t).group(1)); mx = int(re.search(r"maxscopedepth (\d+)", t).group(1))
 t = t.replace(f"initscopedepth {init}", "initscopedepth 11", 1).replace(f"maxscopedepth {mx}", f"maxscopedepth {11 + mx - init}", 1)
 assert "SEP_" not in t
+
+# Sound levels (lead request 2026-12-10: the game only turns music / sound effects on and off). The same body is
+# also registered as seSetVolume (ctor below); the page calls seSetVolume("volume", music, sfx), music and sfx being
+# SoundTransform volumes 0..1 (the game's own level is 0.25). Hand-written p-code, put right after kind = rest[0]
+# (inside the body's try range, so an error answers "error:<message>"):
+#   if (kind == "volume") {
+#       var m:Number = Number(rest[1]), s:Number = Number(rest[2]);
+#       if (!(m >= 0) || m > 1 || !(s >= 0) || s > 1) return "bad";
+#       SoundManager.MUSIC_VOLUME = m; SoundManager.SFX_VOLUME = s;   // effects take it at their next play
+#       var ch:* = Base.Sound._bgmChannels[Base.Sound.currentBGM];    // the music playing now (currentBGM -1: none)
+#       var cv:Number = -1;
+#       if (ch != null) { var st = ch.soundTransform; st.volume = m; ch.soundTransform = st; cv = ch.soundTransform.volume; }
+#       return "ok:" + SoundManager.MUSIC_VOLUME + "," + SoundManager.SFX_VOLUME + "," + cv;   // read back from the game
+#   }
+# _bgmChannels / currentBGM are SoundManager's private fields: PrivateNamespace("*","17") in this ABC, and the array
+# index multiname is the one SoundManager.stopBGMusic uses. Locals 5..8 are new (localcount 9).
+#
+# Sending the commands at once (bug scan 2026-12-10), registered as seFlush; the page calls seFlush("flush") before
+# it reloads or leaves and when the app quits. The client queues unit moves only every 6 s (CommandManager
+# .tUnitMovesTimer, Config.TIMER_UNITMOVE_COMMANDS) and sends its queue every push_time, so a move made just before
+# could take 11 s to reach the server and was lost by the old fixed 6 s wait:
+#   if (kind == "flush") {
+#       Base.Commands.onTimerSendUnitMoveCommands(null);   // queue the unit moves made since the last tick
+#       Base.Commands.sendCommands();                      // send the queue (not while a packet is on its way)
+#       return "ok:" + Base.Commands.commandQueueLength + "," + (Base.Commands.currentPacket != null);
+#   }
+# The page calls it again until nothing is queued and no packet is on its way (all public members).
+SM = 'QName(PackageNamespace("managers"),"SoundManager")'
+SMP = 'PrivateNamespace("*","17")'
+ML_SM = ('MultinameL([PrivateNamespace("*","17"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),'
+         'PrivateNamespace("*","272"),PackageNamespace("managers"),PackageInternalNs("managers"),ProtectedNamespace("_-ET"),'
+         'StaticProtectedNs("_-ET"),StaticProtectedNs("Object")])')
+ML_REST = re.search(r"getproperty (MultinameL\(\[.*?\]\))\n", t).group(1)	# rest[i] as the body reads rest[0]
+BASE = 'QName(PackageNamespace("core"),"Base")'
+PUB = 'QName(PackageNamespace(""),"{}")'.format
+vol = f"""         getscopeobject 1
+         getslot 2
+         pushstring "volume"
+         ifne Lvol_end
+         getscopeobject 1
+         getslot 1
+         pushbyte 1
+         getproperty {ML_REST}
+         convert_d
+         setlocal 5
+         getscopeobject 1
+         getslot 1
+         pushbyte 2
+         getproperty {ML_REST}
+         convert_d
+         setlocal 6
+         getlocal 5
+         pushbyte 0
+         ifnge Lvol_bad
+         getlocal 5
+         pushbyte 1
+         ifgt Lvol_bad
+         getlocal 6
+         pushbyte 0
+         ifnge Lvol_bad
+         getlocal 6
+         pushbyte 1
+         ifgt Lvol_bad
+         getlex {SM}
+         getlocal 5
+         setproperty {PUB("MUSIC_VOLUME")}
+         getlex {SM}
+         getlocal 6
+         setproperty {PUB("SFX_VOLUME")}
+         getlex {BASE}
+         getproperty {PUB("Sound")}
+         getproperty QName({SMP},"_bgmChannels")
+         getlex {BASE}
+         getproperty {PUB("Sound")}
+         getproperty QName({SMP},"currentBGM")
+         getproperty {ML_SM}
+         coerce_a
+         setlocal 7
+         pushbyte -1
+         convert_d
+         setlocal 8
+         getlocal 7
+         pushnull
+         ifeq Lvol_report
+         getlocal 7
+         getlocal 7
+         getproperty {PUB("soundTransform")}
+         dup
+         getlocal 5
+         setproperty {PUB("volume")}
+         setproperty {PUB("soundTransform")}
+         getlocal 7
+         getproperty {PUB("soundTransform")}
+         getproperty {PUB("volume")}
+         convert_d
+         setlocal 8
+Lvol_report:
+         pushstring "ok:"
+         getlex {SM}
+         getproperty {PUB("MUSIC_VOLUME")}
+         add
+         pushstring ","
+         add
+         getlex {SM}
+         getproperty {PUB("SFX_VOLUME")}
+         add
+         pushstring ","
+         add
+         getlocal 8
+         add
+         returnvalue
+Lvol_bad:
+         pushstring "bad"
+         returnvalue
+Lvol_end:
+""" + f"""         getscopeobject 1
+         getslot 2
+         pushstring "flush"
+         ifne Lflush_end
+         getlex {BASE}
+         getproperty {PUB("Commands")}
+         pushnull
+         callpropvoid {PUB("onTimerSendUnitMoveCommands")}, 1
+         getlex {BASE}
+         getproperty {PUB("Commands")}
+         callpropvoid {PUB("sendCommands")}, 0
+         pushstring "ok:"
+         getlex {BASE}
+         getproperty {PUB("Commands")}
+         getproperty {PUB("commandQueueLength")}
+         add
+         pushstring ","
+         add
+         getlex {BASE}
+         getproperty {PUB("Commands")}
+         getproperty {PUB("currentPacket")}
+         pushnull
+         equals
+         not
+         add
+         returnvalue
+Lflush_end:
+"""
+kind_set = """         convert_s
+         coerce_s
+         setslot 2
+"""
+t = sub1(t, kind_set, kind_set + vol)
+lc = int(re.search(r"localcount (\d+)", t).group(1))
+assert lc <= 9, lc
+t = t.replace(f"localcount {lc}", "localcount 9", 1)
 wr("GuiManager.setToFullScreen", t)
 
 # GuiManager ctor: register the callback once (try/catch; failures are ignored)
@@ -1045,6 +1196,16 @@ t = sub1(t, a, a + f"""Lcb_try:
          iffalse Lcb_tryend
          getlex {EI}
          pushstring "seSpeedUp"
+         getlocal0
+         getproperty QName(PrivateNamespace("*","3"),"setToFullScreen")
+         callpropvoid QName(PackageNamespace(""),"addCallback"), 2
+         getlex {EI}
+         pushstring "seSetVolume"
+         getlocal0
+         getproperty QName(PrivateNamespace("*","3"),"setToFullScreen")
+         callpropvoid QName(PackageNamespace(""),"addCallback"), 2
+         getlex {EI}
+         pushstring "seFlush"
          getlocal0
          getproperty QName(PrivateNamespace("*","3"),"setToFullScreen")
          callpropvoid QName(PackageNamespace(""),"addCallback"), 2

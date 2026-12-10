@@ -244,7 +244,7 @@
  end ; method
 --- fixed/GuiManager.ctor.pcode
 +++ wide/GuiManager.ctor.pcode
-@@ -207,7 +207,31 @@
+@@ -207,7 +207,41 @@
           getlocal0
           getproperty QName(PackageNamespace(""),"onFullScreenChange")
           callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
@@ -265,6 +265,16 @@
 +         getlocal0
 +         getproperty QName(PrivateNamespace("*","3"),"setToFullScreen")
 +         callpropvoid QName(PackageNamespace(""),"addCallback"), 2
++         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
++         pushstring "seSetVolume"
++         getlocal0
++         getproperty QName(PrivateNamespace("*","3"),"setToFullScreen")
++         callpropvoid QName(PackageNamespace(""),"addCallback"), 2
++         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
++         pushstring "seFlush"
++         getlocal0
++         getproperty QName(PrivateNamespace("*","3"),"setToFullScreen")
++         callpropvoid QName(PackageNamespace(""),"addCallback"), 2
 +Lcb_tryend:
 +         jump Lcb_after
 +Lcb_catch:
@@ -276,7 +286,7 @@
           getlocal1
           initproperty QName(PrivateNamespace("*","3"),"startX")
           getlocal0
-@@ -234,5 +258,6 @@
+@@ -234,5 +268,6 @@
           callpropvoid QName(PrivateNamespace("*","3"),"_initializeStateMachine"), 0
           returnvoid
        end ; code
@@ -483,7 +493,7 @@
     end ; body
 --- fixed/GuiManager.setToFullScreen.pcode
 +++ wide/GuiManager.setToFullScreen.pcode
-@@ -1,18 +1,759 @@
+@@ -1,18 +1,866 @@
  method
     name null
 +   flag NEED_ACTIVATION
@@ -495,7 +505,7 @@
 -      maxstack 1
 -      localcount 2
 +      maxstack 9
-+      localcount 5
++      localcount 9
        initscopedepth 11
 -      maxscopedepth 12
 +      maxscopedepth 16
@@ -625,6 +635,113 @@
 +         convert_s
 +         coerce_s
 +         setslot 2
++         getscopeobject 1
++         getslot 2
++         pushstring "volume"
++         ifne Lvol_end
++         getscopeobject 1
++         getslot 1
++         pushbyte 1
++         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.constants"),PackageInternalNs("core.constants"),PrivateNamespace("core.constants:GameMode"),ProtectedNamespace("core.constants:GameMode"),StaticProtectedNs("core.constants:GameMode"),PrivateNamespace("GameMode.as$28")])
++         convert_d
++         setlocal 5
++         getscopeobject 1
++         getslot 1
++         pushbyte 2
++         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.constants"),PackageInternalNs("core.constants"),PrivateNamespace("core.constants:GameMode"),ProtectedNamespace("core.constants:GameMode"),StaticProtectedNs("core.constants:GameMode"),PrivateNamespace("GameMode.as$28")])
++         convert_d
++         setlocal 6
++         getlocal 5
++         pushbyte 0
++         ifnge Lvol_bad
++         getlocal 5
++         pushbyte 1
++         ifgt Lvol_bad
++         getlocal 6
++         pushbyte 0
++         ifnge Lvol_bad
++         getlocal 6
++         pushbyte 1
++         ifgt Lvol_bad
++         getlex QName(PackageNamespace("managers"),"SoundManager")
++         getlocal 5
++         setproperty QName(PackageNamespace(""),"MUSIC_VOLUME")
++         getlex QName(PackageNamespace("managers"),"SoundManager")
++         getlocal 6
++         setproperty QName(PackageNamespace(""),"SFX_VOLUME")
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Sound")
++         getproperty QName(PrivateNamespace("*","17"),"_bgmChannels")
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Sound")
++         getproperty QName(PrivateNamespace("*","17"),"currentBGM")
++         getproperty MultinameL([PrivateNamespace("*","17"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace("*","272"),PackageNamespace("managers"),PackageInternalNs("managers"),ProtectedNamespace("_-ET"),StaticProtectedNs("_-ET"),StaticProtectedNs("Object")])
++         coerce_a
++         setlocal 7
++         pushbyte -1
++         convert_d
++         setlocal 8
++         getlocal 7
++         pushnull
++         ifeq Lvol_report
++         getlocal 7
++         getlocal 7
++         getproperty QName(PackageNamespace(""),"soundTransform")
++         dup
++         getlocal 5
++         setproperty QName(PackageNamespace(""),"volume")
++         setproperty QName(PackageNamespace(""),"soundTransform")
++         getlocal 7
++         getproperty QName(PackageNamespace(""),"soundTransform")
++         getproperty QName(PackageNamespace(""),"volume")
++         convert_d
++         setlocal 8
++Lvol_report:
++         pushstring "ok:"
++         getlex QName(PackageNamespace("managers"),"SoundManager")
++         getproperty QName(PackageNamespace(""),"MUSIC_VOLUME")
++         add
++         pushstring ","
++         add
++         getlex QName(PackageNamespace("managers"),"SoundManager")
++         getproperty QName(PackageNamespace(""),"SFX_VOLUME")
++         add
++         pushstring ","
++         add
++         getlocal 8
++         add
++         returnvalue
++Lvol_bad:
++         pushstring "bad"
++         returnvalue
++Lvol_end:
++         getscopeobject 1
++         getslot 2
++         pushstring "flush"
++         ifne Lflush_end
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Commands")
++         pushnull
++         callpropvoid QName(PackageNamespace(""),"onTimerSendUnitMoveCommands"), 1
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Commands")
++         callpropvoid QName(PackageNamespace(""),"sendCommands"), 0
++         pushstring "ok:"
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Commands")
++         getproperty QName(PackageNamespace(""),"commandQueueLength")
++         add
++         pushstring ","
++         add
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Commands")
++         getproperty QName(PackageNamespace(""),"currentPacket")
++         pushnull
++         equals
++         not
++         add
++         returnvalue
++Lflush_end:
 +         getscopeobject 1
 +         getscopeobject 1
 +         getslot 1
@@ -1278,6 +1395,594 @@
 +      try from Ltry to Ltryend target Lcatch type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"e") end
     end ; body
  end ; method
+--- fixed/IA.BeingAttacked.pcode
++++ wide/IA.BeingAttacked.pcode
+@@ -7,8 +7,8 @@
+    returns QName(PackageNamespace(""),"void")
+    
+    body
+-      maxstack 6
+-      localcount 9
++      maxstack 9
++      localcount 13
+       initscopedepth 4
+       maxscopedepth 5
+       
+@@ -70,94 +70,50 @@
+          getproperty QName(PackageNamespace(""),"iState")
+          getlex QName(PackageNamespace("battle"),"IA")
+          getproperty QName(PackageNamespace(""),"STATE_FORCE_MOVE")
+-         equals
+-         not
+-         dup
+-         iffalse ofs00a7
+-         pop
++         ifeq ofs017f
+          getlocal0
+          getproperty QName(PackageNamespace(""),"uUnit")
+          getproperty QName(PackageNamespace(""),"bAttracted")
+-         not
+-ofs00a7:
+-         iffalse ofs017f
+-         getlocal0
+-         getproperty QName(PackageNamespace(""),"uUnit")
+-         getproperty QName(PackageNamespace(""),"TargetElement")
++         iftrue ofs017f
++         getlocal1
+          pushnull
+-         ifne ofs00ca
+-         getlocal0
+-         getproperty QName(PackageNamespace(""),"uUnit")
++         ifeq ofs017f
+          getlocal1
+-         setproperty QName(PackageNamespace(""),"TargetElement")
++         getproperty QName(PackageNamespace(""),"bDead")
++         iftrue ofs017f
+          getlocal0
+          getproperty QName(PackageNamespace(""),"uUnit")
+-         getlocal1
+-         callpropvoid QName(PackageNamespace(""),"IA_Attack"), 1
+-         jump ofs0266
+-ofs00ca:
+-         getlocal0
+-         getproperty QName(PackageNamespace(""),"uUnit")
+          getproperty QName(PackageNamespace(""),"TargetElement")
+          getlex QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
+-         istypelate
+-         dup
+-         iffalse ofs00eb
+-         pop
+-         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
+-         getlocal0
+-         getproperty QName(PackageNamespace(""),"uUnit")
+-         getproperty QName(PackageNamespace(""),"TargetElement")
+-         callproperty QName(PackageNamespace("core.isoengine"),"IsoFightingElement"), 1
+-         getproperty Multiname("uiAttack",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageInternalNs("battle"),PackageNamespace("core"),PackageNamespace("core.isoengine"),PackageNamespace("core.statics"),PrivateNamespace("battle:IA"),ProtectedNamespace("battle:IA"),StaticProtectedNs("battle:IA"),PrivateNamespace("IA.as$102")])
++         astypelate
++         setlocal 9
++         pushtrue
++         setlocal 10
++         getlocal 9
++         pushnull
++         ifeq d3decided
++         getlocal 9
++         getproperty QName(PackageNamespace(""),"bDead")
++         iftrue d3decided
++         getlocal 9
++         getproperty QName(PackageNamespace(""),"uiAttack")
+          pushbyte 0
+-         equals
+-ofs00eb:
+-         iffalse ofs0103
+-         getlocal0
+-         getproperty QName(PackageNamespace(""),"uUnit")
++         ifeq d3decided
++         pushfalse
++         setlocal 10
++         getlocal 9
+          getlocal1
+-         setproperty QName(PackageNamespace(""),"TargetElement")
+-         getlocal0
+-         getproperty QName(PackageNamespace(""),"uUnit")
+-         getlocal1
+-         callpropvoid QName(PackageNamespace(""),"IA_Attack"), 1
+-         jump ofs0266
+-ofs0103:
+-         getlocal0
+-         getproperty QName(PackageNamespace(""),"uUnit")
+-         getproperty QName(PackageNamespace(""),"TargetElement")
+-         getlex QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
+-         istypelate
+-         dup
+-         iffalse ofs0125
+-         pop
+-         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
+-         getlocal0
+-         getproperty QName(PackageNamespace(""),"uUnit")
+-         getproperty QName(PackageNamespace(""),"TargetElement")
+-         callproperty QName(PackageNamespace("core.isoengine"),"IsoFightingElement"), 1
+-         getproperty Multiname("uiAttack",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageInternalNs("battle"),PackageNamespace("core"),PackageNamespace("core.isoengine"),PackageNamespace("core.statics"),PrivateNamespace("battle:IA"),ProtectedNamespace("battle:IA"),StaticProtectedNs("battle:IA"),PrivateNamespace("IA.as$102")])
+-         pushbyte 0
+-         equals
+-         not
+-ofs0125:
+-         iffalse ofs017f
+-         findpropstrict QName(PackageNamespace(""),"int")
++         ifstricteq d3decided
+          getlex QName(PackageNamespace("core"),"Base")
+          getproperty QName(PackageNamespace(""),"Iso")
+          getlocal0
+          getproperty QName(PackageNamespace(""),"uUnit")
+-         getlocal0
+-         getproperty QName(PackageNamespace(""),"uUnit")
+-         getproperty QName(PackageNamespace(""),"TargetElement")
++         getlocal 9
+          callproperty QName(PackageNamespace(""),"distance"), 2
+          pushbyte 0
+          getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageInternalNs("battle"),PackageNamespace("core"),PackageNamespace("core.isoengine"),PackageNamespace("core.statics"),PrivateNamespace("battle:IA"),ProtectedNamespace("battle:IA"),StaticProtectedNs("battle:IA"),PrivateNamespace("IA.as$102")])
+-         callproperty QName(PackageNamespace(""),"int"), 1
+          convert_i
+          setlocal 6
+-         findpropstrict QName(PackageNamespace(""),"int")
+          getlex QName(PackageNamespace("core"),"Base")
+          getproperty QName(PackageNamespace(""),"Iso")
+          getlocal0
+@@ -166,22 +122,108 @@
+          callproperty QName(PackageNamespace(""),"distance"), 2
+          pushbyte 0
+          getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageInternalNs("battle"),PackageNamespace("core"),PackageNamespace("core.isoengine"),PackageNamespace("core.statics"),PrivateNamespace("battle:IA"),ProtectedNamespace("battle:IA"),StaticProtectedNs("battle:IA"),PrivateNamespace("IA.as$102")])
+-         callproperty QName(PackageNamespace(""),"int"), 1
+          convert_i
+          setlocal 7
+          getlocal 7
+          pushbyte 2
+          multiply
+          getlocal 6
+-         ifnlt ofs017f
++         iflt d3sw
++         getlocal1
++         getlex QName(PackageNamespace("core.isoengine"),"IsoUnit")
++         istypelate
++         iffalse d3decided
++         getlocal 9
++         getlex QName(PackageNamespace("core.isoengine"),"IsoUnit")
++         istypelate
++         iftrue d3decided
++         getlocal 7
++         getlex QName(PackageNamespace(""),"Math")
+          getlocal0
+          getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"iAttackRange")
++         pushbyte 1
++         callproperty QName(PackageNamespace(""),"max"), 2
++         pushbyte 1
++         add
++         ifgt d3decided
++d3sw:
++         pushtrue
++         setlocal 10
++d3decided:
++         getlocal 10
++         iffalse d3shout
++         getlocal 9
+          getlocal1
++         ifstricteq d3shout
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getlocal1
+          setproperty QName(PackageNamespace(""),"TargetElement")
+          getlocal0
+          getproperty QName(PackageNamespace(""),"uUnit")
+          getlocal1
+          callpropvoid QName(PackageNamespace(""),"IA_Attack"), 1
++d3shout:
++         getlocal 9
++         getlocal1
++         ifstricteq ofs017f
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"buildingReference")
++         pushnull
++         ifeq ofs017f
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Iso")
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"buildingReference")
++         getproperty QName(PackageNamespace(""),"tx")
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"buildingReference")
++         getproperty QName(PackageNamespace(""),"ty")
++         pushbyte 8
++         pushbyte 8
++         pushtrue
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Iso")
++         getproperty QName(PackageNamespace(""),"fCheckBattleUnit")
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"PlayerID")
++         getlex QName(PackageNamespace("core"),"Constants")
++         getproperty QName(PackageNamespace(""),"PLAYER_SELF")
++         equals
++         callproperty QName(PackageNamespace(""),"getNearestUnits"), 7
++         setlocal 11
++         pushbyte 0
++         setlocal 12
++d3loop:
++         label
++         getlocal 12
++         getlocal 11
++         getproperty QName(PackageNamespace(""),"length")
++         ifnlt ofs017f
++         getlocal 11
++         getlocal 12
++         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageInternalNs("battle"),PackageNamespace("core"),PackageNamespace("core.isoengine"),PackageNamespace("core.statics"),PrivateNamespace("battle:IA"),ProtectedNamespace("battle:IA"),StaticProtectedNs("battle:IA"),PrivateNamespace("IA.as$102")])
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         ifstricteq d3next
++         getlocal 11
++         getlocal 12
++         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageInternalNs("battle"),PackageNamespace("core"),PackageNamespace("core.isoengine"),PackageNamespace("core.statics"),PrivateNamespace("battle:IA"),ProtectedNamespace("battle:IA"),StaticProtectedNs("battle:IA"),PrivateNamespace("IA.as$102")])
++         getproperty QName(PackageNamespace(""),"iaIA")
++         getlocal1
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         callpropvoid QName(PackageNamespace(""),"NearbyAllyAttacked"), 2
++d3next:
++         getlocal 12
++         increment_i
++         setlocal 12
++         jump d3loop
+ ofs017f:
+          jump ofs0266
+ ofs0183:
+--- fixed/IA.NearbyAllyAttacked.pcode
++++ wide/IA.NearbyAllyAttacked.pcode
+@@ -6,7 +6,7 @@
+    
+    body
+       maxstack 3
+-      localcount 5
++      localcount 7
+       initscopedepth 4
+       maxscopedepth 5
+       
+@@ -48,12 +48,78 @@
+          ifeq ofs0067
+          getlocal0
+          getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"bAttracted")
++         iftrue ofs0067
++         getlocal1
++         pushnull
++         ifeq ofs0067
++         getlocal1
++         getproperty QName(PackageNamespace(""),"bDead")
++         iftrue ofs0067
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"buildingReference")
++         pushnull
++         ifeq ofs0067
++         getlocal1
++         getproperty QName(PackageNamespace(""),"buildingReference")
++         pushnull
++         ifeq ofs0067
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Iso")
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getlocal1
++         callproperty QName(PackageNamespace(""),"distance"), 2
++         pushbyte 0
++         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageInternalNs("battle"),PackageNamespace("core"),PackageNamespace("core.isoengine"),PackageNamespace("core.statics"),PrivateNamespace("battle:IA"),ProtectedNamespace("battle:IA"),StaticProtectedNs("battle:IA"),PrivateNamespace("IA.as$102")])
++         convert_i
++         setlocal 6
++         getlocal 6
++         getlocal0
++         getproperty QName(PackageNamespace(""),"iAggroRange")
++         ifgt ofs0067
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
+          getproperty QName(PackageNamespace(""),"TargetElement")
++         getlex QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
++         astypelate
++         setlocal 5
++         getlocal 5
++         getlocal1
++         ifstricteq ofs0067
++         getlocal 5
+          pushnull
+-         ifne ofs0067
++         ifeq d2go
++         getlocal 5
++         getproperty QName(PackageNamespace(""),"bDead")
++         iftrue d2go
++         getlocal1
++         getlex QName(PackageNamespace("core.isoengine"),"IsoUnit")
++         istypelate
++         iftrue d2unit
++         getlocal 6
+          getlocal0
+          getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"iAttackRange")
++         ifgt ofs0067
++d2unit:
++         getlocal 5
++         getproperty QName(PackageNamespace(""),"uiAttack")
++         pushbyte 0
++         ifeq d2go
+          getlocal1
++         getlex QName(PackageNamespace("core.isoengine"),"IsoUnit")
++         istypelate
++         iffalse ofs0067
++         getlocal 5
++         getlex QName(PackageNamespace("core.isoengine"),"IsoUnit")
++         istypelate
++         iftrue ofs0067
++d2go:
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getlocal1
+          callpropvoid QName(PackageNamespace(""),"IA_Attack"), 1
+ ofs0067:
+          jump ofs00bf
+--- fixed/IA.TargetDead.pcode
++++ wide/IA.TargetDead.pcode
+@@ -7,7 +7,7 @@
+    
+    body
+       maxstack 4
+-      localcount 7
++      localcount 9
+       initscopedepth 4
+       maxscopedepth 5
+       
+@@ -67,28 +67,71 @@
+          label
+          getlocal0
+          getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"buildingReference")
++         pushnull
++         ifeq d5corpse
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"buildingReference")
++         getproperty QName(PackageNamespace(""),"tx")
++         convert_i
++         setlocal 7
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"buildingReference")
++         getproperty QName(PackageNamespace(""),"ty")
++         convert_i
++         setlocal 8
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"iAttackRange")
++         pushbyte 2
++         iflt d5aggro
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getlocal 7
++         getlocal 8
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"iAttackRange")
++         callpropvoid QName(PackageNamespace(""),"acquireNewTarget"), 3
++d5aggro:
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"TargetElement")
++         pushnull
++         ifne d5atk
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getlocal 7
++         getlocal 8
++         getlocal0
++         getproperty QName(PackageNamespace(""),"iAggroRange")
++         callpropvoid QName(PackageNamespace(""),"acquireNewTarget"), 3
++d5corpse:
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"TargetElement")
++         pushnull
++         ifne d5atk
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
+          getlocal2
+          getlocal3
+          getlocal0
+          getproperty QName(PackageNamespace(""),"iAggroRange")
+          callpropvoid QName(PackageNamespace(""),"acquireNewTarget"), 3
++d5atk:
+          getlocal0
+          getproperty QName(PackageNamespace(""),"uUnit")
+          getproperty QName(PackageNamespace(""),"TargetElement")
+          pushnull
+-         equals
+-         not
+-         dup
+-         iffalse ofs00a9
+-         pop
++         ifeq ofs00c0
+          getlocal0
+          getproperty QName(PackageNamespace(""),"iState")
+          getlex QName(PackageNamespace("battle"),"IA")
+          getproperty QName(PackageNamespace(""),"STATE_FORCE_MOVE")
+-         equals
+-         not
+-ofs00a9:
+-         iffalse ofs00c0
++         ifeq ofs00c0
+          getlocal0
+          getproperty QName(PackageNamespace(""),"uUnit")
+          findpropstrict QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
+--- fixed/IA.Update.pcode
++++ wide/IA.Update.pcode
+@@ -4,8 +4,8 @@
+    returns QName(PackageNamespace(""),"void")
+    
+    body
+-      maxstack 7
+-      localcount 13
++      maxstack 9
++      localcount 17
+       initscopedepth 4
+       maxscopedepth 5
+       
+@@ -54,7 +54,45 @@
+          convert_b
+          setlocal2
+          getlocal0
++         getproperty QName(PackageNamespace(""),"iState")
++         getlex QName(PackageNamespace("battle"),"IA")
++         getproperty QName(PackageNamespace(""),"STATE_FORCE_MOVE")
++         ifne d1skip
++         getlocal0
+          getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"bMoving")
++         iftrue d1skip
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"bMovingToDoAction")
++         iftrue d1skip
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"aNodes")
++         getproperty QName(PackageNamespace(""),"length")
++         pushbyte 0
++         ifne d1skip
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"myMove")
++         pushbyte 0
++         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageInternalNs("battle"),PackageNamespace("core"),PackageNamespace("core.isoengine"),PackageNamespace("core.statics"),PrivateNamespace("battle:IA"),ProtectedNamespace("battle:IA"),StaticProtectedNs("battle:IA"),PrivateNamespace("IA.as$102")])
++         pushbyte 0
++         ifne d1skip
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"myMove")
++         pushbyte 1
++         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageInternalNs("battle"),PackageNamespace("core"),PackageNamespace("core.isoengine"),PackageNamespace("core.statics"),PrivateNamespace("battle:IA"),ProtectedNamespace("battle:IA"),StaticProtectedNs("battle:IA"),PrivateNamespace("IA.as$102")])
++         pushbyte 0
++         ifne d1skip
++         getlocal0
++         getlex QName(PackageNamespace("battle"),"IA")
++         getproperty QName(PackageNamespace(""),"STATE_IDLE")
++         setproperty QName(PackageNamespace(""),"iState")
++d1skip:
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
+          getproperty QName(PackageNamespace(""),"iID")
+          getlex QName(PackageNamespace("core"),"Constants")
+          getproperty QName(PackageNamespace(""),"ID_UNIT_TROLL_DRUMMER")
+@@ -204,17 +242,43 @@
+          iffalse ofs01e7
+          getlocal0
+          getproperty QName(PackageNamespace(""),"uUnit")
+-         getlocal0
+-         getproperty QName(PackageNamespace(""),"uUnit")
+          getproperty QName(PackageNamespace(""),"buildingReference")
+          getproperty QName(PackageNamespace(""),"tx")
++         convert_i
++         setlocal 13
+          getlocal0
+          getproperty QName(PackageNamespace(""),"uUnit")
+          getproperty QName(PackageNamespace(""),"buildingReference")
+          getproperty QName(PackageNamespace(""),"ty")
++         convert_i
++         setlocal 14
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"iAttackRange")
++         pushbyte 2
++         iflt d4aggro
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getlocal 13
++         getlocal 14
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"iAttackRange")
++         callpropvoid QName(PackageNamespace(""),"acquireNewTarget"), 3
++d4aggro:
+          getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"TargetElement")
++         pushnull
++         ifne d4have
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getlocal 13
++         getlocal 14
++         getlocal0
+          getproperty QName(PackageNamespace(""),"iAggroRange")
+          callpropvoid QName(PackageNamespace(""),"acquireNewTarget"), 3
++d4have:
+          getlocal0
+          getproperty QName(PackageNamespace(""),"uUnit")
+          getproperty QName(PackageNamespace(""),"TargetElement")
+@@ -228,6 +292,56 @@
+          getproperty QName(PackageNamespace(""),"TargetElement")
+          callproperty QName(PackageNamespace("core.isoengine"),"IsoFightingElement"), 1
+          callpropvoid QName(PackageNamespace(""),"IA_Attack"), 1
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"TargetElement")
++         pushnull
++         ifne ofs01e7
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Iso")
++         getlocal 13
++         getlocal 14
++         getlocal0
++         getproperty QName(PackageNamespace(""),"iAggroRange")
++         pushbyte 3
++         pushtrue
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Iso")
++         getproperty QName(PackageNamespace(""),"fCheckNearestTargetNotBuildingNotIncapacitated")
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"PlayerID")
++         getlex QName(PackageNamespace("core"),"Constants")
++         getproperty QName(PackageNamespace(""),"PLAYER_SELF")
++         equals
++         not
++         callproperty QName(PackageNamespace(""),"getNearestUnits"), 7
++         setlocal 15
++         pushbyte 0
++         setlocal 16
++d4loop:
++         label
++         getlocal 16
++         getlocal 15
++         getproperty QName(PackageNamespace(""),"length")
++         ifnlt ofs01e7
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         getproperty QName(PackageNamespace(""),"TargetElement")
++         pushnull
++         ifne ofs01e7
++         getlocal0
++         getproperty QName(PackageNamespace(""),"uUnit")
++         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
++         getlocal 15
++         getlocal 16
++         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageInternalNs("battle"),PackageNamespace("core"),PackageNamespace("core.isoengine"),PackageNamespace("core.statics"),PrivateNamespace("battle:IA"),ProtectedNamespace("battle:IA"),StaticProtectedNs("battle:IA"),PrivateNamespace("IA.as$102")])
++         callproperty QName(PackageNamespace("core.isoengine"),"IsoFightingElement"), 1
++         callpropvoid QName(PackageNamespace(""),"IA_Attack"), 1
++         getlocal 16
++         increment_i
++         setlocal 16
++         jump d4loop
+ ofs01e7:
+          jump ofs0254
+ ofs01eb:
 --- fixed/IsoElement.changeDirection.pcode
 +++ wide/IsoElement.changeDirection.pcode
 @@ -4,7 +4,7 @@
@@ -1422,6 +2127,205 @@
           getlocal0
           getproperty QName(PackageNamespace(""),"ghostBuilding")
           pushfalse
+--- fixed/MapInitializer.Init.pcode
++++ wide/MapInitializer.Init.pcode
+@@ -3,8 +3,8 @@
+    returns QName(PackageNamespace(""),"void")
+    
+    body
+-      maxstack 5
+-      localcount 13
++      maxstack 8
++      localcount 16
+       initscopedepth 3
+       maxscopedepth 4
+       
+@@ -207,8 +207,169 @@
+          getlex QName(PackageNamespace("core"),"Base")
+          getproperty QName(PackageNamespace(""),"Iso")
+          callpropvoid QName(PackageNamespace(""),"updateVillagersAbilities"), 0
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Gui")
++         getproperty QName(PackageNamespace(""),"countdownTimerOgres")
++         pushnull
++         ifne Lqc_timer
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Gui")
++         findpropstrict QName(PackageNamespace("GUI"),"CountdownTimer")
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Main")
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Gui")
++         getlex QName(PackageNamespace("core"),"Language")
++         getlex QName(PackageNamespace("core"),"Language")
++         getproperty QName(PackageNamespace(""),"TIMER_CAMPAMENTO_ENEMIGO")
++         callproperty QName(PackageNamespace(""),"getLiteral"), 1
++         pushstring ""
++         pushint 8388608
++         constructprop QName(PackageNamespace("GUI"),"CountdownTimer"), 5
++         setproperty QName(PackageNamespace(""),"countdownTimerOgres")
++Lqc_timer:
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Gui")
++         getproperty QName(PackageNamespace(""),"countdownTimerOgres")
++         callproperty QName(PackageNamespace(""),"setTimerOgres"), 0
++         convert_i
++         setlocal 13
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Main")
++         getproperty QName(PackageNamespace(""),"currentQuestId")
++         convert_i
++         setlocal 14
++         getlocal 13
++         pushbyte 0
++         ifeq Lqc_due
++         findpropstrict QName(PackageNamespace(""),"cleanBorderTiles")
++         callpropvoid QName(PackageNamespace(""),"cleanBorderTiles"), 0
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Main")
++         findpropstrict QName(PackageNamespace(""),"setCorrectQuest")
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Main")
++         getproperty QName(PackageNamespace(""),"currentQuestId")
++         callproperty QName(PackageNamespace(""),"setCorrectQuest"), 1
++         setproperty QName(PackageNamespace(""),"currentQuestId")
++         findpropstrict QName(PackageNamespace(""),"spawnRemainingIdleTrolls")
++         callpropvoid QName(PackageNamespace(""),"spawnRemainingIdleTrolls"), 0
++         jump Lqc_units
++Lqc_due:
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Iso")
++         getproperty QName(PackageNamespace(""),"eTreasureChest")
++         pushnull
++         ifne Lqc_camp
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Main")
++         getproperty QName(PackageNamespace(""),"currentQuestProperties")
++         pushnull
++         ifeq Lqc_spawn
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Main")
++         getproperty QName(PackageNamespace(""),"currentQuestProperties")
++         getproperty QName(PackageNamespace(""),"spawned")
++         iftrue Lqc_resume
++Lqc_spawn:
+          findpropstrict QName(PackageNamespace(""),"spawnInit")
+          callpropvoid QName(PackageNamespace(""),"spawnInit"), 0
++         jump Lqc_units
++Lqc_resume:
++         findpropstrict QName(PackageNamespace(""),"isQuestOutOfRange")
++         getlocal 14
++         callproperty QName(PackageNamespace(""),"isQuestOutOfRange"), 1
++         iftrue Lqc_correct
++         jump Lqc_custom
++Lqc_camp:
++         findpropstrict QName(PackageNamespace(""),"isQuestOutOfRange")
++         getlocal 14
++         callproperty QName(PackageNamespace(""),"isQuestOutOfRange"), 1
++         iftrue Lqc_correct
++         getlocal 14
++         pushbyte 7
++         ifeq Lqc_custom
++         getlocal 14
++         pushbyte 9
++         ifeq Lqc_custom
++         getlocal 14
++         pushbyte 11
++         ifeq Lqc_custom
++         getlocal 14
++         pushbyte 13
++         ifge Lqc_custom
++         jump Lqc_units
++Lqc_correct:
++         findpropstrict QName(PackageNamespace(""),"setCorrectQuest")
++         getlocal 14
++         pushtrue
++         callpropvoid QName(PackageNamespace(""),"setCorrectQuest"), 2
++         jump Lqc_units
++Lqc_custom:
++         getlex QName(PackageNamespace("quest"),"Quest")
++         getlocal 14
++         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
++         getlex QName(PackageNamespace("quest"),"Quest")
++         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
++Lqc_units:
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Iso")
++         getproperty QName(PackageNamespace(""),"eTreasureChest")
++         pushnull
++         ifeq Lqc_end
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Main")
++         getproperty QName(PackageNamespace(""),"currentQuestId")
++         convert_i
++         setlocal 14
++         getlocal 14
++         pushbyte 7
++         ifeq Lqc_end
++         getlocal 14
++         pushbyte 9
++         ifeq Lqc_end
++         getlocal 14
++         pushbyte 11
++         ifeq Lqc_end
++         getlocal 14
++         pushbyte 13
++         ifge Lqc_end
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Iso")
++         getproperty QName(PackageNamespace(""),"arEnemyIsoFightingElements")
++         setlocal 13
++         pushbyte 0
++         setlocal 15
++         jump Lqc_test
++Lqc_loop:
++         label
++         getlocal 13
++         getlocal 15
++         getproperty MultinameL([PackageNamespace("")])
++         getlex QName(PackageNamespace("core.isoengine"),"IsoUnit")
++         istypelate
++         iffalse Lqc_next
++         getlocal 13
++         getlocal 15
++         getproperty MultinameL([PackageNamespace("")])
++         getproperty QName(PackageNamespace(""),"iaIA")
++         pushnull
++         ifeq Lqc_next
++         getlocal 13
++         getlocal 15
++         getproperty MultinameL([PackageNamespace("")])
++         getproperty QName(PackageNamespace(""),"iaIA")
++         getlex QName(PackageNamespace("battle"),"IA")
++         getproperty QName(PackageNamespace(""),"CONDITION_DEFENSIVE")
++         setproperty QName(PackageNamespace(""),"iCondition")
++Lqc_next:
++         inclocal_i 15
++Lqc_test:
++         getlocal 15
++         getlocal 13
++         getproperty QName(PackageNamespace(""),"length")
++         iflt Lqc_loop
++Lqc_end:
+          findproperty QName(PackageNamespace(""),"dAllBuildings")
+          getlex QName(PackageNamespace("core"),"Base")
+          getproperty QName(PackageNamespace(""),"Main")
+--- fixed/MapInitializer.spawnInit.pcode
++++ wide/MapInitializer.spawnInit.pcode
+@@ -51,8 +51,13 @@
+          getlocal1
+          kill 1
+          pop
++         getlex QName(PackageNamespace("core"),"MapInitializer")
+          getlex QName(PackageNamespace("core"),"Base")
+          getproperty QName(PackageNamespace(""),"Main")
++         getproperty QName(PackageNamespace(""),"currentQuestId")
++         callpropvoid QName(PackageNamespace(""),"spawnQuestInMap"), 1
++         getlex QName(PackageNamespace("core"),"Base")
++         getproperty QName(PackageNamespace(""),"Main")
+          getproperty QName(PackageNamespace(""),"tutorialMode")
+          iftrue ofs006e
+          getlex QName(PackageNamespace("core"),"Base")
 --- fixed/MissionPopup.adjustToScreen.pcode
 +++ wide/MissionPopup.adjustToScreen.pcode
 @@ -29,18 +29,22 @@

@@ -474,7 +474,7 @@ def player_speed_up_queue(player, building, bq, new_ts = 0):
 
 	if training_time:
 		time_left = queue["ts"] + int(training_time) - timestamp_now()
-		# never below 0: the queue ts is not moved on when a unit pops, so for later units time_left is
+		# never below 0: in saves from before player_pop_queue_unit moved ts on, time_left of later units is
 		# negative and pay_cash() of a negative cost GAVE cash
 		hours_left = max(0, int(math.ceil(time_left / 3600)))
 		cash_cost = hours_left * SPEEDUP_COST_PER_HOUR
@@ -504,6 +504,17 @@ def player_pop_queue_unit(player, building, bq):
 		# remove queue
 		remove_unit_queue(player, bq)
 		del building[7]["bq"]
+	elif is_soulmixer:
+		# the client starts the mixer's next unit when this one is collected (BuildingQueueData.buildingUnitComplete)
+		queue["ts"] = timestamp_now()
+	elif int(queue.get("ts", 0) or 0) > 0:
+		# Barracks: the client makes the units one after another from ts (BuildingQueueData.setData on load: unit k is
+		# ready at ts + k * training_time; in play the next unit starts when this one's timer fires). ts was never
+		# moved on, so after a pop the save ended the line one unit earlier than the game showed: after a reload a
+		# unit was ready for free, and a paid speed-up (speedup.py) was refused as "already done" (CMDERR, reload).
+		# ts 0 = finished at once (speed-up): stays 0.
+		unit = get_item_from_id(unit_id)
+		queue["ts"] = int(queue["ts"]) + (int(float(unit.get("training_time") or 0)) if unit else 0)
 
 	return [ unit_id, is_soulmixer ]
 

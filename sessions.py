@@ -184,32 +184,35 @@ def load_static_villages(add_to_pvp = False):
 def load_saves(add_to_pvp = False):
 	# Saves in /saves
 	for file in os.listdir(SAVES_DIR):
-		if not file.endswith(".save.json"):
-			continue
-		
-		save = _read_save_file(os.path.join(SAVES_DIR, file))
-		restored = False
+		if file.endswith(".save.json"):
+			_load_save_file(file, add_to_pvp)
+
+def _load_save_file(file, add_to_pvp = False):
+	"Loads saves/<file> (or its newest good backup) into memory. Returns its USERID, or None if it can't be read."
+	save = _read_save_file(os.path.join(SAVES_DIR, file))
+	restored = False
+	if save is None:
+		log.info(f" * Player data corrupted or invalid -> {file}")
+		save, source = _recover_save(file)
 		if save is None:
-			log.info(f" * Player data corrupted or invalid -> {file}")
-			save, source = _recover_save(file)
-			if save is None:
-				log.info(f"   No backup found for {file}, skipped.")
-				continue
-			log.info(f"   Restored from backup -> {source}")
-			restored = True
-		show_player_info(save, "Player")
-		USERID = save["playerInfo"]["pid"]
-		__saves[str(USERID)] = save
-		# Migrate BEFORE the PVP pool: pvp_pool_add() reads shieldEndTime and the level and, if one is missing,
-		# forces the "very old save" migration (every map item timestamp reset to now, graveyard wiped, level
-		# mana given again), although the normal migration just adds the missing field.
-		modified = migrate_loaded_save(save) # check save version for migration
-		if add_to_pvp:
-			pvp_pool_add(USERID, save, SESSION_SAVE, 0)
-		if __assign_avatars:
-			assign_random_avatar(save)
-		if modified or restored:
-			save_session(USERID, False)
+			log.info(f"   No backup found for {file}, skipped.")
+			return None
+		log.info(f"   Restored from backup -> {source}")
+		restored = True
+	show_player_info(save, "Player")
+	USERID = save["playerInfo"]["pid"]
+	__saves[str(USERID)] = save
+	# Migrate BEFORE the PVP pool: pvp_pool_add() reads shieldEndTime and the level and, if one is missing,
+	# forces the "very old save" migration (every map item timestamp reset to now, graveyard wiped, level
+	# mana given again), although the normal migration just adds the missing field.
+	modified = migrate_loaded_save(save) # check save version for migration
+	if add_to_pvp:
+		pvp_pool_add(USERID, save, SESSION_SAVE, 0)
+	if __assign_avatars:
+		assign_random_avatar(save)
+	if modified or restored:
+		save_session(USERID, False)
+	return str(USERID)
 
 def copy_static_friends():
 	# Copy from villages/friend_static to /friend if it's not there!
@@ -374,6 +377,171 @@ def check_player_name(playername):
 		return { "ok": False, "msg": "Player Name must be between 3 - 16 characters and contain only letters and numbers" }
 
 	return { "ok": True }
+
+def player_name_key(name):
+	"A name as the player reads it: case and repeated spaces don't count (\"Berke  X\" == \"berke x\")."
+	return " ".join(str(name).split()).casefold()
+
+def player_name_taken(playername):
+	"True if one of the saved empires already has this name (see player_name_key)."
+	key = player_name_key(playername)
+	return any(player_name_key(save["playerInfo"].get("name", "")) == key for save in __saves.values())
+
+# Deleting an empire (the app's empire list). Nothing is erased: the save, its .bak and its dated backups are moved
+# to saves/deleted/<USERID>__<time>/, and restore_save() moves them back. load_saves() only reads saves/*.save.json,
+# so a deleted empire is not loaded again.
+DELETED_DIR = os.path.join(SAVES_DIR, "deleted")
+
+def _plain_id(userid):
+	"A USERID that is safe to use in a file name (no folder parts)."
+	return bool(userid) and os.path.basename(userid) == userid and userid not in (".", "..")
+
+def _save_files_of(userid):
+	"The files in saves/ that hold this player's save: <USERID>.save.json, and any renamed copy with the same pid."
+	files = []
+	for file in sorted(os.listdir(SAVES_DIR)):
+		if not file.endswith(".save.json"):
+			continue
+		if file == f"{userid}.save.json":
+			files.insert(0, file)
+			continue
+		save = _read_save_file(os.path.join(SAVES_DIR, file))
+		if save is not None and str(save["playerInfo"]["pid"]) == userid:
+			files.append(file)
+	return files
+
+def _forget_player(userid):
+	"Takes a player out of the memory: saves, PvP pool, PvP searches and attacks that point at it."
+	__saves.pop(userid, None)
+	__pvp_data.pop(userid, None)
+	if userid in __pvp_pool:
+		__pvp_pool.remove(userid)
+	__unit_pack_state.pop(userid, None)
+	for table in (__pvp_search_result, __pvp_active_data):
+		table.pop(userid, None)
+	for key in [k for k, v in __pvp_search_result.items() if v == userid]:
+		del __pvp_search_result[key]
+	for key in [k for k, v in __pvp_active_data.items() if isinstance(v, dict) and v.get("target") == userid]:
+		del __pvp_active_data[key]
+
+def _drop_refs_to(userid):
+	"""The other saved empires stop pointing at a deleted one. The game asks the server for an empire's village when
+	the attack log's revenge / attack button is pressed; for an unknown one it answered 500 and the game stayed
+	locked (bug scan 2026-12-10). Its attack log entries stay, without the button (reply 1, as after a revenge);
+	assists from or to it are dropped."""
+	for other, save in list(__saves.items()):
+		changed = False
+		for entry in (save["privateState"].get("PVPattacksReceived") or {}).values():
+			if isinstance(entry, dict) and str(entry.get("id")) == userid and entry.get("reply") != 1:
+				entry["reply"] = 1
+				changed = True
+		if userid in (save["privateState"].get("neighborAssists") or {}):
+			del save["privateState"]["neighborAssists"][userid]
+			changed = True
+		for _map in save.get("maps", []):
+			if userid in (_map.get("receivedAssists") or {}):
+				del _map["receivedAssists"][userid]
+				changed = True
+		if changed:
+			try:
+				save_session(other, False)
+			except OSError as e:	# in memory it is done; the next save of that empire writes it
+				log.warning(f" * Could not save {other} after deleting {userid}: {e}")
+
+def delete_save(userid):
+	"""Takes an empire off the list (see DELETED_DIR). Returns the name of its folder in saves/deleted/, or None if
+	there is no such empire or its save could not be moved (then nothing changes)."""
+	userid = str(userid)
+	with save_lock:
+		if userid not in __saves or not _plain_id(userid):
+			return None
+		files = _save_files_of(userid)
+		folder = f"{userid}__{time.strftime('%Y%m%d-%H%M%S')}"
+		dest = os.path.join(DELETED_DIR, folder)
+		moved = []
+		try:
+			os.makedirs(dest)
+			for file in files:	# these make it show up in the list: all or nothing
+				shutil.move(os.path.join(SAVES_DIR, file), os.path.join(dest, file))
+				moved.append(file)
+		except OSError as e:
+			log.warning(f" * Could not delete {userid}: {e}")
+			for file in moved:
+				try:
+					shutil.move(os.path.join(dest, file), os.path.join(SAVES_DIR, file))
+				except OSError:
+					pass
+			return None
+		# the rest goes along when it can; a leftover .bak or backup folder is never loaded on its own
+		for file in files:
+			for extra in (file + ".bak", file + ".tmp"):
+				if os.path.exists(os.path.join(SAVES_DIR, extra)):
+					try:
+						shutil.move(os.path.join(SAVES_DIR, extra), os.path.join(dest, extra))
+					except OSError:
+						pass
+		if os.path.isdir(os.path.join(BACKUPS_DIR, userid)):
+			try:
+				shutil.move(os.path.join(BACKUPS_DIR, userid), os.path.join(dest, "backups"))
+			except OSError:
+				pass
+		if not os.listdir(dest):	# an empire that was never written to disk: nothing to keep
+			os.rmdir(dest)
+		_forget_player(userid)
+		_drop_refs_to(userid)
+		log.info(f" * Empire deleted: {userid} -> {dest}")
+		return folder
+
+def _deleted_folders(userid):
+	"This player's folders in saves/deleted/, newest first."
+	if not _plain_id(userid) or not os.path.isdir(DELETED_DIR):
+		return []
+	return sorted((d for d in os.listdir(DELETED_DIR)
+		if d.startswith(f"{userid}__") and os.path.isdir(os.path.join(DELETED_DIR, d))), reverse=True)
+
+def deleted_save_info(userid):
+	"Name of this player's newest deleted empire (for the empire list's \"Geri al\"), or None."
+	for folder in _deleted_folders(str(userid))[:1]:
+		path = os.path.join(DELETED_DIR, folder)
+		for file in sorted(os.listdir(path)):
+			if file.endswith(".save.json"):
+				save = _read_save_file(os.path.join(path, file))
+				if save is not None:
+					return { "userid": str(userid), "name": str(save["playerInfo"]["name"]) }
+	return None
+
+def restore_save(userid):
+	"Undoes delete_save(): moves this player's newest deleted empire back and loads it. True if it is on the list."
+	userid = str(userid)
+	with save_lock:
+		if userid in __saves:
+			return True
+		folders = _deleted_folders(userid)
+		if not folders:
+			return False
+		src = os.path.join(DELETED_DIR, folders[0])
+		files = [f for f in os.listdir(src) if f.endswith(".save.json")]
+		if not files or any(os.path.exists(os.path.join(SAVES_DIR, f)) for f in files):
+			return False
+		try:
+			for name in os.listdir(src):
+				if name == "backups":
+					if not os.path.exists(os.path.join(BACKUPS_DIR, userid)):
+						os.makedirs(BACKUPS_DIR, exist_ok=True)
+						shutil.move(os.path.join(src, name), os.path.join(BACKUPS_DIR, userid))
+				elif not os.path.exists(os.path.join(SAVES_DIR, name)):
+					shutil.move(os.path.join(src, name), os.path.join(SAVES_DIR, name))
+		except OSError as e:
+			log.warning(f" * Could not restore {userid}: {e}")
+		for file in files:
+			if os.path.exists(os.path.join(SAVES_DIR, file)):
+				_load_save_file(file, True)
+		try:
+			os.rmdir(src)
+		except OSError:
+			pass
+		log.info(f" * Empire restored: {userid}")
+		return userid in __saves
 
 # Access functions
 def set_unit_pack_state(userid, randoms):

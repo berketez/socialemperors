@@ -126,8 +126,27 @@ async def login():
 			for info in saves_info:
 				info["pic"] = _app_pic(session(info["userid"])["playerInfo"].get("pic", ""))
 			saves_info.sort(key=lambda s: s["last_logged_in"] or 0, reverse=True)
-			return render_template("app_home.html", saves_info=saves_info, version=version_name)
+			# just deleted (/empire/delete): the list offers "Geri al"
+			deleted = deleted_save_info(request.args["silindi"]) if request.args.get("silindi") else None
+			return render_template("app_home.html", saves_info=saves_info, version=version_name, deleted=deleted)
 		return render_template("login.html", saves_info=saves_info, version=version_name, app_mode=APP_MODE)
+
+# "Sil" on the app's empire list. The files are moved to saves/deleted/ (sessions.delete_save), so "Geri al"
+# (/empire/restore) can bring the empire back.
+@app.route("/empire/delete", methods=['POST'])
+async def empire_delete():
+	do_logout()
+	userid = request.form.get("USERID", "")
+	if delete_save(userid):
+		_last_gameversion.pop(userid, None)
+		return redirect("/?silindi=" + urllib.parse.quote(userid, safe=""))
+	return redirect("/")
+
+@app.route("/empire/restore", methods=['POST'])
+async def empire_restore():
+	do_logout()
+	restore_save(request.form.get("USERID", ""))
+	return redirect("/")
 
 def _app_pic(url):
 	"Avatar URL stored in a save -> local /img/profile/... path for the app pages (default avatar otherwise)."
@@ -139,7 +158,10 @@ async def new_player():
 	do_logout()
 	if APP_MODE:
 		avatars = [dict(a, local=_app_pic(a["url"])) for a in get_avatars()]
-		return render_template("app_new_empire.html", version=version_name, avatars=avatars, error=request.args.get("hata"))
+		# names already in use (player_name_key form): the page warns while typing, /reg/new refuses them
+		taken = sorted({player_name_key(s["name"]) for s in all_saves_info()})
+		return render_template("app_new_empire.html", version=version_name, avatars=avatars, error=request.args.get("hata"),
+			name=request.args.get("ad", "")[:40], taken=taken)
 	return render_template("new_empire.html", version=version_name, avatars=get_avatars(), app_mode=APP_MODE)
 
 # the game's own art for the app title pages (read-only, inside assets/)
@@ -153,12 +175,16 @@ async def new_player_register():
 
 	#log.info("request: "+json.dumps(request.values, indent='\t'))
 
+	typed = urllib.parse.quote(request.values["playername"][:40], safe="")	# the page fills it in again
 	result = check_player_name(request.values["playername"])
 	if not result["ok"]:
 		# the app page shows a Turkish explanation for ?hata=isim
-		return redirect("/reg?hata=isim")
+		return redirect("/reg?hata=isim&ad=" + typed)
 
 	playername = request.values["playername"].strip()
+	if player_name_taken(playername):
+		# two empires with one name can't be told apart in the list (the app page explains ?hata=ayni)
+		return redirect("/reg?hata=ayni&ad=" + typed)
 	# skiptutorial = 0
 	# if "skiptutorial" in request.values:
 	# 	skiptutorial = request.values["skiptutorial"] == "skiptutorial"

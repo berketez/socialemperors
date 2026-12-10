@@ -113,7 +113,7 @@
 			if (hours * 3600 >= remaining || cost >= finishCost) return;	// that is "finish now", never dearer
 			steps.appendChild(stepButton(hours + " saat · " + fmt(cost) + " 💵", false, cost > cash, function () { onChoose(hours * 3600, cost); }));
 		});
-		steps.appendChild(stepButton("Hemen bitir · " + fmt(finishCost) + " 💵", true, finishCost > cash, function () { onChoose(remaining, finishCost); }));
+		steps.appendChild(stepButton("Hemen bitir · " + fmt(finishCost) + " 💵", true, finishCost > cash, function () { onChoose(remaining, finishCost, true); }));
 		row.appendChild(h); row.appendChild(left); row.appendChild(steps);
 		return row;
 	}
@@ -127,20 +127,27 @@
 	}
 
 	// ---- live: the game applies the speed-up itself ---------------------------------------------------------------
+	// target.remaining = the time left at target.at (ms). The timer runs on while the window is open, so the time
+	// shown and the "finish now" price are taken again (every 15 s and at the click), never from when it opened.
+	function liveRemaining() { return Math.max(0, target.remaining - Math.floor((Date.now() - target.at) / 1000)); }
+	function liveFinishCost(rem) { return target.price !== null ? Math.min(hoursCost(rem), target.price) : hoursCost(rem); }
 	function renderLive() {
 		list.textContent = "";
 		info.textContent = "Nakit: " + fmt(target.cash) + " · Fiyat: saati " + fmt(RATE) + " nakit";
-		var finish = hoursCost(target.remaining);
-		if (target.price !== null) finish = Math.min(finish, target.price);
-		list.appendChild(timerCard(target.title, target.remaining, finish, target.cash, liveSpeed));
+		var rem = liveRemaining();
+		list.appendChild(timerCard(target.title, rem, liveFinishCost(rem), target.cash, liveSpeed));
 	}
-	function liveSpeed(seconds, cost) {
+	function liveSpeed(seconds, cost, finish) {
 		if (busy) return;
+		var rem = liveRemaining();
+		if (rem <= 0) { say("Bu bekleme bitmiş görünüyor.", true); setTimeout(close, 1200); return; }
+		if (finish) { seconds = rem; cost = liveFinishCost(rem); }
 		if (cost > target.cash) { say("Yeterli nakit yok: " + fmt(cost) + " gerekli, " + fmt(target.cash) + " var. Nakit: Hile Paneli → Kaynaklar.", true); return; }
 		var answer = window.SE_APP.gameSpeedUp(target.kind, target.ref, seconds, cost);
 		if (answer === "ok") {
-			var done = seconds >= target.remaining;
-			target.remaining = Math.max(0, target.remaining - seconds);
+			var done = seconds >= rem;
+			target.remaining = Math.max(0, rem - seconds);
+			target.at = Date.now();
 			target.cash -= cost;
 			say((done ? "Bitti" : "⏩ " + Math.round(seconds / 3600) + " saat hızlandırıldı") + " · " + fmt(cost) + " nakit harcandı.");
 			if (done) { renderDone(); setTimeout(close, 900); } else renderLive();
@@ -257,11 +264,14 @@
 			var live = r !== null && r > 0 && c !== null && !!(window.SE_APP && typeof window.SE_APP.canGameSpeedUp === "function"
 				&& window.SE_APP.canGameSpeedUp());
 			show({ kind: k, ref: ref == null ? "" : String(ref), price: p === null ? null : Math.ceil(p),
-				remaining: r === null ? 0 : Math.ceil(r), cash: c === null ? 0 : Math.floor(c), live: live,
+				remaining: r === null ? 0 : Math.ceil(r), at: Date.now(), cash: c === null ? 0 : Math.floor(c), live: live,
 				title: KIND_TITLES[k] || "Hızlandır" });
 		},
 		close: close
 	};
+	setInterval(function () {
+		if (box.classList.contains("open") && target && target.live && !busy && liveRemaining() > 0) renderLive();
+	}, 15000);
 	document.getElementById("se-speed-close").onclick = close;
 	document.getElementById("se-speed-refresh").onclick = function () { if (!busy) { retried = true; load(); } };
 	box.addEventListener("click", function (ev) { if (ev.target === box) close(); });

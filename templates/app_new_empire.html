@@ -12,6 +12,8 @@
 		.field > span { font-family: var(--round); font-size: 15px; color: #4a2508; }
 		.field input[type=text] { width: 100%; box-sizing: border-box; font-size: 18px; }
 		.hint { font-size: 12px; color: #7a5520; }
+		.taken { font-size: 13px; font-weight: 600; color: #a3401c; }
+		.taken[hidden] { display: none; }
 		.err { margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; background: #ffe0d0; border: 2px solid #d26a3a; color: #7a2a08; font-size: 14px; }
 		.avatars { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px;
 			max-height: 18vh; overflow-y: auto; padding: 4px; border-radius: 12px; background: rgba(255,250,228,.6); border: 2px solid #c9974e; }
@@ -38,14 +40,17 @@
 			<div class="ribbon"><span>Yeni İmparatorluk</span></div>
 			{% if error == "isim" %}
 			<p class="err">İsim kabul edilmedi. Oyun yalnız İngilizce harf, rakam ve boşluk kabul ediyor (ç, ğ, ı, ö, ş, ü olmuyor), uzunluk 3–16 karakter.</p>
+			{% elif error == "ayni" %}
+			<p class="err">Bu isimde bir imparatorluğun zaten var. Listede ikisi birbirinden ayırt edilemez; başka bir isim seç.</p>
 			{% endif %}
 			<form method="post" action="/reg/new" id="new-form">
 				<label class="field">
 					<span>İmparatorun adı</span>
 					<input type="text" id="playername" name="playername" placeholder="Ornek: Berke" minlength="3" maxlength="16"
-						pattern="[A-Za-z0-9 ]{3,16}" autocomplete="off" required
+						pattern="[A-Za-z0-9 ]{3,16}" autocomplete="off" required value="{{ name }}"
 						title="3–16 karakter; yalnız İngilizce harf, rakam ve boşluk">
 					<small class="hint">3–16 karakter; yalnız İngilizce harf, rakam ve boşluk (oyun ç, ğ, ı, ö, ş, ü kabul etmiyor).</small>
+					<small class="taken" id="name-taken" hidden>Bu isimde bir imparatorluğun zaten var; başka bir isim seç.</small>
 				</label>
 
 				<div class="field">
@@ -119,10 +124,19 @@
 		});
 
 		var name = document.getElementById("playername");
-		name.addEventListener("input", function () {
-			name.setCustomValidity(/^[A-Za-z0-9 ]*$/.test(name.value) ? "" :
-				"Yalnız İngilizce harf, rakam ve boşluk (ç, ğ, ı, ö, ş, ü olmuyor)");
-		});
+		// names of the saved empires, as sessions.player_name_key writes them (case and repeated spaces don't count)
+		var TAKEN = {{ taken | tojson }};
+		var takenNote = document.getElementById("name-taken");
+		function nameKey(v) { return v.trim().split(/\s+/).join(" ").toLowerCase(); }
+		function checkName() {
+			var v = name.value;
+			var taken = v.trim() !== "" && TAKEN.indexOf(nameKey(v)) >= 0;
+			takenNote.hidden = !taken;
+			name.setCustomValidity(!/^[A-Za-z0-9 ]*$/.test(v) ? "Yalnız İngilizce harf, rakam ve boşluk (ç, ğ, ı, ö, ş, ü olmuyor)" :
+				taken ? "Bu isimde bir imparatorluğun zaten var" : "");
+		}
+		name.addEventListener("input", checkName);
+		checkName();
 		document.getElementById("new-form").addEventListener("submit", function () {
 			document.body.classList.add("leaving");
 		});

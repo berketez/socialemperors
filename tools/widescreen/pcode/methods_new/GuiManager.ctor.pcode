@@ -224,6 +224,16 @@ Lcb_try:
          getlocal0
          getproperty QName(PrivateNamespace("*","3"),"setToFullScreen")
          callpropvoid QName(PackageNamespace(""),"addCallback"), 2
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "seSetVolume"
+         getlocal0
+         getproperty QName(PrivateNamespace("*","3"),"setToFullScreen")
+         callpropvoid QName(PackageNamespace(""),"addCallback"), 2
+         getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+         pushstring "seFlush"
+         getlocal0
+         getproperty QName(PrivateNamespace("*","3"),"setToFullScreen")
+         callpropvoid QName(PackageNamespace(""),"addCallback"), 2
 Lcb_tryend:
          jump Lcb_after
 Lcb_catch:

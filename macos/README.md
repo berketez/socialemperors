@@ -48,6 +48,7 @@ Bütün yazılabilir veriler uygulama paketinin dışında durur. Uygulamayı si
 ```
 ~/Library/Application Support/SocialEmpires/
   saves/                 imparatorluk kayıtları (+ saves/backups)
+  saves/deleted/         listeden silinen imparatorluklar (kayıt + yedekler; elle geri taşınabilir)
   friend/  enemy/        arkadaş ve düşman köyleri
   cache/                 profil resmi önbelleği
   logs/server-YYYYMMDD.log   sunucunun günlük çıktısı (stdout + stderr)
@@ -78,9 +79,12 @@ Menü kısayolları oyundan önce işlenir. Ruffle bir tuşu yakalasa bile ⌘K 
 
 - **Geniş ekran:** varsayılan istemci `SocialEmpires1.4.07sec_wide.swf`. Oyun pencerenin tamamını kullanır ve oyunun kendi tam ekran yerleşimine geçer. Öğretici sırasında klasik 760×600 düzen kullanılır. Klasik istemci giriş sayfasında "Gelişmiş" altından seçilebilir.
 - **Mavi dişli:** oyunun ayar sırası açılırken "Uygulama" kartı da açılır: Yeniden yükle, İmparatorluklar, Hile paneli, Görüntü (Akıcı/Keskin), Tam ekran. Aynı kart ⌘, ile de açılır.
-- **Tam ekran düğmesi** (dişli sırasında): Mac penceresini tam ekrana alır.
+- **Tam ekran düğmesi** (dişli sırasında): Mac penceresini tam ekrana alır. Ruffle'ın sağ tık menüsündeki tam ekran ve klasik istemcinin tam ekran düğmesi de aynı şeyi yapar; böylece hile paneli, kartlar ve pencereler tam ekranda da görünür.
+- **Ses:** "Uygulama" kartında Müzik ve Efektler kaydırıcıları var (%0–200; %100 oyunun kendi seviyesi). Aç/kapa için oyunun kendi müzik ve ses düğmeleri durur. Seviyeler hemen uygulanır ve saklanır; açılışta müzik ilk saniyeden kayıtlı seviyede çalar. Klasik ve 0.9.26b istemcilerinde müzik ile efektler ayrılamadığı için tek "Ses" kaydırıcısı çıkar.
+- **İmparatorluk listesi:** her imparatorluğun yanında bir Sil düğmesi var. Onaydan sonra kayıt ve yedekleri `saves/deleted/` altına taşınır; listede çıkan "Geri al" hemen geri getirir. Aynı isimle ikinci bir imparatorluk kurulamaz (büyük/küçük harf ve fazla boşluk fark sayılmaz); isim yazılırken uyarı çıkar.
 - **Hızlandırma:** oyunun kendi "hemen bitir" düğmeleri o beklemeyi 1/4/8/24 saat ya da tamamen kısaltmayı önerir. Bu düğmeler Soul Mixer, kışla ve Town Hall kuyrukları, ejderha ve canavar yuvası ile ejderha binicisinde var (Bahamut tapınağında oyunun nakitle hızlandırma düğmesi yok). Ödeme oyuncunun kendi nakdiyle yapılır, saati 1 nakit. "Hemen bitir" oyunun düğmesinde yazan fiyatı geçmez.
 - **Görüntü: Akıcı** (varsayılan) çizim çözünürlüğünü 1,5x'te tutar. Retina ekranda tam ekran akıcı kalır.
+- **Kaydetme:** Yeniden yükle, İmparatorluklar ve çıkış önce oyunun bekleyen komutlarını (son birlik hareketleri dahil) hemen gönderir, sunucuya ulaşınca devam eder. "Kaydediliyor…" ekranı genelde bir saniyeden kısa sürer. Geniş ekran istemcisi dışında oyunun bir sonraki gönderimi beklenir (6 sn).
 - **Önbellek:** uygulama her açılışta WebKit'in HTTP önbelleğini temizler; ayarlar (`localStorage`) kalır. Sunucu oyun dosyalarını bir gün önbellekte tutulacak şekilde gönderdiği için, yeni sürümde değişen bir dosya böylece eskisiyle karışmaz.
 
 ## Nasıl çalışıyor? (kısa teknik not)
@@ -113,7 +117,7 @@ app/
 
 - Paket yalnız **arm64** (Apple Silicon) için derlenir ve **ad-hoc** imzalıdır. Bu Mac'te sorunsuz açılır. Başka bir Mac'e internetten indirilerek taşınırsa Gatekeeper engelleyebilir.
 - Varlıklar pakete gömülüdür; uygulama ~1,3 GB tutar.
-- Port 5050 doluysa 5051… kullanılır. Bu durumda tarayıcı tarafındaki küçük ayarlar (ör. hile panelinin açık kalması, `localStorage`) port başına ayrı tutulur. Oyun kayıtları etkilenmez.
+- Port 5050 doluysa 5051… kullanılır. Bu durumda tarayıcı tarafındaki küçük ayarlar (ör. hile panelinin açık kalması, ses seviyeleri, `localStorage`) port başına ayrı tutulur. Oyun kayıtları etkilenmez.
 - Pencere küçültülür ya da tamamen örtülürse WebKit sayfayı yavaşlatabilir ve oyun duraklayabilir (Safari'deki gibi). Bu durum ölçülmedi.
 - Pencereyi kapatmak (⌘W ya da kırmızı düğme) uygulamadan da çıkar ve sunucuyu durdurur.
 - Eksik bir varlık CDN'den indirilmek istenirse HTTPS sertifikaları için Homebrew'un OpenSSL sertifika dosyası kullanılır. Bu Mac'te var; Homebrew olmayan bir Mac'te bu indirme başarısız olur. Varlıklar zaten pakette olduğu için normal oyunda bu durum yaşanmaz.

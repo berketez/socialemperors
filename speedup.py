@@ -61,6 +61,8 @@ def speedup_rows(player, now):
 		# (BuildingQueueData.remainingSeconds). The client rebuilds a queue from ts on load: next unit at ts + T.
 		end = ts + per_unit * (1 if soulmixer else amount)
 		remaining = max(0, end - now) if ts > 0 else 0
+		if remaining <= 0:
+			continue	# done (ts 0) or due: the game hands the units out on its own, nothing to speed up
 		rows.append({
 			"kind": "queue",
 			"ref": str(bq),

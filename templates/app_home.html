@@ -5,6 +5,35 @@
 	<title>Social Empires</title>
 	<link rel="icon" type="image/png" href="/img/icon.gif"/>
 	{% include 'app_panel_style.html' %}
+	<style>
+		/* each empire: the card (plays it) and a delete button beside it */
+		.saves li { display: flex; align-items: stretch; gap: 8px; }
+		.saves .save { flex: 1; min-width: 0; width: auto; }
+		.del { flex: none; width: 48px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+			border-radius: 14px; border: 2px solid #c9974e; background: rgba(255,250,228,.75); color: #a3401c; padding: 0;
+			transition: transform .12s ease, background .12s ease, border-color .12s ease; }
+		.del:hover { transform: translateY(-2px); background: #ffe3d4; border-color: #d26a3a; }
+		.del svg { width: 22px; height: 22px; }
+
+		/* "X silindi · Geri al" right after a delete */
+		.undo { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 8px 10px 8px 14px; border-radius: 12px;
+			background: #fff2c4; border: 2px solid #d9a441; color: #4a2508; font-size: 14px; }
+		.undo span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+		/* delete confirmation, drawn like the panel */
+		.dlg { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center;
+			background: rgba(20,30,10,.55); }
+		.dlg[hidden] { display: none; }
+		.dlg .panel { width: min(440px, 90vw); margin: 0; padding-top: 42px; animation: rise .35s cubic-bezier(.2,.9,.3,1.2) both; }
+		.dlg-who { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 14px;
+			background: rgba(255,250,228,.75); border: 2px solid #c9974e; }
+		.dlg-text { margin: 14px 4px 4px; font-size: 14px; line-height: 1.45; color: #4a2508; }
+		.dlg-text small { display: block; margin-top: 6px; font-size: 12px; color: #7a5520; }
+		.dlg-buttons { display: flex; gap: 12px; margin-top: 16px; }
+		.dlg-buttons .btn { flex: 1; }
+		.btn-red { background: linear-gradient(#f2774f, #b8321a); border-color: #7a1c0a;
+			box-shadow: inset 0 3px 0 rgba(255,255,255,.4), 0 4px 0 #5e1505, 0 7px 12px rgba(0,0,0,.25); }
+	</style>
 </head>
 <body>
 	{% include 'app_scene.html' %}
@@ -15,6 +44,19 @@
 		<section class="panel enter">
 			{% if saves_info %}
 			<div class="ribbon"><span>İmparatorluğunu Seç</span></div>
+			{% else %}
+			<div class="ribbon"><span>Hoş Geldin, İmparator!</span></div>
+			{% endif %}
+
+			{% if deleted %}
+			<form method="post" action="/empire/restore" class="undo">
+				<input type="hidden" name="USERID" value="{{ deleted.userid }}">
+				<span><b>{{ deleted.name }}</b> silindi.</span>
+				<button type="submit" class="btn btn-orange small">Geri al</button>
+			</form>
+			{% endif %}
+
+			{% if saves_info %}
 			<form method="post" id="play-form">
 				<input type="hidden" name="USERID" id="f-userid">
 				<input type="hidden" name="RUNNER" value="RUFFLE">
@@ -30,13 +72,19 @@
 							</span>
 							<span class="btn btn-green small">Oyna ▶</span>
 						</button>
+						<button type="button" class="del" title="{{ s.name }} imparatorluğunu sil" aria-label="{{ s.name }} imparatorluğunu sil"
+							data-userid="{{ s.userid }}" data-name="{{ s.name }}" data-pic="{{ s.pic }}"
+							data-meta="Seviye {{ s.level }} · {{ "{:,}".format(s.xp).replace(",", ".") }} XP">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/>
+							</svg>
+						</button>
 					</li>
 					{% endfor %}
 				</ul>
 			</form>
 			<a class="btn btn-orange wide" href="/reg">＋ Yeni İmparatorluk Kur</a>
 			{% else %}
-			<div class="ribbon"><span>Hoş Geldin, İmparator!</span></div>
 			<p class="lead">Henüz bir imparatorluğun yok. Adını koy, avatarını seç; Arthur seni bekliyor.</p>
 			<a class="btn btn-green wide big" href="/reg">İmparatorluğunu Kur ▶</a>
 			{% endif %}
@@ -53,6 +101,27 @@
 			</details>
 		</section>
 	</main>
+
+	{% if saves_info %}
+	<div class="dlg" id="del-dialog" role="dialog" aria-modal="true" aria-labelledby="del-title" hidden>
+		<section class="panel">
+			<div class="ribbon"><span id="del-title">İmparatorluğu Sil</span></div>
+			<div class="dlg-who">
+				<img class="avatar" id="del-pic" src="/img/profile/default.jpg" alt="">
+				<span class="who"><b id="del-name"></b><small id="del-meta"></small></span>
+			</div>
+			<p class="dlg-text">Bu imparatorluk listeden kaldırılacak.
+				<small>Kayıt dosyaları yok edilmez, kayıt klasöründeki <b>deleted</b> klasörüne taşınır. Silince çıkan "Geri al" ile hemen geri getirebilirsin.</small></p>
+			<form method="post" action="/empire/delete" id="del-form">
+				<input type="hidden" name="USERID" id="del-userid">
+				<div class="dlg-buttons">
+					<button type="button" class="btn btn-green" id="del-cancel">Vazgeç</button>
+					<button type="submit" class="btn btn-red">Sil</button>
+				</div>
+			</form>
+		</section>
+	</div>
+	{% endif %}
 
 	<footer id="credits">
 		Social Empires © 2011–2019 Social Point · Koruma projesi: Social Emperors ekibi (AcidCaos, Nerroth ve katkıda bulunanlar)
@@ -85,6 +154,36 @@
 				document.body.classList.add("leaving");
 			});
 		}
+
+		// ---- delete: confirmation first (the files go to saves/deleted/, "Geri al" brings them back) ----
+		var dlg = document.getElementById("del-dialog");
+		if (!dlg) return;
+		var opener = null;
+		function closeDialog() {
+			dlg.hidden = true;
+			if (opener) opener.focus();
+		}
+		Array.prototype.forEach.call(document.querySelectorAll("button.del"), function (b) {
+			b.addEventListener("click", function (ev) {
+				ev.preventDefault();
+				ev.stopPropagation();
+				opener = b;
+				document.getElementById("del-userid").value = b.getAttribute("data-userid");
+				document.getElementById("del-name").textContent = b.getAttribute("data-name");
+				document.getElementById("del-meta").textContent = b.getAttribute("data-meta");
+				document.getElementById("del-pic").src = b.getAttribute("data-pic");
+				dlg.hidden = false;
+				document.getElementById("del-cancel").focus();	// Enter/Space keeps the empire
+			});
+		});
+		document.getElementById("del-cancel").addEventListener("click", closeDialog);
+		dlg.addEventListener("click", function (ev) { if (ev.target === dlg) closeDialog(); });
+		document.addEventListener("keydown", function (ev) {
+			if (ev.key === "Escape" && !dlg.hidden) { ev.preventDefault(); closeDialog(); }
+		});
+		document.getElementById("del-form").addEventListener("submit", function () {
+			document.body.classList.add("leaving");
+		});
 	})();
 	</script>
 </body>

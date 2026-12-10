@@ -266,7 +266,7 @@
     import core.statics.StaticData;
     import core.statics.StaticDataLibrary;
     import expansion.UnitPacksTab;
-@@ -39,9 +41,13 @@
+@@ -39,15 +41,13 @@
     import flash.events.TimerEvent;
     import flash.external.ExternalInterface;
     import flash.geom.Point;
@@ -274,13 +274,19 @@
     import flash.text.TextField;
     import flash.ui.Keyboard;
     import flash.utils.Timer;
+-   import managers.CollectableManager;
+-   import managers.NeighbourManager;
+-   import managers.NotificationsManager;
+-   import managers.PlayerStatus;
+-   import managers.SoundManager;
+-   import managers.TournamentManager;
 +   import flash.utils.getTimer;
++   import managers.*;
 +   import managers.BuildingQueue.BuildingQueueData;
-+   import managers.BuildingQueueManager;
-    import managers.CollectableManager;
-    import managers.NeighbourManager;
-    import managers.NotificationsManager;
-@@ -55,6 +61,7 @@
+    import managers.goals.GoalsManager;
+    import managers.offers.KompuManager;
+    import newTowns.ExplorationsManager;
+@@ -55,6 +55,7 @@
     import popups.MissionPopup;
     import popups.PopupDarts;
     import popups.PopupMagic;
@@ -288,7 +294,7 @@
     import popups.PopupQuestsManager;
     import quest.Quest;
     import utils.TextFieldUtil;
-@@ -215,6 +222,18 @@
+@@ -215,6 +216,20 @@
           this.etcNames = new Array(Language.getLiteral(Language.TOOLTIP_MULTI),Language.getLiteral(Language.TOOLTIP_ELIMINAR),Language.getLiteral(Language.TOOLTIP_INVITACIONES_AMIGOS),Language.getLiteral(Language.TOOLTIP_REGALOS),Language.getLiteral(Language.TOOLTIP_RECOLECTAR),Language.getLiteral(Language.TOOLTIP_TIENDA));
           super();
           Base.Main.getStage().addEventListener(FullScreenEvent.FULL_SCREEN,this.onFullScreenChange);
@@ -298,6 +304,8 @@
 +            if(ExternalInterface.available)
 +            {
 +               ExternalInterface.addCallback("seSpeedUp",this.setToFullScreen);
++               ExternalInterface.addCallback("seSetVolume",this.setToFullScreen);
++               ExternalInterface.addCallback("seFlush",this.setToFullScreen);
 +            }
 +         }
 +         catch(e:Error)
@@ -307,7 +315,7 @@
           this.startX = param1;
           this.startY = param2;
           this.panelCollection.visible = false;
-@@ -343,6 +362,18 @@
+@@ -343,6 +358,18 @@
        
        public function onClickOptions(param1:Event = null) : void
        {
@@ -326,7 +334,7 @@
           if(this.bOptionsHidden)
           {
              this.onUnrollOptions();
-@@ -810,6 +841,7 @@
+@@ -810,6 +837,7 @@
              }
           }
           Base.Main.getStage().removeEventListener(FullScreenEvent.FULL_SCREEN,this.onFullScreenChange);
@@ -334,7 +342,7 @@
           this.buttons[7].removeEventListener(MouseEvent.CLICK,this.onFullScreenChange);
           this.bgBar.returnHome.removeEventListener(MouseEvent.MOUSE_DOWN,this.returnToMap);
           this.bgBar.normalMouse.removeEventListener(MouseEvent.MOUSE_DOWN,this.openMouseMenu);
-@@ -1175,15 +1207,186 @@
+@@ -1175,15 +1203,223 @@
           this.zoomSlider.setValue(param1);
        }
        
@@ -378,6 +386,43 @@
 +         try
 +         {
 +            kind = String(rest[0]);
++            if(kind == "volume")
++            {
++               var _loc5_:Number = Number(rest[1]);
++               var _loc6_:Number = Number(rest[2]);
++               if(_loc5_ >= 0)
++               {
++                  if(_loc5_ <= 1)
++                  {
++                     if(_loc6_ >= 0)
++                     {
++                        if(_loc6_ <= 1)
++                        {
++                           SoundManager.MUSIC_VOLUME = _loc5_;
++                           SoundManager.SFX_VOLUME = _loc6_;
++                           var _loc7_:* = Base.Sound._bgmChannels[Base.Sound.currentBGM];
++                           var _loc8_:Number = -1;
++                           if(_loc7_ != null)
++                           {
++                              var _temp_2:* = _loc7_;
++                              var _temp_1:* = _loc7_.soundTransform;
++                              _temp_1.volume = _loc5_;
++                              _temp_2.soundTransform = _temp_1;
++                              _loc8_ = Number(_loc7_.soundTransform.volume);
++                           }
++                           return "ok:" + SoundManager.MUSIC_VOLUME + "," + SoundManager.SFX_VOLUME + "," + _loc8_;
++                        }
++                     }
++                  }
++               }
++               return "bad";
++            }
++            if(kind == "flush")
++            {
++               Base.Commands.onTimerSendUnitMoveCommands(null);
++               Base.Commands.sendCommands();
++               return "ok:" + Base.Commands.commandQueueLength + "," + (Base.Commands.currentPacket != null);
++            }
 +            ref = rest.length > 1 && rest[1] != null ? String(rest[1]) : "";
 +            sec = int(rest[2]);
 +            cost = int(rest[3]);
@@ -524,7 +569,7 @@
        }
        
        private function openMouseMenu(param1:MouseEvent) : void
-@@ -1365,13 +1568,29 @@
+@@ -1365,13 +1601,29 @@
           }
           this.options_panel.bf.visible = !this.options_panel.bf.visible;
           this.options_panel.bfo.visible = !this.options_panel.bfo.visible;

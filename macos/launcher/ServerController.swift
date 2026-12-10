@@ -95,6 +95,9 @@ final class ServerController {
         env["SE_APP_MODE"] = "1"
         env["SE_DATA_DIR"] = Paths.dataDir.path
         env["SE_PORT"] = String(port)
+        // the page and the port check use this address; a user server_config.json "ip" (e.g. 0.0.0.0) must not
+        // open the server to the network or give the game an address WebKit refuses (bug scan 2026-12-10)
+        env["SE_IP"] = AppInfo.host
         env["SE_PARENT_PID"] = String(getpid())
         env["PYTHONUNBUFFERED"] = "1"
         env["SE_APP_VERSION"] = AppInfo.version   // single source: build.sh VERSION -> Info.plist

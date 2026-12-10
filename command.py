@@ -212,6 +212,10 @@ commands = {
 }
 
 _applied_packets = {}	# USERID -> (first_number, [command json, ...], status) of the last packet applied
+# Players whose last applied packet could not be written (e.g. disk full: save_session raised, the game got a 500).
+# Its retry must write the save before answering; it used to answer "success" from _applied_packets without
+# touching the disk, so the game went on as if saved and everything after was lost at quit (bug scan 2026-12-10).
+_unsaved = set()
 
 def command(USERID, data, gameversion, last_town_id):
 	timestamp = data["ts"]
@@ -237,10 +241,14 @@ def command(USERID, data, gameversion, last_town_id):
 			# added commands to the retry, apply only the new ones (comparing whole packets re-applied all).
 			if len(packet) == len(last[1]) or last[2] != CMD_STATUS_OK:
 				log.warning(f"[C] Packet {first_number} (try {tries}) was already applied, not applied again")
+				if USERID in _unsaved:
+					save_session(USERID)	# raises again while the disk can't be written: the game keeps retrying
+					_unsaved.discard(USERID)
 				return last[2]
 			skip = len(last[1])
 			log.warning(f"[C] Packet {first_number} (try {tries}): {skip} commands already applied, applying the {len(packet) - skip} new ones")
 		_applied_packets[USERID] = (first_number, packet, CMD_STATUS_ERROR)
+		_unsaved.add(USERID)
 		status = CMD_STATUS_OK
 		try:
 			for i, comm in enumerate(commands):
@@ -259,6 +267,7 @@ def command(USERID, data, gameversion, last_town_id):
 			# Always write what is in memory: after a desync the game reloads from the server,
 			# so the save on disk must match that state (it used to stay unsaved).
 			save_session(USERID) # Save session
+			_unsaved.discard(USERID)	# not reached if it raised
 
 	if status == CMD_STATUS_ERROR or status == CMD_STATUS_FAIL:
 		return status

@@ -21,6 +21,15 @@
 	#se-settings button .key { margin-left: auto; font: 11px -apple-system, sans-serif; opacity: .85; }
 	#se-settings button.orange { border-color: #8a3f05; background: linear-gradient(#ffb648, #c8640f); box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 3px 0 #6a3003; }
 	#se-settings .foot { margin: 4px 0 0; text-align: center; font-size: 11px; color: #7a5520; }
+	/* sound levels (SE_APP.volume): the game's own blue-gear row only turns music / sound effects on and off */
+	#se-settings .vol { margin: 2px 0 7px; padding: 6px 10px 4px; border-radius: 10px; background: rgba(255,250,228,.7);
+		border: 2px solid #c9974e; }
+	#se-settings .vol[hidden] { display: none; }
+	#se-settings .vol label { display: block; margin: 2px 0; cursor: pointer; }
+	#se-settings .vol .head { display: flex; align-items: center; gap: 6px; font: 13px "Arial Rounded MT Bold", -apple-system, sans-serif; color: #4a2508; }
+	#se-settings .vol .ico { width: 20px; text-align: center; }
+	#se-settings .vol .val { margin-left: auto; font: 12px -apple-system, sans-serif; color: #7a5520; }
+	#se-settings .vol input[type=range] { width: 100%; margin: 2px 0 4px; accent-color: #3f9a17; cursor: pointer; }
 	#se-hint { position: fixed; z-index: 54; top: 14px; left: 50%; transform: translateX(-50%); display: none; max-width: 80vw;
 		background: #2c4a17; color: #fff3b0; border: 2px solid #9be24a; border-radius: 10px; padding: 8px 14px; font: 13px -apple-system, sans-serif;
 		box-shadow: 0 6px 18px rgba(0,0,0,.45); }
@@ -33,6 +42,22 @@
 	<button data-act="cheats" class="orange"><span class="ico">🧪</span>Hile paneli<span class="key">⌘K</span></button>
 	<button data-act="display" id="se-settings-display"><span class="ico">🖥</span><span id="se-settings-display-label">Görüntü</span></button>
 	<button data-act="fullscreen"><span class="ico">⛶</span>Tam ekran<span class="key">⌃⌘F</span></button>
+	<div class="vol" id="se-vol-channels" hidden>
+		<label title="Oyunun kendi müzik seviyesi %100. Aç/kapa: oyunun müzik düğmesi.">
+			<span class="head"><span class="ico">🎵</span>Müzik<span class="val" id="se-vol-music-val"></span></span>
+			<input type="range" min="0" max="200" step="5" id="se-vol-music" data-kind="music" aria-label="Müzik seviyesi">
+		</label>
+		<label title="Oyunun kendi efekt seviyesi %100. Aç/kapa: oyunun ses düğmesi.">
+			<span class="head"><span class="ico">🔊</span>Efektler<span class="val" id="se-vol-sfx-val"></span></span>
+			<input type="range" min="0" max="200" step="5" id="se-vol-sfx" data-kind="sfx" aria-label="Efekt seviyesi">
+		</label>
+	</div>
+	<div class="vol" id="se-vol-master" hidden>
+		<label title="Bütün oyun sesi (bu oyun sürümünde müzik ve efektler ayrı ayarlanamıyor)">
+			<span class="head"><span class="ico">🔊</span>Ses<span class="val" id="se-vol-all-val"></span></span>
+			<input type="range" min="0" max="100" step="5" id="se-vol-all" data-kind="all" aria-label="Ses seviyesi">
+		</label>
+	</div>
 	<p class="foot">Bu kart: mavi dişli ya da ⌘,</p>
 </div>
 <div id="se-hint" role="status"></div>
@@ -53,9 +78,33 @@
 			? "Çizim çözünürlüğü düşük tutuluyor: tam ekranda da akıcı. Tıkla: keskin görüntü (daha yavaş)."
 			: "Ekranın tam çözünürlüğü: en keskin görüntü, tam ekranda yavaşlayabilir. Tıkla: akıcı görüntü.";
 	}
+	// sound sliders: two (music, sound effects) when the client takes its own levels, else one (Ruffle's master volume)
+	function showLevel(kind, value) {
+		document.getElementById("se-vol-" + kind).value = value;
+		document.getElementById("se-vol-" + kind + "-val").textContent = "%" + value;
+	}
+	function refreshVolume() {
+		var v = app().volume;
+		var channels = !!v && v.mode() === "channels";
+		document.getElementById("se-vol-channels").hidden = !v || !channels;
+		document.getElementById("se-vol-master").hidden = !v || channels;
+		if (!v) return;
+		showLevel("music", v.level("music"));
+		showLevel("sfx", v.level("sfx"));
+		showLevel("all", v.level("all"));
+	}
+	card.addEventListener("input", function (ev) {
+		var el = ev.target;
+		var kind = el && el.getAttribute && el.getAttribute("data-kind");
+		var v = app().volume;
+		if (!kind || !v) return;
+		v.set(kind, parseInt(el.value, 10));
+		showLevel(kind, v.level(kind));
+	});
 	// anchor: the gear's rectangle in page coordinates (card opens under it, right edges aligned), or null (top right)
 	function open(anchor) {
 		refreshDisplay();
+		refreshVolume();
 		card.classList.add("open");
 		var w = card.offsetWidth, h = card.offsetHeight;
 		var left, top;

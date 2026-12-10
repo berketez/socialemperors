@@ -23,12 +23,17 @@ This project is dedicated to preserving this Flash game so that it's not lost to
 >   - A cheat panel for local single player.
 >   - The game's own "finish now" buttons offer a paid speed-up of 1/4/8/24 hours. It is applied at once, without reloading the game.
 >   - A "skip tutorial" option.
+  - Empire list: delete an empire (its files are moved to `saves/deleted/`, "Geri al" brings it back); two empires can no longer have the same name.
+  - Music and sound effect volume sliders (the game itself only turns them on and off).
 >   - Timers keep running while the app is closed.
 > - **Fixes**
 >   - The rotate button works again on buildings whose sprite has only one direction: the building is mirrored.
 >   - Free buys (quest camps, idle trolls) no longer give xp on every load.
 >   - 89 game texts that showed as `[id]-KEY` placeholders now have English text.
 >   - Survival map 2 is restored: it had been overwritten by a copy of map 1 in `d59ae7e9fa` / `8687eded47`.
+  - Reload, empire list and quit send the game's last commands (unit moves too) at once instead of waiting a fixed time that could miss them.
+  - A barracks queue keeps its timing after a unit comes out: the next speed-up is no longer refused (the game used to reload), and no unit is ready for free after a reload.
+  - When a save can't be written (disk full), the game's retry no longer reports it as saved.
 > - Three commits from KamelK31's PR #48 are included, with his authorship: safe saves, desync fixes, and optional no-regeneration.
 > - Made by Berke Tezgöçen with Claude (AI). Licensed GPL-3.0, like the upstream project.
 

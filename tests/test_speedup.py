@@ -273,3 +273,47 @@ def test_command_finish_priced_a_moment_ago_is_accepted(client, player):
 	queue = _add_queue(save, Constant.ID_BUILDING_SOUL_MIXER, 5, SOUL_UNIT, started=timestamp_now() - per_unit + 3599)
 	assert _cmd(save, "queue", "5", 3601, 2, 0)
 	assert queue["ts"] == 0 and save["playerInfo"]["cash"] == 8
+
+
+# ---- a unit coming out moves the queue on (bug scan 2026-12-10) ----
+import speedup
+
+LONG_UNIT = 720			# Chock Nurris: training_time 15000 s
+
+
+def _pop(player, bq, building):
+	return command.do_command(player, "pop_queue_unit", [str(bq), 40, 40, building], CLIENT_SWF, 0)
+
+
+def test_speed_up_after_a_barracks_unit_came_out(client, player):
+	"""Barracks: the client makes the units one after another from ts (unit k ready at ts + k*T, BuildingQueueData.setData)
+	and starts the next one when a unit comes out. pop_queue_unit left ts where it was, so the save ended the line a unit
+	early: the next speed-up was refused as "already done" (CMDERR, the game reloads), and after a reload a unit was
+	ready for free."""
+	save = sessions.session(player)
+	save["playerInfo"]["cash"] = 100
+	T = int(get_item_from_id(LONG_UNIT)["training_time"])
+	now = timestamp_now()
+	queue = _add_queue(save, BARRACKS, 7, LONG_UNIT, count=2, started=now - T - 60)	# the first one was due a minute ago
+	assert _pop(player, 7, BARRACKS) == command.CMD_STATUS_OK
+	assert queue["amount"] == 1 and queue["ts"] == now - 60		# the second one started when the first was due
+	assert speedup.find_row(save, "queue", "7", now)["remaining"] == T - 60
+	assert _cmd(save, "queue", "7", 3600, 1, 0)						# 1 hour: accepted, the unit is not done yet
+	assert queue["ts"] == now - 60 - 3600 and save["playerInfo"]["cash"] == 99
+
+
+def test_soul_mixer_next_unit_starts_when_collected(client, player):
+	"Soul Mixer: the client starts the next unit when the finished one is collected (buildingUnitComplete)."
+	save = sessions.session(player)
+	per_unit = int(get_item_from_id(SOUL_UNIT)["sm_training_time"])
+	queue = _add_queue(save, Constant.ID_BUILDING_SOUL_MIXER, 8, SOUL_UNIT, count=2, started=timestamp_now() - per_unit - 5000)
+	before = timestamp_now()
+	assert _pop(player, 8, Constant.ID_BUILDING_SOUL_MIXER) == command.CMD_STATUS_OK
+	assert queue["amount"] == 1 and before <= queue["ts"] <= timestamp_now()
+
+
+def test_finished_queue_is_not_listed(client, player):
+	"ts 0 (finished with 'finish now', units not out yet): nothing to speed up, not offered as '1 dk · 0 nakit'."
+	save = sessions.session(player)
+	_add_queue(save, BARRACKS, 9, LONG_UNIT, count=2, started=0)
+	assert speedup.find_row(save, "queue", "9", timestamp_now()) is None

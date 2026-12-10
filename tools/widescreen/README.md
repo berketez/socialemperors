@@ -96,6 +96,24 @@ Ruffle notu: geriye dallanan bir döngünün başında `label` opcode'u yoksa Ru
 - **Kaynak:** `speedup_src/GameMode.as`. JPEXS ile bir kez karalama olarak derlendi; `SEP_*` adları gerçek özel alanlarla değiştirilerek aktarıldı.
 - **Dönüş değerleri:** "ok", "nocash", "notfound", "badkind", "bad" ya da "error:<mesaj>".
 - **SE_APP.speedUp imzası:** `(kind, ref, x, y, w, h, price, remaining, cash)`.
+- Kaynak dosyalar depoda: `speedup_src/GameMode.as` ve `speedup_src/seSpeedUp.compiled.pcode`. `build_pcode.py` bunları okur; 1.4.1'den önce depoda yoktular ve betik o noktada duruyordu.
+
+## seSetVolume ve seFlush geri çağrıları (1.4.1)
+
+İkisi de aynı gövdeye (`setToFullScreen`, gövde 629) kayıtlı ve GuiManager yapıcısında `seSpeedUp`'ın yanında kaydediliyor. Gövde ilk argümana bakıp yönleniyor. Bu iki dal elle yazılmış p-code; `build_pcode.py` içinde AS karşılıklarıyla birlikte duruyor.
+
+- **`seSetVolume("volume", müzik, efekt)`**
+  - Neden: oyun müziği ve efektleri yalnız açıp kapatıyor; seviyeler sabit `SoundManager.MUSIC_VOLUME = SFX_VOLUME = 0.25`.
+  - Değerler SoundTransform düzeyi, 0..1 arası.
+  - İki statiği ayarlar. Efektler yeni seviyeyi bir sonraki çalışta alır.
+  - O an çalan müzik kanalının sesini de değiştirir: `Base.Sound._bgmChannels[currentBGM]`; SoundManager'ın özel alanları `PrivateNamespace("*","17")`.
+  - Dönüş: oyundan geri okunan değerler, `"ok:<müzik>,<efekt>,<çalan müziğin sesi ya da -1>"`. 0..1 dışı ya da sayı olmayan değerde `"bad"`.
+  - Sayfa (`app_play.html`, `SE_APP.volume`): kaydırıcılar %0–200, %100 = 0.25.
+- **`seFlush("flush")`**
+  - Çağırdıkları: `Base.Commands.onTimerSendUnitMoveCommands(null)` ve `Base.Commands.sendCommands()`.
+  - Dönüş: `"ok:<kuyrukta kalan>,<yolda paket var mı>"`.
+  - Neden: istemci birlik hareketlerini 6 sn'de bir kuyruğa koyuyor (`Config.TIMER_UNITMOVE_COMMANDS`), kuyruğu da `push_time`'da bir gönderiyor. Eski sabit 6 sn bekleme, çıkıştan hemen önceki hareketi kaçırabiliyordu.
+  - Sayfa bunu çağırıp kuyruk boşalana kadar bekliyor: yeniden yükleme, imparatorluk listesi ve çıkışta (`flushThen`, `beginSaving`).
 
 ## setFullScreen: idempotent yerleşim
 

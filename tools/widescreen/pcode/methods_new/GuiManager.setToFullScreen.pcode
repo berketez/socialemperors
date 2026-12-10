@@ -6,7 +6,7 @@ method
    
    body
       maxstack 9
-      localcount 5
+      localcount 9
       initscopedepth 11
       maxscopedepth 16
       trait slot QName(PackageInternalNs("core.constants"),"rest")
@@ -134,6 +134,113 @@ ofs006e:
          convert_s
          coerce_s
          setslot 2
+         getscopeobject 1
+         getslot 2
+         pushstring "volume"
+         ifne Lvol_end
+         getscopeobject 1
+         getslot 1
+         pushbyte 1
+         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.constants"),PackageInternalNs("core.constants"),PrivateNamespace("core.constants:GameMode"),ProtectedNamespace("core.constants:GameMode"),StaticProtectedNs("core.constants:GameMode"),PrivateNamespace("GameMode.as$28")])
+         convert_d
+         setlocal 5
+         getscopeobject 1
+         getslot 1
+         pushbyte 2
+         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.constants"),PackageInternalNs("core.constants"),PrivateNamespace("core.constants:GameMode"),ProtectedNamespace("core.constants:GameMode"),StaticProtectedNs("core.constants:GameMode"),PrivateNamespace("GameMode.as$28")])
+         convert_d
+         setlocal 6
+         getlocal 5
+         pushbyte 0
+         ifnge Lvol_bad
+         getlocal 5
+         pushbyte 1
+         ifgt Lvol_bad
+         getlocal 6
+         pushbyte 0
+         ifnge Lvol_bad
+         getlocal 6
+         pushbyte 1
+         ifgt Lvol_bad
+         getlex QName(PackageNamespace("managers"),"SoundManager")
+         getlocal 5
+         setproperty QName(PackageNamespace(""),"MUSIC_VOLUME")
+         getlex QName(PackageNamespace("managers"),"SoundManager")
+         getlocal 6
+         setproperty QName(PackageNamespace(""),"SFX_VOLUME")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Sound")
+         getproperty QName(PrivateNamespace("*","17"),"_bgmChannels")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Sound")
+         getproperty QName(PrivateNamespace("*","17"),"currentBGM")
+         getproperty MultinameL([PrivateNamespace("*","17"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace("*","272"),PackageNamespace("managers"),PackageInternalNs("managers"),ProtectedNamespace("_-ET"),StaticProtectedNs("_-ET"),StaticProtectedNs("Object")])
+         coerce_a
+         setlocal 7
+         pushbyte -1
+         convert_d
+         setlocal 8
+         getlocal 7
+         pushnull
+         ifeq Lvol_report
+         getlocal 7
+         getlocal 7
+         getproperty QName(PackageNamespace(""),"soundTransform")
+         dup
+         getlocal 5
+         setproperty QName(PackageNamespace(""),"volume")
+         setproperty QName(PackageNamespace(""),"soundTransform")
+         getlocal 7
+         getproperty QName(PackageNamespace(""),"soundTransform")
+         getproperty QName(PackageNamespace(""),"volume")
+         convert_d
+         setlocal 8
+Lvol_report:
+         pushstring "ok:"
+         getlex QName(PackageNamespace("managers"),"SoundManager")
+         getproperty QName(PackageNamespace(""),"MUSIC_VOLUME")
+         add
+         pushstring ","
+         add
+         getlex QName(PackageNamespace("managers"),"SoundManager")
+         getproperty QName(PackageNamespace(""),"SFX_VOLUME")
+         add
+         pushstring ","
+         add
+         getlocal 8
+         add
+         returnvalue
+Lvol_bad:
+         pushstring "bad"
+         returnvalue
+Lvol_end:
+         getscopeobject 1
+         getslot 2
+         pushstring "flush"
+         ifne Lflush_end
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Commands")
+         pushnull
+         callpropvoid QName(PackageNamespace(""),"onTimerSendUnitMoveCommands"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Commands")
+         callpropvoid QName(PackageNamespace(""),"sendCommands"), 0
+         pushstring "ok:"
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Commands")
+         getproperty QName(PackageNamespace(""),"commandQueueLength")
+         add
+         pushstring ","
+         add
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Commands")
+         getproperty QName(PackageNamespace(""),"currentPacket")
+         pushnull
+         equals
+         not
+         add
+         returnvalue
+Lflush_end:
          getscopeobject 1
          getscopeobject 1
          getslot 1

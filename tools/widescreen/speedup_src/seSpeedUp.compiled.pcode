@@ -1,0 +1,766 @@
+method
+   name "core.constants:GameMode/seSpeedUp"
+   flag NEED_ACTIVATION
+   flag NEED_REST
+   returns QName(PackageNamespace(""),"String")
+   
+   body
+      maxstack 9
+      localcount 5
+      initscopedepth 4
+      maxscopedepth 9
+      trait slot QName(PackageInternalNs("core.constants"),"rest")
+         slotid 1
+         type QName(PackageNamespace(""),"Array")
+      end ; trait
+      trait slot QName(PackageInternalNs("core.constants"),"kind")
+         slotid 2
+         type QName(PackageNamespace(""),"String")
+      end ; trait
+      trait slot QName(PackageInternalNs("core.constants"),"ref")
+         slotid 3
+         type QName(PackageNamespace(""),"String")
+      end ; trait
+      trait slot QName(PackageInternalNs("core.constants"),"sec")
+         slotid 4
+         type QName(PackageNamespace(""),"int")
+      end ; trait
+      trait slot QName(PackageInternalNs("core.constants"),"cost")
+         slotid 5
+         type QName(PackageNamespace(""),"int")
+      end ; trait
+      trait slot QName(PackageInternalNs("core.constants"),"now")
+         slotid 6
+         type QName(PackageNamespace(""),"int")
+      end ; trait
+      trait slot QName(PackageInternalNs("core.constants"),"left")
+         slotid 7
+         type QName(PackageNamespace(""),"int")
+      end ; trait
+      trait slot QName(PackageInternalNs("core.constants"),"next")
+         slotid 8
+         type QName(PackageNamespace(""),"int")
+      end ; trait
+      trait slot QName(PackageInternalNs("core.constants"),"n")
+         slotid 9
+         type QName(PackageNamespace(""),"int")
+      end ; trait
+      trait slot QName(PackageInternalNs("core.constants"),"auto")
+         slotid 10
+         type QName(PackageNamespace(""),"Boolean")
+      end ; trait
+      trait slot QName(PackageInternalNs("core.constants"),"d")
+         slotid 11
+         type QName(PackageNamespace("managers.BuildingQueue"),"BuildingQueueData")
+      end ; trait
+      trait slot QName(PackageInternalNs("core.constants"),"b")
+         slotid 12
+         type QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+      end ; trait
+      trait slot QName(PackageInternalNs("core.constants"),"br")
+         slotid 13
+         type QName(PackageNamespace("core"),"BuildingReference")
+      end ; trait
+      trait slot QName(PackageInternalNs("core.constants"),"pop")
+         slotid 14
+         type QName(PackageNamespace(""),"Object")
+      end ; trait
+      
+      code
+         getlocal0
+         pushscope
+         debug 1, "rest", 0, 0
+         debug 1, "+$activation", 1, 0
+         newactivation
+         dup
+         setlocal2
+         pushscope
+         getscopeobject 1
+         getlocal1
+         coerce QName(PackageNamespace(""),"Array")
+         setslot 1
+         getscopeobject 1
+         pushnull
+         coerce_s
+         setslot 2
+         getscopeobject 1
+         pushnull
+         coerce_s
+         setslot 3
+         getscopeobject 1
+         pushbyte 0
+         setslot 4
+         getscopeobject 1
+         pushbyte 0
+         setslot 5
+         getscopeobject 1
+         pushbyte 0
+         setslot 6
+         getscopeobject 1
+         pushbyte 0
+         setslot 7
+         getscopeobject 1
+         pushbyte 0
+         setslot 8
+         getscopeobject 1
+         pushbyte 0
+         setslot 9
+         getscopeobject 1
+         pushfalse
+         convert_b
+         setslot 10
+         getscopeobject 1
+         pushnull
+         coerce QName(PackageNamespace("managers.BuildingQueue"),"BuildingQueueData")
+         setslot 11
+         getscopeobject 1
+         pushnull
+         coerce QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         setslot 12
+         getscopeobject 1
+         pushnull
+         coerce QName(PackageNamespace("core"),"BuildingReference")
+         setslot 13
+         getscopeobject 1
+         pushnull
+         coerce QName(PackageNamespace(""),"Object")
+         setslot 14
+ofs006e:
+         getscopeobject 1
+         getscopeobject 1
+         getslot 1
+         pushbyte 0
+         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.constants"),PackageInternalNs("core.constants"),PrivateNamespace("core.constants:GameMode"),ProtectedNamespace("core.constants:GameMode"),StaticProtectedNs("core.constants:GameMode"),PrivateNamespace("GameMode.as$28")])
+         convert_s
+         coerce_s
+         setslot 2
+         getscopeobject 1
+         getscopeobject 1
+         getslot 1
+         getproperty Multiname("length",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.constants"),PackageInternalNs("core.constants"),PrivateNamespace("core.constants:GameMode"),ProtectedNamespace("core.constants:GameMode"),StaticProtectedNs("core.constants:GameMode"),PrivateNamespace("GameMode.as$28")])
+         pushbyte 1
+         greaterthan
+         dup
+         iffalse ofs009e
+         pop
+         getscopeobject 1
+         getslot 1
+         pushbyte 1
+         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.constants"),PackageInternalNs("core.constants"),PrivateNamespace("core.constants:GameMode"),ProtectedNamespace("core.constants:GameMode"),StaticProtectedNs("core.constants:GameMode"),PrivateNamespace("GameMode.as$28")])
+         pushnull
+         equals
+         not
+ofs009e:
+         iffalse ofs00b1
+         getscopeobject 1
+         getslot 1
+         pushbyte 1
+         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.constants"),PackageInternalNs("core.constants"),PrivateNamespace("core.constants:GameMode"),ProtectedNamespace("core.constants:GameMode"),StaticProtectedNs("core.constants:GameMode"),PrivateNamespace("GameMode.as$28")])
+         convert_s
+         jump ofs00b3
+ofs00b1:
+         pushstring ""
+ofs00b3:
+         coerce_s
+         setslot 3
+         getscopeobject 1
+         getscopeobject 1
+         getslot 1
+         pushbyte 2
+         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.constants"),PackageInternalNs("core.constants"),PrivateNamespace("core.constants:GameMode"),ProtectedNamespace("core.constants:GameMode"),StaticProtectedNs("core.constants:GameMode"),PrivateNamespace("GameMode.as$28")])
+         convert_i
+         convert_i
+         setslot 4
+         getscopeobject 1
+         getscopeobject 1
+         getslot 1
+         pushbyte 3
+         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.constants"),PackageInternalNs("core.constants"),PrivateNamespace("core.constants:GameMode"),ProtectedNamespace("core.constants:GameMode"),StaticProtectedNs("core.constants:GameMode"),PrivateNamespace("GameMode.as$28")])
+         convert_i
+         convert_i
+         setslot 5
+         getscopeobject 1
+         getslot 4
+         pushbyte 0
+         lessequals
+         dup
+         iftrue ofs00ea
+         pop
+         getscopeobject 1
+         getslot 5
+         pushbyte 0
+         lessthan
+ofs00ea:
+         iffalse ofs00f3
+         pushstring "bad"
+         returnvalue
+ofs00f3:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getscopeobject 1
+         getslot 5
+         getlex QName(PackageNamespace("core.statics"),"CostType")
+         getproperty QName(PackageNamespace(""),"CASH")
+         callproperty QName(PackageNamespace(""),"canAfford"), 2
+         not
+         iffalse ofs010e
+         pushstring "nocash"
+         returnvalue
+ofs010e:
+         getscopeobject 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"lastServerTimestamp")
+         getlex QName(PackageNamespace(""),"Math")
+         findpropstrict QName(PackageNamespace("flash.utils"),"getTimer")
+         callproperty QName(PackageNamespace("flash.utils"),"getTimer"), 0
+         pushshort 1000
+         divide
+         callproperty QName(PackageNamespace(""),"round"), 1
+         add
+         convert_i
+         setslot 6
+         getscopeobject 1
+         getslot 2
+         pushstring "queue"
+         ifne ofs022a
+         pushbyte 0
+         setlocal3
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"buildingArray")
+         coerce_a
+         setlocal 4
+         jump ofs01ae
+ofs0148:
+         label
+         getscopeobject 1
+         getlocal 4
+         getlocal3
+         nextvalue
+         coerce QName(PackageNamespace("core"),"BuildingReference")
+         setslot 13
+         getscopeobject 1
+         getslot 13
+         pushnull
+         equals
+         not
+         dup
+         iffalse ofs016a
+         pop
+         getscopeobject 1
+         getslot 13
+         getproperty QName(PackageNamespace(""),"loaded")
+         pushnull
+         equals
+         not
+ofs016a:
+         dup
+         iffalse ofs017d
+         pop
+         getscopeobject 1
+         getslot 13
+         getproperty QName(PackageNamespace(""),"loaded")
+         getproperty QName(PackageNamespace(""),"attrs")
+         pushnull
+         equals
+         not
+ofs017d:
+         dup
+         iffalse ofs0197
+         pop
+         getscopeobject 1
+         getslot 13
+         getproperty QName(PackageNamespace(""),"loaded")
+         getproperty QName(PackageNamespace(""),"attrs")
+         getproperty Multiname("bq",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.constants"),PackageInternalNs("core.constants"),PrivateNamespace("core.constants:GameMode"),ProtectedNamespace("core.constants:GameMode"),StaticProtectedNs("core.constants:GameMode"),PrivateNamespace("GameMode.as$28")])
+         convert_s
+         getscopeobject 1
+         getslot 3
+         equals
+ofs0197:
+         iffalse ofs01ae
+         getscopeobject 1
+         getscopeobject 1
+         getslot 13
+         getproperty QName(PackageNamespace(""),"mc")
+         getlex QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         astypelate
+         coerce QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         setslot 12
+         jump ofs01b5
+ofs01ae:
+         hasnext2 4, 3
+         iftrue ofs0148
+ofs01b5:
+         kill 4
+         kill 3
+         getscopeobject 1
+         getslot 12
+         pushnull
+         ifeq ofs01d7
+         getscopeobject 1
+         getlex QName(PackageNamespace("managers"),"BuildingQueueManager")
+         getproperty QName(PackageNamespace(""),"me")
+         getscopeobject 1
+         getslot 12
+         callproperty QName(PackageNamespace(""),"getData"), 1
+         coerce QName(PackageNamespace("managers.BuildingQueue"),"BuildingQueueData")
+         setslot 11
+ofs01d7:
+         getscopeobject 1
+         getslot 11
+         pushnull
+         equals
+         dup
+         iftrue ofs01ed
+         pop
+         getscopeobject 1
+         getslot 11
+         getproperty QName(PackageNamespace(""),"remainingUnits")
+         pushbyte 0
+         lessequals
+ofs01ed:
+         dup
+         iftrue ofs0203
+         pop
+         getscopeobject 1
+         getslot 11
+         pushstring "SEP_nextSpawnTimestamp"
+         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.constants"),PackageInternalNs("core.constants"),PrivateNamespace("core.constants:GameMode"),ProtectedNamespace("core.constants:GameMode"),StaticProtectedNs("core.constants:GameMode"),PrivateNamespace("GameMode.as$28")])
+         convert_i
+         pushbyte 0
+         equals
+ofs0203:
+         iffalse ofs020c
+         pushstring "notfound"
+         returnvalue
+ofs020c:
+         getscopeobject 1
+         getscopeobject 1
+         getslot 11
+         getproperty QName(PackageNamespace(""),"remainingSeconds")
+         setslot 7
+         getscopeobject 1
+         getslot 7
+         pushbyte 0
+         ifnle ofs0226
+         pushstring "notfound"
+         returnvalue
+ofs0226:
+         jump ofs02e4
+ofs022a:
+         getscopeobject 1
+         getslot 2
+         pushstring "dragonNest"
+         ifne ofs0267
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"timeStampTakeCare")
+         pushbyte 0
+         equals
+         dup
+         iftrue ofs025a
+         pop
+         pushshort 21600
+         getscopeobject 1
+         getslot 6
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"timeStampTakeCare")
+         subtract
+         subtract
+         pushbyte 0
+         lessequals
+ofs025a:
+         iffalse ofs0263
+         pushstring "notfound"
+         returnvalue
+ofs0263:
+         jump ofs02e4
+ofs0267:
+         getscopeobject 1
+         getslot 2
+         pushstring "monsterNest"
+         ifne ofs02a4
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"timeStampTakeCareMonster")
+         pushbyte 0
+         equals
+         dup
+         iftrue ofs0297
+         pop
+         pushshort 21600
+         getscopeobject 1
+         getslot 6
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"timeStampTakeCareMonster")
+         subtract
+         subtract
+         pushbyte 0
+         lessequals
+ofs0297:
+         iffalse ofs02a0
+         pushstring "notfound"
+         returnvalue
+ofs02a0:
+         jump ofs02e4
+ofs02a4:
+         getscopeobject 1
+         getslot 2
+         pushstring "rider"
+         ifne ofs02df
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"dragonRiderTrainingTimestamp")
+         pushbyte 0
+         equals
+         dup
+         iftrue ofs02d2
+         pop
+         pushint 54000
+         getscopeobject 1
+         getslot 6
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"dragonRiderTrainingTimestamp")
+         subtract
+         subtract
+         pushbyte 0
+         lessequals
+ofs02d2:
+         iffalse ofs02db
+         pushstring "notfound"
+         returnvalue
+ofs02db:
+         jump ofs02e4
+ofs02df:
+         pushstring "badkind"
+         returnvalue
+ofs02e4:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Commands")
+         pushstring "cmd"
+         pushstring "speed_up_timer"
+         pushstring "args"
+         getscopeobject 1
+         getslot 2
+         getscopeobject 1
+         getslot 3
+         getscopeobject 1
+         getslot 4
+         getscopeobject 1
+         getslot 5
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"townID")
+         newarray 5
+         newobject 2
+         pushtrue
+         callpropvoid QName(PackageNamespace(""),"addCommand"), 2
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getscopeobject 1
+         getslot 5
+         negate
+         getlex QName(PackageNamespace("core.statics"),"CostType")
+         getproperty QName(PackageNamespace(""),"CASH")
+         callpropvoid QName(PackageNamespace(""),"adjustStatByType"), 2
+         getscopeobject 1
+         getslot 2
+         pushstring "queue"
+         ifne ofs04bc
+         getscopeobject 1
+         getscopeobject 1
+         getslot 11
+         pushstring "SEP_autoAddUnit"
+         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.constants"),PackageInternalNs("core.constants"),PrivateNamespace("core.constants:GameMode"),ProtectedNamespace("core.constants:GameMode"),StaticProtectedNs("core.constants:GameMode"),PrivateNamespace("GameMode.as$28")])
+         convert_b
+         convert_b
+         setslot 10
+         getscopeobject 1
+         getslot 4
+         getscopeobject 1
+         getslot 7
+         ifnge ofs03be
+         getscopeobject 1
+         getscopeobject 1
+         getslot 11
+         getproperty QName(PackageNamespace(""),"remainingUnits")
+         setslot 9
+         jump ofs0389
+ofs035b:
+         label
+         getscopeobject 1
+         getslot 10
+         iffalse ofs037a
+         getscopeobject 1
+         getslot 12
+         pushfalse
+         callpropvoid QName(PackageNamespace(""),"OnTrainingTimer"), 1
+         getscopeobject 1
+         getscopeobject 1
+         getslot 9
+         decrement_i
+         setslot 9
+         jump ofs0389
+ofs037a:
+         getscopeobject 1
+         getslot 11
+         callpropvoid QName(PackageNamespace(""),"timerFinished"), 0
+         getscopeobject 1
+         pushbyte 0
+         setslot 9
+ofs0389:
+         getscopeobject 1
+         getslot 9
+         pushbyte 0
+         greaterthan
+         dup
+         iffalse ofs03a0
+         pop
+         getscopeobject 1
+         getslot 11
+         getproperty QName(PackageNamespace(""),"remainingUnits")
+         pushbyte 0
+         greaterthan
+ofs03a0:
+         iftrue ofs035b
+         getscopeobject 1
+         getslot 11
+         pushstring "SEP_nextSpawnTimestamp"
+         pushbyte 0
+         setproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.constants"),PackageInternalNs("core.constants"),PrivateNamespace("core.constants:GameMode"),ProtectedNamespace("core.constants:GameMode"),StaticProtectedNs("core.constants:GameMode"),PrivateNamespace("GameMode.as$28")])
+         getscopeobject 1
+         getslot 12
+         callpropvoid QName(PackageNamespace(""),"removeProgressBar"), 0
+         jump ofs04a1
+ofs03be:
+         getscopeobject 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         callproperty QName(PackageNamespace(""),"clientTimestamp"), 0
+         convert_i
+         convert_i
+         setslot 6
+         getscopeobject 1
+         getscopeobject 1
+         getslot 11
+         pushstring "SEP_nextSpawnTimestamp"
+         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.constants"),PackageInternalNs("core.constants"),PrivateNamespace("core.constants:GameMode"),ProtectedNamespace("core.constants:GameMode"),StaticProtectedNs("core.constants:GameMode"),PrivateNamespace("GameMode.as$28")])
+         convert_i
+         convert_i
+         setslot 8
+         getscopeobject 1
+         getslot 8
+         pushbyte 0
+         ifne ofs03f9
+         getscopeobject 1
+         getscopeobject 1
+         getslot 6
+         getscopeobject 1
+         getslot 11
+         getproperty QName(PackageNamespace(""),"buildTime")
+         add
+         convert_i
+         setslot 8
+ofs03f9:
+         getscopeobject 1
+         getscopeobject 1
+         getslot 8
+         getscopeobject 1
+         getslot 4
+         subtract
+         convert_i
+         setslot 8
+         getscopeobject 1
+         getscopeobject 1
+         getslot 11
+         getproperty QName(PackageNamespace(""),"remainingUnits")
+         setslot 9
+         jump ofs043a
+ofs0416:
+         label
+         getscopeobject 1
+         getslot 12
+         pushfalse
+         callpropvoid QName(PackageNamespace(""),"OnTrainingTimer"), 1
+         getscopeobject 1
+         getscopeobject 1
+         getslot 8
+         getscopeobject 1
+         getslot 11
+         getproperty QName(PackageNamespace(""),"buildTime")
+         add
+         convert_i
+         setslot 8
+         getscopeobject 1
+         getscopeobject 1
+         getslot 9
+         decrement_i
+         setslot 9
+ofs043a:
+         getscopeobject 1
+         getslot 10
+         dup
+         iffalse ofs044d
+         pop
+         getscopeobject 1
+         getslot 8
+         getscopeobject 1
+         getslot 6
+         lessequals
+ofs044d:
+         dup
+         iffalse ofs045a
+         pop
+         getscopeobject 1
+         getslot 9
+         pushbyte 0
+         greaterthan
+ofs045a:
+         dup
+         iffalse ofs046a
+         pop
+         getscopeobject 1
+         getslot 11
+         getproperty QName(PackageNamespace(""),"remainingUnits")
+         pushbyte 0
+         greaterthan
+ofs046a:
+         iftrue ofs0416
+         getscopeobject 1
+         getslot 12
+         callpropvoid QName(PackageNamespace(""),"removeProgressBar"), 0
+         getscopeobject 1
+         getslot 11
+         getproperty QName(PackageNamespace(""),"remainingUnits")
+         pushbyte 0
+         ifngt ofs0493
+         getscopeobject 1
+         getslot 11
+         getscopeobject 1
+         getslot 8
+         callpropvoid QName(PackageNamespace(""),"startBuildingUnit"), 1
+         jump ofs04a1
+ofs0493:
+         getscopeobject 1
+         getslot 11
+         pushstring "SEP_nextSpawnTimestamp"
+         pushbyte 0
+         setproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.constants"),PackageInternalNs("core.constants"),PrivateNamespace("core.constants:GameMode"),ProtectedNamespace("core.constants:GameMode"),StaticProtectedNs("core.constants:GameMode"),PrivateNamespace("GameMode.as$28")])
+ofs04a1:
+         getscopeobject 1
+         getslot 12
+         getproperty QName(PackageNamespace(""),"pPortrait")
+         pushnull
+         ifeq ofs04b8
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Gui")
+         getproperty QName(PackageNamespace(""),"recuadroInfo")
+         callpropvoid QName(PackageNamespace(""),"refreshRecuadro"), 0
+ofs04b8:
+         jump ofs0556
+ofs04bc:
+         getscopeobject 1
+         getslot 2
+         pushstring "dragonNest"
+         ifne ofs04df
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"timeStampTakeCare")
+         getscopeobject 1
+         getslot 4
+         subtract
+         setproperty QName(PackageNamespace(""),"timeStampTakeCare")
+         jump ofs0556
+ofs04df:
+         getscopeobject 1
+         getslot 2
+         pushstring "monsterNest"
+         ifne ofs0538
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"timeStampTakeCareMonster")
+         getscopeobject 1
+         getslot 4
+         subtract
+         setproperty QName(PackageNamespace(""),"timeStampTakeCareMonster")
+         getscopeobject 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         getproperty QName(PackageNamespace(""),"confirmWindow")
+         coerce QName(PackageNamespace(""),"Object")
+         setslot 14
+         getscopeobject 1
+         getslot 14
+         getlex QName(PackageNamespace("popups"),"PopupMonstersNest")
+         istypelate
+         iffalse ofs0534
+         getscopeobject 1
+         getslot 14
+         pushstring "SEP_mnTime"
+         getscopeobject 1
+         getslot 14
+         pushstring "SEP_mnTime"
+         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.constants"),PackageInternalNs("core.constants"),PrivateNamespace("core.constants:GameMode"),ProtectedNamespace("core.constants:GameMode"),StaticProtectedNs("core.constants:GameMode"),PrivateNamespace("GameMode.as$28")])
+         convert_i
+         getscopeobject 1
+         getslot 4
+         subtract
+         setproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.constants"),PackageInternalNs("core.constants"),PrivateNamespace("core.constants:GameMode"),ProtectedNamespace("core.constants:GameMode"),StaticProtectedNs("core.constants:GameMode"),PrivateNamespace("GameMode.as$28")])
+ofs0534:
+         jump ofs0556
+ofs0538:
+         getscopeobject 1
+         getslot 2
+         pushstring "rider"
+         ifne ofs0556
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"dragonRiderTrainingTimestamp")
+         getscopeobject 1
+         getslot 4
+         subtract
+         setproperty QName(PackageNamespace(""),"dragonRiderTrainingTimestamp")
+ofs0556:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Commands")
+         callpropvoid QName(PackageNamespace(""),"sendCommands"), 0
+         pushstring "ok"
+         returnvalue
+ofs0562:
+         jump ofs0566
+ofs0566:
+         getlocal0
+         pushscope
+         getlocal2
+         pushscope
+         newcatch 0
+         dup
+         setlocal3
+         dup
+         pushscope
+         swap
+         setslot 1
+         pushstring "error:"
+         getlex Multiname("e",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.constants"),PackageInternalNs("core.constants"),PrivateNamespace("core.constants:GameMode"),ProtectedNamespace("core.constants:GameMode"),StaticProtectedNs("core.constants:GameMode"),PrivateNamespace("GameMode.as$28")])
+         getproperty Multiname("message",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.constants"),PackageInternalNs("core.constants"),PrivateNamespace("core.constants:GameMode"),ProtectedNamespace("core.constants:GameMode"),StaticProtectedNs("core.constants:GameMode"),PrivateNamespace("GameMode.as$28")])
+         add
+         returnvalue
+         popscope
+         kill 3
+         pushstring "error"
+         returnvalue
+      end ; code
+      try from ofs006e to ofs0562 target ofs0566 type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"e") end
+   end ; body
+end ; method

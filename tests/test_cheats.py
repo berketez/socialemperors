@@ -438,3 +438,31 @@ def test_app_page_contains_panel(client, player):
 	assert resp.status_code == 200
 	assert 'id="cheat-panel"' in html and 'id="cp-root"' in html and "window.SE_CHEATS" in html
 	assert "Uygulayınca oyunu yeniden yükle" in html
+
+
+# ---- a save that could not be written is written by the game's retry (bug scan 2026-12-10) ----
+def test_retry_writes_a_save_that_failed(client, player):
+	"""Disk full: the packet is applied, the save write raises (the game gets a 500 and sends the packet again). The
+	retry must not answer "success" without writing: it writes now, or fails again while the disk is full."""
+	import errno, json, os, time
+	import command
+	save = sessions.session(player)
+	path = os.path.join(sessions.SAVES_DIR, f"{player}.save.json")
+	real = sessions._write_json_atomic
+	def full(*a, **k):
+		raise OSError(errno.ENOSPC, "No space left on device")
+	pkt = {"ts": int(time.time()), "first_number": 900, "accessToken": "x", "tries": 1, "publishActions": "0",
+		"commands": [{"cmd": "set_help_map", "args": ["RETRY_TEST_KEY"]}]}
+	sessions._write_json_atomic = full
+	try:
+		with pytest.raises(OSError):
+			command.command(player, pkt, CLIENT_SWF, 0)
+		assert "RETRY_TEST_KEY" in save["privateState"]["helpMap"]		# applied in memory
+		with pytest.raises(OSError):										# still full: no false "success"
+			command.command(player, dict(pkt, tries=2), CLIENT_SWF, 0)
+	finally:
+		sessions._write_json_atomic = real
+	assert command.command(player, dict(pkt, tries=3), CLIENT_SWF, 0) == command.CMD_STATUS_OK
+	with open(path, encoding="utf-8") as f:
+		assert "RETRY_TEST_KEY" in json.load(f)["privateState"]["helpMap"]
+	assert save["privateState"]["helpMap"].count("RETRY_TEST_KEY") == 1	# applied once, not per try

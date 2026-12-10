@@ -175,7 +175,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     }
 
     @objc func showEmpireSelection(_ sender: Any?) {
-        // on the game page, let it send its last commands first (SE_APP.leave waits push_time + 1 s)
+        // on the game page, let it send its last commands first (SE_APP.leave goes on once they are through)
         let js = "(window.SE_APP && typeof SE_APP.leave === 'function') ? (SE_APP.leave('/'), true) : false"
         windowController.webView.evaluateJavaScript(js) { [weak self] result, _ in
             if (result as? Bool) != true { self?.windowController.loadPath("/") }

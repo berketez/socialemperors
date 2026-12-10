@@ -14,7 +14,7 @@ set -euo pipefail
 APP_NAME="Social Empires"
 EXEC_NAME="SocialEmpires"
 BUNDLE_ID="com.berke.socialempires"
-VERSION="1.3.1"
+VERSION="1.4.1"
 MIN_MACOS="13.0"
 SERVER_NAME="se-server"                 # PyInstaller executable + folder name
 SERVER_REL_PATH="server/$SERVER_NAME"   # inside Contents/Resources
@@ -192,7 +192,10 @@ if [ "${SE_SKIP_SMOKE:-0}" != "1" ]; then
 		tail -30 "$SMOKE_DIR/server.log" >&2
 		die "paketlenmiş sunucu /healthz yanıtı vermedi (günlük: $SMOKE_DIR/server.log)"
 	fi
-	curl -s -m 5 "http://127.0.0.1:$SMOKE_PORT/" | grep -q "<title" || die "giriş sayfası (GET /) gelmedi"
+	# the page first, then the search: with pipefail, "curl | grep -q" fails when grep stops reading before curl has
+	# written the whole page (it did once the title page grew past one pipe write)
+	HOME_PAGE="$(curl -s -m 5 "http://127.0.0.1:$SMOKE_PORT/" || true)"
+	grep -q "<title" <<<"$HOME_PAGE" || die "giriş sayfası (GET /) gelmedi"
 	if [ -f "$SRC/cheats.py" ]; then
 		grep -q "Cheat panel enabled" "$SMOKE_DIR/server.log" || die "cheats.py pakette ama hile paneli yüklenmedi (günlük: $SMOKE_DIR/server.log)"
 		echo "    hile paneli modülü yüklendi"

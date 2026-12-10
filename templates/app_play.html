@@ -85,7 +85,7 @@
 		// so the player gets the whole free area instead of a 760:600 box
 		var WIDE = /_wide\.swf$/i.test({{ GAMEVERSION | tojson }});
 		// The client batches its commands and sends them every PUSH_SECONDS (flashvar push_time; the original page used 30).
-		// Short = little is lost on reload/quit. The app waits PUSH_SECONDS + 1 on quit (SE_APP.beginSaving).
+		// Short = little is lost on reload/quit. Leaving sends the queue first (flushThen / SE_APP.beginSaving).
 		var PUSH_SECONDS = 5;
 		var USERID = {{ save_info.userid | tojson }};
 		var stage = document.getElementById("se-stage");
@@ -261,6 +261,67 @@
 		});
 		setTimeout(function () { try { player.focus(); } catch (e) {} }, 500);
 
+		// ---- sound levels: the "Uygulama" card's sliders (app_settings.html) ----
+		// The game itself only turns music and sound effects on and off (its blue-gear row); it plays both at
+		// SoundManager.MUSIC_VOLUME = SFX_VOLUME = 0.25. The widescreen client takes other levels through its
+		// seSetVolume("volume", music, sfx) callback (tools/widescreen/build_pcode.py): it sets both, and the music that
+		// is playing now, and answers "ok:<music>,<sfx>,<volume of the playing music or -1>".
+		// Sliders: 0..200 %, 100 = the game's own level. Clients without the callback (classic 760x600, 0.9.26b): one
+		// slider, Ruffle's master volume (0..100 %). The music starts before the game's GUI registers the callback;
+		// until then Ruffle's master volume carries the music level (nothing else plays yet), so a lowered music level
+		// is not first heard at full volume.
+		var GAME_LEVEL = 0.25;
+		function readLevel(key, def, max) {
+			var v = NaN;
+			try { v = parseInt(localStorage.getItem(key), 10); } catch (e) {}
+			return isFinite(v) ? Math.max(0, Math.min(max, v)) : def;
+		}
+		var levels = {
+			music: readLevel("se-vol-music", 100, 200),
+			sfx: readLevel("se-vol-sfx", 100, 200),
+			all: readLevel("se-vol-all", 100, 100)
+		};
+		var volMode = WIDE ? "channels" : "master";
+		function setMaster(x) { try { player.volume = x; } catch (e) {} }	// no effect until Ruffle has its instance
+		function applyLevels() {
+			if (volMode === "master") { setMaster(levels.all / 100); return true; }
+			var answer = null;
+			try {
+				if (typeof player.seSetVolume === "function")
+					answer = String(player.seSetVolume("volume", GAME_LEVEL * levels.music / 100, GAME_LEVEL * levels.sfx / 100));
+			} catch (e) {
+				answer = "error";
+			}
+			volume.lastAnswer = answer;
+			if (answer && answer.indexOf("ok:") === 0) { setMaster(1); return true; }
+			setMaster(Math.min(1, levels.music / 100));
+			return false;
+		}
+		var volume = {
+			mode: function () { return volMode; },
+			level: function (kind) { return levels[kind]; },
+			set: function (kind, value) {
+				if (!levels.hasOwnProperty(kind)) return;
+				levels[kind] = Math.max(0, Math.min(kind === "all" ? 100 : 200, Math.round(Number(value) || 0)));
+				try { localStorage.setItem("se-vol-" + kind, String(levels[kind])); } catch (e) {}
+				applyLevels();
+			},
+			lastAnswer: null
+		};
+		// Until the client takes the levels: every 250 ms. Master mode: for 20 s (the instance appears during load).
+		// A widescreen client that never registers the callback (2 min) falls back to the one master slider.
+		var volStart = Date.now();
+		var volTimer = setInterval(function () {
+			var waited = Date.now() - volStart;
+			var done = applyLevels() && (volMode === "channels" || waited > 20000);
+			if (!done && volMode === "channels" && waited > 120000) {
+				volMode = "master";
+				applyLevels();
+				done = true;
+			}
+			if (done) clearInterval(volTimer);
+		}, 250);
+
 		// ---- small app API used by the native shell and the cheat panel ----
 		function setPanel(open) {
 			document.body.classList.toggle("panel-open", !!open);
@@ -268,19 +329,47 @@
 			setTimeout(fit, 200);
 			if (open && window.SE_CHEATS && typeof window.SE_CHEATS.refresh === "function") window.SE_CHEATS.refresh();
 		}
-		// The client sends its queued commands only every PUSH_SECONDS. Leaving the page at once (reload, empire
-		// list, cheat reload) dropped the actions of the last seconds, e.g. a nest step started just before.
-		// Wait like the quit path does (beginSaving), with the "Kaydediliyor…" screen, then go on.
-		var leaving = false;
+		// The client sends its queued commands only every PUSH_SECONDS, and queues unit moves only every 6 s
+		// (CommandManager.tUnitMovesTimer). Leaving the page at once (reload, empire list, cheat reload, quit) dropped
+		// the actions of the last seconds, e.g. a nest step started or a unit moved just before. The widescreen client's
+		// seFlush("flush") queues the moves and sends the queue at once and answers "ok:<still queued>,<a packet on
+		// its way>"; the page goes on when both are done (normally well under a second). Other clients: a fixed wait for
+		// their next timed push. Either way with the "Kaydediliyor…" screen.
+		var FLUSH_MAX_MS = 12000;			// the app's own limit for the quit wait (Support.swift maxSaveFlushWait)
+		function clientFlush() {
+			try {
+				if (typeof player.seFlush !== "function") return null;
+				var m = /^ok:(\d+),(true|false)$/.exec(String(player.seFlush("flush")));
+				return m ? { queued: parseInt(m[1], 10), sending: m[2] === "true" } : null;
+			} catch (e) {
+				return null;
+			}
+		}
 		function flushThen(fn) {
 			document.getElementById("se-saving").classList.add("on");
-			setTimeout(fn, (PUSH_SECONDS + 1) * 1000);
+			var t0 = Date.now();
+			(function step() {
+				var s = clientFlush();
+				if (s === null) setTimeout(fn, Math.max(0, (PUSH_SECONDS + 1) * 1000 - (Date.now() - t0)));
+				else if ((s.queued === 0 && !s.sending) || Date.now() - t0 > FLUSH_MAX_MS) fn();
+				else setTimeout(step, 200);
+			})();
 		}
+		// One wait for every way out; a later request replaces the earlier one (⌘R, then "İmparatorluklar": the list).
+		var leaving = null;
 		function leave(go) {
-			if (leaving) return;
-			leaving = true;
-			flushThen(go);
+			var waiting = leaving !== null;
+			leaving = go;
+			if (waiting) return;
+			flushThen(function () { var go = leaving; leaving = null; go(); });
 		}
+		// Ruffle's own full screen (its right-click menu; the classic and 0.9.26b clients' full screen button) puts only
+		// the game element on the screen: the cheat panel, the "Uygulama" card, the speed-up and shop windows and
+		// "Kaydediliyor…" were hidden behind it (bug scan 2026-12-10). Make it the window's full screen instead.
+		player.requestFullscreen = player.webkitRequestFullscreen = player.webkitRequestFullScreen = function () {
+			window.SE_APP.toggleFullScreen();
+			return Promise.resolve();
+		};
 		window.SE_APP = {
 			userid: USERID,
 			reloadGame: function () { leave(function () { location.reload(); }); },
@@ -292,12 +381,19 @@
 			openModal: openModal,
 			closeModal: closeModal,
 			// called by the macOS app when quitting: shows "Kaydediliyor…" and returns how long (ms) to wait so the
-			// client's last command batch (sent every PUSH_SECONDS) reaches the server before it is stopped
+			// client's last commands reach the server before it is stopped. The app needs the number at once: with
+			// seFlush the queue is sent now (again 0.5 s and 1.5 s later, for what waited behind a packet on its way);
+			// without it, wait for the next timed push.
 			beginSaving: function () {
 				document.getElementById("se-saving").classList.add("on");
-				return (PUSH_SECONDS + 1) * 1000;
+				var s = clientFlush();
+				if (s === null) return (PUSH_SECONDS + 1) * 1000;
+				setTimeout(clientFlush, 500);
+				setTimeout(clientFlush, 1500);
+				return s.queued === 0 && !s.sending ? 500 : 3000;
 			},
 			display: display,
+			volume: volume,
 			// "Uygulama" card (app_settings.html): ⌘, (app menu "Ayarlar…") ...
 			openSettings: function () { if (window.SE_SETTINGS) window.SE_SETTINGS.toggle(null); },
 			// ... and the game's blue gear: the widescreen client's GuiManager.onClickOptions calls
