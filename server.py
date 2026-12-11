@@ -58,6 +58,7 @@ if get_server_config()["server"]["write_logs"]:
 
 log.info(" [+] Loading game config...")
 from get_game_config import get_game_config, config_refresh
+from daily_bonus import daily_bonus_table, monster_thumbnail
 
 log.info(" [+] Loading players...")
 from get_player_info import *
@@ -317,6 +318,13 @@ async def similar_05122012_dynamic():
 @app.route("/default01.static.socialpointgames.com/static/socialempires/<path:path>")
 async def static_assets_loader(path):
 	# return send_from_directory(ASSETS_DIR, path)
+	# login bonus monster pictures (daily_bonus.MONSTER_IMG): the unit's own thumbnail
+	if path.startswith("externalized/DailyBonus/imgs/unit_") and path.endswith(".jpg"):
+		unit_id = path[len("externalized/DailyBonus/imgs/unit_"):-len(".jpg")]
+		thumb = monster_thumbnail(unit_id) if unit_id.isdigit() else None
+		if thumb and os.path.exists(os.path.join(ASSETS_DIR, thumb)):
+			return send_from_directory(ASSETS_DIR, thumb, max_age=STATIC_MAX_AGE)
+		return ("", 404)
 	if not os.path.exists(ASSETS_DIR + "/"+ path):
 		# File does not exists in provided assets
 		if not os.path.exists(os.path.join(DOWNLOAD_ASSETS_DIR, path)):
@@ -623,7 +631,12 @@ async def get_game_config_response():
 	
 	config_refresh(timestamp_now())
 
-	return construct_hash_and_payload(get_game_config())
+	# the login bonus rows depend on the player (daily_bonus.py: start round, later rounds, monster of the round)
+	config = get_game_config()
+	save = session(USERID)
+	if save is not None:
+		config = dict(config, daily_bonus=daily_bonus_table(save))
+	return construct_hash_and_payload(config)
 
 @app.route("/dynamic.flash1.dev.socialpoint.es/appsfb/socialempiresdev/srvempires/get_player_info.php", methods=['POST'])
 async def get_player_info_response():
@@ -674,6 +687,11 @@ async def get_public_player_info_response():
 	USERID = request.values['USERID']
 	user_key = request.values['user_key']
 	language = request.values['language']
+
+	# a generated tournament rival (tournament.make_rivals) carries a bot empire's pid only for its picture
+	rival = tournament.rival_profile(flasksession.get("USERID"), USERID)
+	if rival:
+		return (rival, 200)
 
 	player = get_target_session(USERID)
 	if not player:

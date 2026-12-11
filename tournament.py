@@ -78,10 +78,14 @@ Config the client needs (config/patch/3-tournament.json): globals.TOURNAMENT_ACT
 SINGLE PLAYER RULES (this server)
 =====================================================================================================================
 - Join/create fills the other seats at once (bots are always ready): the answer is a ready tournament.
-- Regular types: 3 bot empires of villages/enemy_static (read only) with a level near the player's level, shifted by
-  the type's tier (the 7 regular types ordered by resource then entry cost: NEWBIES ... THE BEST). Their team is the
-  strongest 20 of their own army that the client would accept (TOURNAMENT_UNITS_NOT_ALLOWED, no peasants/animals,
-  units_limit, at most TOURNAMENT_MAX_NUMBER_COMPLEX_UNITS dragons/gods/colossi).
+- Regular types: 3 rivals generated for the tournament (make_rivals, seeded by the tournament, stored in the save):
+  a made-up name, a country, a level near the player's and a team of config units the client would accept
+  (TOURNAMENT_UNITS_NOT_ALLOWED, no peasants/animals, units_limit, at most TOURNAMENT_MAX_NUMBER_COMPLEX_UNITS
+  dragons/gods/colossi, sprite and thumbnail present) in one of several styles (archers, cavalry raid, balanced,
+  monsters, ...). A rival's strength is the user's team strength times a random multiplier: a truncated normal
+  distribution in log scale whose mean rises with the type's tier (the 7 regular types ordered by resource then entry
+  cost: NEWBIES ... THE BEST), so most rivals are close and now and then one is very easy or very hard. Pictures: the
+  rival's user_id is the pid of a bot empire of villages/enemy_static (read only), whose avatar the client shows.
 - Everybody attacks everybody once: 12 matches. The user plays his 3 in the arena. The 9 bot matches are fought by
   simulate_battle() (Lanchester square law on the teams' config stats, random noise seeded per tournament and match):
   a third of them after each finished match of the user, all of them at the end of the duration.
@@ -106,7 +110,7 @@ import os
 import random
 from collections import Counter
 
-from bundle import VILLAGES_DIR
+from bundle import ASSETS_DIR, VILLAGES_DIR
 from engine import timestamp_now, add_store_item, register_bought_unit, add_map_currency, pay_map_currency, add_cash, pay_cash
 from get_game_config import get_game_config, get_item_from_id
 from sessions import session, save_session, save_lock, all_saves_userid
@@ -128,11 +132,64 @@ WEEKLY_AI_WAIT_SECONDS = 10				# TournamentIA.waitingTime (10000 ms): the weekly
 
 # --- server rules -------------------------------------------------------------------------------------------------
 STATE_KEY = "_tournament"
-BOT_LEVEL_STEP_PER_TIER = 3				# bot level target = player level + 3 * (type tier - middle tier)
-BOT_POOL_SIZE = 6						# the 3 bots are drawn from the 6 bots closest to the target level
 BATTLE_NOISE_SIGMA = 0.35				# lognormal noise on each army's strength (2:1 armies: ~8% upsets)
 MAX_TANH = 0.995						# caps the fight time of even battles
 WEEKLY_BOT_FORMATION = 0				# weekly_opponent teams: melee/dragons in slots 0-9, ranged in 10-19
+
+# --- generated rivals of the regular types (make_rivals) ------------------------------------------------------------
+# Difficulty. Strength of a team = F * H, the Lanchester strength simulate_battle uses (total attack per second x total
+# life). A rival's target strength is the user's team strength times m, log2(m) ~ normal(mean, RIVAL_SIGMA) truncated
+# at mean +- RIVAL_CLIP_SIGMAS * RIVAL_SIGMA, mean = RIVAL_TIER_STEP * (tier - middle tier). Why these values:
+#   log2 scale          "twice as strong" and "half as strong" are equally far from an even fight.
+#   RIVAL_SIGMA 0.6     half of the rivals are within 0.76x..1.32x of the tier mean (the bell's body). At MID-LEVEL a
+#                       rival is "very hard" (m >= 2: in simulate_battle the stronger army keeps ~70% of its units) with
+#                       p ~4.2% and "very easy" (m <= 0.5) with p ~4.2%: about one tournament in eight has a very hard
+#                       rival and one in eight a very easy one.
+#   RIVAL_TIER_STEP 0.1 mean m: NEWBIES 0.81, BEGINNERS 0.87, AMATEURS 0.93, MID-LEVEL 1.0, ADVANCED 1.07,
+#                       PROFESSIONAL 1.15, THE BEST 1.23: a dearer tournament is a little harder on average, and every
+#                       type keeps both tails (NEWBIES: very easy ~12%, very hard ~1%; THE BEST the other way round).
+#   RIVAL_CLIP_SIGMAS 2.5  m stays within 0.35x..2.83x of the tier mean: never a hopeless fight, never an empty one.
+RIVAL_SIGMA = 0.6
+RIVAL_TIER_STEP = 0.1
+RIVAL_CLIP_SIGMAS = 2.5
+RIVAL_VERY = 1.0						# |log2(m)| >= 1 is "very easy" / "very hard" (tests, log)
+RIVAL_COUNT = 3							# the other seats of a 4 player tournament
+RIVAL_TOLERANCE = 0.03					# the team is tuned until its strength is within ~3% (ln) of the target
+RIVAL_TUNE_STEPS = 400					# at most that many one-unit swaps while tuning
+RIVAL_WINDOW = 4.0						# a role joins the team if it has a unit within 4x of the per-unit power target
+RIVAL_KERNEL = 0.7						# sd of ln(unit power / target) when choosing unit kinds (~2x at 1 sd)
+RIVAL_NEW_KIND_COST = 0.03				# tuning prefers kinds already in the team unless a new one is 3% (ln) closer
+RIVAL_LEVEL_STEP_PER_TIER = 1			# rival level = user level + step * (tier - middle tier) + jitter
+RIVAL_LEVEL_JITTER = 3
+RIVAL_MAX_LEVEL = 99					# tools/make_bots.py MAX_BOT_LEVEL
+# Units a rival may field besides what the client allows: race "h" (the player's side), attack > 0, sprite + thumbnail,
+# not a healer/engineer, boss, boss helper, kamikaze or limit adder, no quest-only units (same name filter as
+# tools/make_bots.py).
+RIVAL_EXCLUDED_SUBCATS = (72, 84, 85, 89, 91)
+RIVAL_EXCLUDED_NAME_PARTS = ("Boss", "Egg", "Hunter")
+# Styles: (weight, share of the team per role). Roles: see _unit_role. A style is drawn only if its main role (largest
+# share) has a unit near the per-unit power target; its other roles without such a unit are left out. If the style's
+# units cannot reach the target strength, dragons/gods/colossi are added (up to the client's cap).
+RIVAL_STYLES = {
+	"archers":  (3, {"archer": 0.60, "infantry": 0.20, "siege": 0.10, "hero": 0.10}),
+	"cavalry":  (3, {"cavalry": 0.65, "archer": 0.15, "infantry": 0.10, "hero": 0.10}),
+	"balanced": (4, {"infantry": 0.30, "archer": 0.30, "cavalry": 0.25, "siege": 0.05, "hero": 0.10}),
+	"monsters": (2, {"monster": 0.40, "draggy": 0.20, "complex": 0.20, "infantry": 0.10, "archer": 0.10}),
+	"infantry": (2, {"infantry": 0.60, "archer": 0.25, "hero": 0.15}),
+	"dragons":  (2, {"draggy": 0.50, "complex": 0.30, "archer": 0.20}),
+	"siege":    (1, {"siege": 0.40, "archer": 0.30, "infantry": 0.30}),
+}
+# Made-up names (letters, digits and spaces, 3-16 characters like sessions.check_player_name): syllables, sometimes a
+# title or a number. Countries: those with a flag in the config (tools/make_bots.py COUNTRY_FLAG).
+RIVAL_NAME_HEADS = ("Kor", "Zar", "Vel", "Drak", "Thal", "Mor", "Gul", "Ysk", "Brak", "Xen", "Rhun", "Vor", "Skal",
+	"Grim", "Hrod", "Kael", "Nyx", "Ozr", "Quor", "Tzar", "Ulv", "Wrak", "Zeph", "Aegr", "Bryn", "Fenr", "Grath", "Jorv")
+RIVAL_NAME_MIDS = ("a", "e", "i", "o", "u", "y", "ae", "ia", "or", "ul", "ar", "ek", "")
+RIVAL_NAME_TAILS = ("thas", "gor", "vex", "drim", "kesh", "zul", "rath", "vorn", "dax", "goth", "mok", "zar", "thrax",
+	"brand", "skar", "dun", "vyr", "nox", "grul", "kath")
+RIVAL_NAME_TITLES = ("Dark", "Iron", "Red", "Storm", "Grim", "Wild", "Old", "Black", "Lord", "Sir", "Lady", "Frost")
+RIVAL_COUNTRIES = ("Argentina", "Australia", "Belgium", "Bulgaria", "Canada", "Switzerland", "Chile", "Colombia",
+	"Germany", "Spain", "France", "United Kingdom", "Italy", "Mexico", "Netherlands", "Philippines", "Portugal", "Sweden",
+	"Turkey", "United States")
 
 _bots = None							# bot empires (villages/enemy_static), loaded once
 _unit_cache = {}
@@ -329,6 +386,7 @@ def load_bots():
 			"name": str(info.get("name") or pid),
 			"level": _as_int(_map.get("level")) or 1,
 			"country": str(info.get("country") or ""),
+			"pic": str(info.get("pic") or ""),
 			"team": team,
 		})
 	_bots = bots
@@ -341,13 +399,396 @@ def _type_tier(type_id):
 	regular.sort(key=lambda tid: (types[tid].get("resource_type") == "c", _as_int(types[tid].get("cost")) or 0, tid))
 	return (regular.index(type_id) if type_id in regular else 0), max(1, len(regular))
 
-def pick_bots(player_level, type_id, rng, count=3):
+def _tier_offset(type_id):
+	"Type tier minus the middle tier: -3 (NEWBIES) .. +3 (THE BEST) with 7 regular types."
 	tier, tiers = _type_tier(type_id)
-	target = player_level + _round_half_up((tier - (tiers - 1) / 2) * BOT_LEVEL_STEP_PER_TIER)
-	pool = sorted(load_bots(), key=lambda b: (abs(b["level"] - target), b["pid"]))[:max(BOT_POOL_SIZE, count)]
-	if len(pool) < count:
+	return tier - (tiers - 1) / 2
+
+
+# --- generated rivals (regular types) -----------------------------------------------------------------------------
+
+_rival_catalog_cache = None
+
+def team_strength(team):
+	"Lanchester strength F * H of a team (what simulate_battle compares, without the noise)."
+	army = _army(team)
+	return army["F"] * army["H"]
+
+def _unit_role(item):
+	"Role of a unit in a rival style, from its config entry."
+	groups = str(item.get("groups") or "")
+	sub = _as_int(item.get("subcat_functional")) or 0
+	if groups in COMPLEX_GROUPS:
+		return "complex"
+	if groups == "draggy":
+		return "draggy"
+	if " big " in f" {groups} " or groups == "snake":
+		return "monster"
+	reach = _as_int(item.get("attack_range")) or 0
+	if sub == 81 and reach >= 5:		# catapults, cannons, ballistas; rams fight up close: infantry
+		return "siege"
+	if sub == 77:
+		return "hero"
+	if reach >= 5:
+		return "archer"
+	if sub == 79:
+		return "cavalry"
+	return "infantry"
+
+def rival_catalog():
+	"{role: [(power, unit id), ...] weakest first}: the units a generated rival may field."
+	global _rival_catalog_cache
+	if _rival_catalog_cache is not None:
+		return _rival_catalog_cache
+	try:
+		sprites = set(os.listdir(os.path.join(ASSETS_DIR, "buildingsprites")))
+		thumbs = set(os.listdir(os.path.join(ASSETS_DIR, "buildingthumbs")))
+	except OSError:
+		sprites = thumbs = set()
+	catalog = {}
+	seen = set()
+	for raw in _cfg().get("items") or []:
+		unit_id = _as_int(raw.get("id"))
+		if unit_id is None or unit_id in seen:
+			continue
+		seen.add(unit_id)
+		item = _unit_item(unit_id)		# the entry the client uses (later duplicates win)
+		if not item or not unit_allowed(unit_id) or item.get("race") != "h":
+			continue
+		if (_as_int(item.get("subcat_functional")) or 0) in RIVAL_EXCLUDED_SUBCATS:
+			continue
+		name = str(item.get("name") or "")
+		if any(part in name for part in RIVAL_EXCLUDED_NAME_PARTS):
+			continue
+		img = item.get("img_name")
+		if f"{img}.swf" not in sprites or f"{img}.jpg" not in thumbs:
+			continue
+		dps, life, _ = _unit_stats(unit_id)
+		if dps <= 0 or life <= 0:
+			continue
+		catalog.setdefault(_unit_role(item), []).append((dps * life, unit_id))
+	for units in catalog.values():
+		units.sort()
+	_rival_catalog_cache = catalog
+	return catalog
+
+def draw_difficulty(type_id, rng):
+	"log2 of a rival's strength multiplier: truncated normal around the type's tier mean (see RIVAL_SIGMA)."
+	mean = RIVAL_TIER_STEP * _tier_offset(type_id)
+	while True:
+		z = rng.gauss(0.0, 1.0)
+		if abs(z) <= RIVAL_CLIP_SIGMAS:
+			return mean + RIVAL_SIGMA * z
+
+def rival_name(rng):
+	"A made-up player name: syllables, sometimes a title in front or a number behind."
+	for _ in range(20):
+		base = rng.choice(RIVAL_NAME_HEADS) + rng.choice(RIVAL_NAME_MIDS) + rng.choice(RIVAL_NAME_TAILS)
+		r = rng.random()
+		if r < 0.2:
+			name = f"{rng.choice(RIVAL_NAME_TITLES)} {base}"
+		elif r < 0.4:
+			name = f"{base}{rng.randint(1, 99)}"
+		else:
+			name = base
+		if 3 <= len(name) <= 16:
+			return name
+	return base[:16]
+
+def _near(units, per_unit, k, rng):
+	"k distinct unit kinds of a role ladder, drawn around per_unit power (kernel RIVAL_KERNEL in ln power)."
+	ranked = sorted(units, key=lambda pu: (abs(math.log(pu[0] / per_unit)), pu[1]))[:max(6, 3 * k)]
+	weights = [math.exp(-math.log(p / per_unit) ** 2 / (2 * RIVAL_KERNEL ** 2)) for p, _ in ranked]
+	top = max(weights)
+	if top > 0:
+		weights = [max(w, top * 1e-3) for w in weights]
+	else:		# every kind far from the target (underflow): the nearest first
+		weights = [1.0 / (i + 1) for i in range(len(ranked))]
+	out = []
+	while ranked and len(out) < k:
+		i = _weighted_index(weights, rng)
+		out.append(ranked.pop(i)[1])
+		weights.pop(i)
+	return out
+
+def _weighted_index(weights, rng):
+	r = rng.random() * sum(weights)
+	acc = 0.0
+	for i, w in enumerate(weights):
+		acc += w
+		if r < acc:
+			return i
+	return len(weights) - 1
+
+def _split(n, shares, rng):
+	"n slots over the keys of `shares` by largest remainder (ties broken at random)."
+	total = sum(shares.values())
+	raw = {key: n * s / total for key, s in shares.items()}
+	out = {key: int(v) for key, v in raw.items()}
+	order = sorted(raw, key=lambda key: (-(raw[key] - out[key]), rng.random()))
+	for key in order[:n - sum(out.values())]:
+		out[key] += 1
+	return out
+
+def _rival_style(catalog, per_unit, rng):
+	"(style name, {role: share}) among the styles that have units near the per-unit power target."
+	def usable(role):
+		return any(per_unit / RIVAL_WINDOW <= p <= per_unit * RIVAL_WINDOW for p, _ in catalog.get(role, ()))
+	styles = []
+	for name, (weight, roles) in RIVAL_STYLES.items():
+		main = max(roles, key=lambda role: roles[role])
+		if not usable(main):
+			continue
+		shares = {role: s * rng.uniform(0.7, 1.3) for role, s in roles.items() if usable(role)}
+		styles.append((name, weight, shares))
+	if not styles:		# far below or above every unit: the nearest units of any role
+		nearest = min((abs(math.log(p / per_unit)), role) for role, units in catalog.items() for p, _ in units)[1]
+		return "mixed", {nearest: 1.0}
+	name, _, shares = styles[_weighted_index([w for _, w, _ in styles], rng)]
+	return name, shares
+
+def _tune(slots, target, catalog):
+	"""Greedy one-unit moves until the team strength is within RIVAL_TOLERANCE of the target: a slot becomes the next
+	weaker/stronger unit of its role or another kind of its role already in the team (a new kind costs
+	RIVAL_NEW_KIND_COST: keeps the team readable). Only when no such move helps: a kind of another role of the team,
+	then (too strong) dropping the weakest unit (very easy rivals of weak teams). units_limit and the complex cap hold
+	after every move."""
+	ladders = {role: [u for _, u in units] for role, units in catalog.items()}
+	stats = {}
+	def st(u):
+		if u not in stats:
+			stats[u] = _unit_stats(u)
+		return stats[u]
+	F = sum(st(u)[0] for _, u in slots)
+	H = sum(st(u)[1] for _, u in slots)
+	counts = Counter(u for _, u in slots)
+	for _ in range(RIVAL_TUNE_STEPS):
+		err = math.log(F * H / target)
+		if abs(err) <= RIVAL_TOLERANCE:
+			break
+		best = None
+		for i, (role, u) in enumerate(slots):
+			du, lu, _ = st(u)
+			cands = {c for r, c in slots if r == role and c != u}		# the style stays: moves inside the role
+			ladder = ladders[role]
+			k = ladder.index(u)
+			for step in (-1, 1):		# nearest weaker / stronger kind of the role (skipping equal power)
+				j = k + step
+				while 0 <= j < len(ladder):
+					c = ladder[j]
+					if st(c)[0] * st(c)[1] != du * lu:
+						cands.add(c)
+						break
+					j += step
+			for c in cands:
+				limit = _units_limit(c)
+				if limit > 0 and counts[c] >= limit:
+					continue
+				dc, lc, _ = st(c)
+				new_err = abs(math.log((F - du + dc) * (H - lu + lc) / target))
+				if new_err >= abs(err) - 1e-12:
+					continue
+				score = new_err + (RIVAL_NEW_KIND_COST if counts[c] <= 0 else 0.0)
+				if best is None or score < best[0]:
+					best = (score, i, c)
+		if best is None:		# stuck at the end of a ladder: a kind of another role already in the team
+			role_of = {c: r for r, c in slots}
+			n_complex = sum(1 for r, _ in slots if r == "complex")
+			for i, (role, u) in enumerate(slots):
+				du, lu, _ = st(u)
+				for c, rc in role_of.items():
+					if rc == role:
+						continue
+					limit = _units_limit(c)
+					if (limit > 0 and counts[c] >= limit) or (rc == "complex" and n_complex >= _complex_limit()):
+						continue
+					dc, lc, _ = st(c)
+					new_err = abs(math.log((F - du + dc) * (H - lu + lc) / target))
+					if new_err < abs(err) - 1e-12 and (best is None or new_err < best[0]):
+						best = (new_err, i, c, rc)
+		if best is None and err > 0 and len(slots) > 1:		# no weaker kind left: drop the weakest unit
+			i = min(range(len(slots)), key=lambda i: (_power(slots[i][1]), i))
+			du, lu, _ = st(slots[i][1])
+			if (F - du) > 0 and (H - lu) > 0 and abs(math.log((F - du) * (H - lu) / target)) < abs(err):
+				best = (0.0, i, None)
+		if best is None:
+			break
+		i, c = best[1], best[2]
+		role, u = slots[i]
+		new_role = best[3] if len(best) > 3 else role
+		F -= st(u)[0]
+		H -= st(u)[1]
+		counts[u] -= 1
+		if c is None:
+			slots.pop(i)
+			continue
+		F += st(c)[0]
+		H += st(c)[1]
+		counts[c] += 1
+		slots[i] = (new_role, c)
+	return slots
+
+def _escalate(slots, target, per_unit, catalog, rng):
+	"""The style's units are too weak for the target (very strong user teams): the weakest slots become
+	dragons/gods/colossi (up to TOURNAMENT_MAX_NUMBER_COMPLEX_UNITS), then the team is tuned again."""
+	def err(team_slots):
+		return math.log(team_strength([u for _, u in team_slots]) / target)
+	complex_units = catalog.get("complex") or []
+	if not complex_units or err(slots) >= -RIVAL_TOLERANCE:
+		return slots
+	kinds = _near([pu for pu in complex_units if pu[0] >= per_unit] or complex_units[-2:], per_unit, 2, rng)
+	k = 0
+	while err(slots) < -RIVAL_TOLERANCE and sum(1 for r, _ in slots if r == "complex") < _complex_limit():
+		weakest = min((i for i, (r, _) in enumerate(slots) if r != "complex"), key=lambda i: (_power(slots[i][1]), i), default=None)
+		if weakest is None:
+			break
+		u = kinds[k % len(kinds)]
+		limit = _units_limit(u)
+		if limit > 0 and sum(1 for _, c in slots if c == u) >= limit:
+			u = next((c for _, c in reversed(complex_units) if _units_limit(c) <= 0), u)
+		trial = list(slots)
+		trial[weakest] = ("complex", u)
+		trial = _tune(trial, target, catalog)
+		if abs(err(trial)) >= abs(err(slots)):		# a ladder step short, not a weak style: keep the team
+			break
+		slots = trial
+		k += 1
+	return slots
+
+def _front_slots(formation):
+	"Team slot indices, front first, for the side the rival stands on (x = 90 + 2 * column: column 0 is the front)."
+	try:
+		grid = json.loads(_cfg()["tournament_formations"][formation]["formation"])
+		order = sorted((c, r, slot) for r, row in enumerate(grid) for c, slot in enumerate(row))
+		slots = [slot for _, _, slot in order]
+		if sorted(slots) == list(range(TEAM_SIZE)):
+			return slots
+	except (KeyError, IndexError, TypeError, ValueError):
+		pass
+	return list(range(TEAM_SIZE))
+
+def _arrange(units, formation):
+	"20 team slots: melee in the front columns (sturdiest first), ranged behind them (longest range last)."
+	def key(u):
+		item = _unit_item(u) or {}
+		rng_ = _as_int(item.get("attack_range")) or 0
+		return (rng_ >= 5, rng_, -_unit_stats(u)[1], u)
+	team = [0] * TEAM_SIZE
+	for slot, u in zip(_front_slots(formation), sorted(units, key=key)):
+		team[slot] = u
+	return team
+
+def make_rival_team(target, rng):
+	"(team, style, formation): a team of about `target` strength (F * H) in one style, valid for validate_team."
+	catalog = rival_catalog()
+	floor = min(p for units in catalog.values() for p, _ in units)
+	target = max(target, floor)
+	n = TEAM_SIZE
+	if target < n * n * floor:
+		n = max(1, int(math.sqrt(target / floor)))
+	per_unit = target / (n * n)
+	style, shares = _rival_style(catalog, per_unit, rng)
+	allot = _split(n, shares, rng)
+	if allot.get("complex", 0) > _complex_limit():		# dragons, gods, colossi: the client's cap
+		extra = allot["complex"] - _complex_limit()
+		allot["complex"] -= extra
+		others = [r for r in allot if r != "complex"] or [r for r in ("draggy", "archer", "infantry") if r in catalog][:1]
+		for r in others[:1]:
+			allot[r] = allot.get(r, 0) + extra
+	slots = []
+	counts = Counter()
+	for role in sorted(allot):
+		need = allot[role]
+		if need <= 0 or role not in catalog:
+			continue
+		kinds = _near(catalog[role], per_unit, 1 if need <= 5 else 2 if need <= 12 else 3, rng)
+		split = _split(need, {u: rng.uniform(0.5, 1.5) for u in kinds}, rng)
+		spare = [u for _, u in sorted(catalog[role], key=lambda pu: abs(math.log(pu[0] / per_unit)))]
+		for u in kinds:
+			for _ in range(split[u]):
+				pick = u
+				limit = _units_limit(pick)
+				if limit > 0 and counts[pick] >= limit:		# units_limit: the nearest kind with room
+					pick = next((c for c in spare if _units_limit(c) <= 0 or counts[c] < _units_limit(c)), None)
+				if pick is None:
+					break
+				counts[pick] += 1
+				slots.append((role, pick))
+	if not slots:		# cannot happen (every role has units without a limit); a team is never empty
+		slots = [min((p, role, u) for role, units in catalog.items() for p, u in units)[1:]]
+	slots = _tune(slots, target, catalog)
+	slots = _escalate(slots, target, per_unit, catalog, rng)
+	formation = rng.randrange(max(1, _num_formations()))
+	team = _arrange([u for _, u in slots], formation)
+	if validate_team(team) != team:		# cannot happen with the rules above; never send the client a bad team
+		log.warning(f"[T] generated team {team} not valid, rebuilt")
+		team = build_team(Counter(u for u in team if u))
+	return team, style, formation
+
+def make_rivals(user_team, player_level, type_id, seed, taken_names=()):
+	"""The RIVAL_COUNT rivals of a regular tournament: same seed -> same rivals. Each one: a made-up name, a country,
+	a level near the player's (shifted by the type's tier), a strength multiplier drawn by draw_difficulty and a team of
+	that strength. user_id: the pid of a bot empire of villages/enemy_static with an avatar no other rival has (the
+	client shows getUserPhoto(user_id), that save's picture; the bot itself does not take part)."""
+	if not rival_catalog():		# no unit sprites/thumbnails found (assets missing): no tournament
+		log.warning("[T] no unit for generated rivals (assets/buildingsprites, buildingthumbs?)")
 		return None
-	return rng.sample(pool, count)
+	rng = random.Random(f"rivals:{seed}")
+	strength = max(team_strength(user_team), 1.0)
+	by_pic = {}
+	for b in load_bots():
+		by_pic.setdefault(b["pic"], []).append(b["pid"])
+	pics = sorted(by_pic)
+	rng.shuffle(pics)
+	carriers = [rng.choice(sorted(by_pic[p])) for p in pics]
+	if len(carriers) < RIVAL_COUNT:		# fewer avatars than rivals: any distinct bot ids
+		carriers += [b["pid"] for b in load_bots() if b["pid"] not in carriers]
+	if len(carriers) < RIVAL_COUNT:
+		return None
+	offset = _tier_offset(type_id)
+	names = {str(n).lower() for n in taken_names}
+	rivals = []
+	for k in range(RIVAL_COUNT):
+		r = random.Random(f"rivals:{seed}:{k}")
+		name = rival_name(r)
+		while name.lower() in names:
+			name = rival_name(r)
+		names.add(name.lower())
+		x = draw_difficulty(type_id, r)
+		team, style, formation = make_rival_team(strength * 2 ** x, r)
+		level = player_level + _round_half_up(offset * RIVAL_LEVEL_STEP_PER_TIER) + r.randint(-RIVAL_LEVEL_JITTER, RIVAL_LEVEL_JITTER)
+		rivals.append({
+			"user_id": carriers[k],
+			"user_name": name,
+			"level": min(RIVAL_MAX_LEVEL, max(MIN_LEVEL_TOURNAMENT, level)),
+			"country": r.choice(RIVAL_COUNTRIES),
+			"team": team,
+			"formation": formation,
+			"abandonned": "0",
+			# server only (not in the client's view): how the rival was made
+			"style": style,
+			"difficulty": round(2 ** x, 3),
+			"strength_ratio": round(team_strength(team) / strength, 3),
+		})
+	return rivals
+
+def rival_profile(viewer_id, uid):
+	"""get_public_player_info.php answer for a generated rival of viewer_id's current tournament, None otherwise.
+	A rival's user_id is a bot empire's pid (its picture), so without this the profile button of the tournament room
+	shows that bot empire. NOT wired in: server.py get_public_player_info_response would return this first."""
+	save = session(str(viewer_id)) if viewer_id else None
+	st = ((save or {}).get("privateState") or {}).get(STATE_KEY)
+	t = st.get("current") if isinstance(st, dict) else None
+	if not isinstance(t, dict):
+		return None
+	p = next((p for p in (t.get("players") or [])[1:] if p.get("user_id") == str(uid) and "style" in p), None)
+	if p is None:
+		return None
+	return {
+		"name": p["user_name"], "level": p["level"], "map_names": [], "honor_points": 0, "country": p["country"],
+		"last_logged_in": t.get("date_created"), "attacks_won": 0, "attacks_lost": 0, "pid": p["user_id"],
+		"teams": {"tournament": list(p["team"])},
+	}
 
 def _weekly_bots(defn):
 	bots = []
@@ -793,13 +1234,9 @@ def _new_tournament(save, st, type_id, defn, private, team, formation, town_id, 
 		pairs = [(uid, b["user_id"]) for b in bots]	# the weekly bots don't play each other
 	else:
 		week = None
-		chosen = pick_bots(level, type_id, rng)
-		if not chosen:
+		bots = make_rivals(team, level, type_id, seed, taken_names=[user["user_name"]])
+		if not bots:
 			raise _Refused("NOK", True)
-		bots = [{
-			"user_id": b["pid"], "user_name": b["name"], "level": b["level"], "country": b["country"],
-			"team": list(b["team"]), "formation": rng.randrange(max(1, _num_formations())), "abandonned": "0",
-		} for b in chosen]
 		seats = [uid] + [b["user_id"] for b in bots]
 		pairs = [(a, v) for a in seats for v in seats if a != v]
 	players = [user] + bots
@@ -834,7 +1271,7 @@ def _new_tournament(save, st, type_id, defn, private, team, formation, town_id, 
 		"result": None,
 	}
 	log.info(f"[T] [{name}] {'created' if private else 'joined'} tournament {tid} (type {type_id} {defn.get('name')}) vs "
-		+ ", ".join(f"{b['user_name']} L{b['level']}" for b in bots))
+		+ ", ".join(f"{b['user_name']} L{b['level']}" + (f" {b['style']} x{b['difficulty']}" if "style" in b else "") for b in bots))
 	return t
 
 def _svc_join(save, st, data, town_id, now, private=False):

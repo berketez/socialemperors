@@ -71,7 +71,7 @@ def strong_team():
 
 
 def weak_team():
-	"One spearman: every bot army is far stronger (20 spearmen are only 1.2x weaker than the weakest bots)."
+	"One spearman."
 	return [WEAK_UNIT] + [0] * 19
 
 
@@ -241,7 +241,9 @@ def test_win_flow_gives_the_config_prize_once(client, player):
 	assert t["tournament_type_id"] == GOLD_TYPE and t["private"] == "0" and t["date_finished"] is None
 	assert len(t["players"]) == 4 and t["players"][0]["team"] == team
 	bot_ids = [p["user_id"] for p in t["players"][1:]]
-	assert len(set(bot_ids)) == 3 and all(b.startswith("bot_") for b in bot_ids)
+	assert len(set(bot_ids)) == 3 and all(b.startswith("bot_") for b in bot_ids)	# generated rivals, bot empires' pictures
+	bot_names = {b["name"] for b in tournament.load_bots()}
+	assert not any(p["user_name"] in bot_names for p in t["players"][1:])
 	assert all(len(p["matches"]) == 3 for p in t["players"])
 	assert not any(m["finished"] for p in t["players"] for m in p["matches"])
 	assert data["tournament"] == info(client, player)["tournament"]	# same tournament on the next call
@@ -273,7 +275,9 @@ def test_win_flow_gives_the_config_prize_once(client, player):
 	assert_save_ok(player)
 
 
-def test_loss_flow_no_prize(client, player):
+def test_loss_flow_no_prize(client, player, monkeypatch):
+	# rivals 8x the user's strength (beyond the drawn range, test only): the server's matches against him are sure losses
+	monkeypatch.setattr(tournament, "draw_difficulty", lambda type_id, rng: 3.0)
 	team = weak_team()
 	set_team(client, player, team, 3)
 	save = sessions.session(player)
@@ -306,8 +310,19 @@ def test_tournament_survives_a_server_restart(client, player):
 	before = info(client, player)["tournament"]
 
 	sessions.load_saved_villages()		# fresh server start: saves read back from disk
-	assert sessions.session(player)["privateState"]["_tournament"]["current"]["id"] == t["tournament_id"]
+	save = sessions.session(player)
+	stored = save["privateState"]["_tournament"]["current"]
+	assert stored["id"] == t["tournament_id"]
 	assert info(client, player)["tournament"] == before
+	# the rivals are the tournament seed's: made again from it, they are the same
+	assert stored["players"][1:] == tournament.make_rivals(team, save["maps"][0]["level"], GOLD_TYPE, stored["seed"],
+		taken_names=[save["playerInfo"]["name"]])
+	# the profile of a rival (for server.py, not wired in yet): the rival, not the bot empire whose picture it shows
+	rival = stored["players"][1]
+	profile = tournament.rival_profile(player, rival["user_id"])
+	assert profile["name"] == rival["user_name"] and profile["pid"] == rival["user_id"]
+	assert profile["teams"]["tournament"] == rival["team"] and profile["country"] == rival["country"]
+	assert tournament.rival_profile(player, player) is None and tournament.rival_profile("nobody", rival["user_id"]) is None
 
 	for p in t["players"][2:]:
 		play(client, player, t, p["user_id"], True, 90)
