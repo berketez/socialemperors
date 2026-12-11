@@ -11,29 +11,41 @@ This project is dedicated to preserving this Flash game so that it's not lost to
 > - **macOS app** (`macos/`): a double-click app (Swift + WebKit + Ruffle 0.8.0 with a bundled Python server). Saves go to `~/Library/Application Support/SocialEmpires`. Build with `macos/build.sh`, install with `macos/install.sh`; details in `macos/README.md` (Turkish).
 > - **Widescreen 1.4.07 client** (`SocialEmpires1.4.07sec_wide.swf`): the game uses the whole window, in the game's own full-screen layout. `tools/widescreen/` shows how it was made: every change is a replaced method body in p-code.
 > - **Gameplay**
->   - The home-map quest chain is back. The princess camp comes first, then the chapters after it. The 1.0.1–1.4.07 clients no longer started any chapter and sold the camps on every load. Chapters 14–29 start without errors but were not all played through.
+>   - The home-map quest chain is back. The princess camp comes first, then the chapters after it. The 1.0.1–1.4.07 clients no longer started any chapter and sold the camps on every load.
+>   - Six hidden Social Point camps are chapters now (1.5.1): Troll Camp I and II, the Double Wall fortress and three Kaspar fortresses. They were in the client but only reachable from its admin panel.
+>   - A camp's reward (the princess, a chest, prisoners) opens when the camp itself is cleared; the troll bands at the map edges no longer block it. The game's own "Enemy Camp: N enemies alive (+M)" counter is back: click it to move the camera to the next enemy.
+>   - Quest camps can hold every troll type (weighted by the player's level). The bands at the map edges follow the level, with the level steps halved and the Troll Archer added; bands are 4–6 trolls.
+>   - Islands: 2 and 3 stars also give the enemies +20 % / +40 % life and attack.
 >   - Smarter units in battle:
->     - Units fight back when they are attacked.
->     - Idle allies nearby come to help.
->     - After a kill, archers pick their next target from where they stand.
->     - A unit with no path to its target tries the nearest enemies instead.
+>     - Units fight back when they are attacked, and idle allies nearby come to help.
+>     - A unit with nothing to do joins a fight of its allies up to 14 tiles away.
+>     - Squad members keep their own fight instead of following the leader's target.
+>     - A melee unit that can't reach a tower breaks the wall in front of it.
+>     - After a kill, archers pick their next target from where they stand; a unit with no path to its target tries the nearest enemies instead.
 >     - A defender that stopped on its way back to its post no longer stays deaf.
->   - Tournaments in the arena against bot empires.
+>   - Damage varies ±20 % per hit (at least ±4).
+>   - Villagers cut the whole forest (and stone or gold piles) near where they were sent.
+>   - Tournaments in the arena: the three rivals are generated for every tournament, seven army styles, difficulty drawn from a bell curve around your own team.
 >   - 60 bot empires for PvP.
+>   - Daily bonus rounds repeat: the first round is the start bonus, later rounds give resources, cash, potions and a different monster on day 5. A missed day starts the round again.
+>   - Nine troll war goals.
 >   - A cheat panel for local single player.
 >   - The game's own "finish now" buttons offer a paid speed-up of 1/4/8/24 hours. It is applied at once, without reloading the game.
 >   - A "skip tutorial" option.
-  - Empire list: delete an empire (its files are moved to `saves/deleted/`, "Geri al" brings it back); two empires can no longer have the same name.
-  - Music and sound effect volume sliders (the game itself only turns them on and off).
+>   - Empire list: delete an empire (its files are moved to `saves/deleted/`, "Geri al" brings it back); two empires can no longer have the same name.
+>   - Music and sound effect volume sliders (the game itself only turns them on and off).
 >   - Timers keep running while the app is closed.
 > - **Fixes**
+>   - Music no longer jumps to full volume when a track loops or the battle music starts.
+>   - Fire T-Rex keeps its normal attack after hitting a building; Necro Scorpion, Medusa, Red Wizard and Amazon Warrior attacks fixed (in-game sweep of 449 special units).
+>   - Camp towers are no longer cut by the player's 10-tower limit; camp cows and sheep are neutral.
 >   - The rotate button works again on buildings whose sprite has only one direction: the building is mirrored.
 >   - Free buys (quest camps, idle trolls) no longer give xp on every load.
 >   - 89 game texts that showed as `[id]-KEY` placeholders now have English text.
 >   - Survival map 2 is restored: it had been overwritten by a copy of map 1 in `d59ae7e9fa` / `8687eded47`.
-  - Reload, empire list and quit send the game's last commands (unit moves too) at once instead of waiting a fixed time that could miss them.
-  - A barracks queue keeps its timing after a unit comes out: the next speed-up is no longer refused (the game used to reload), and no unit is ready for free after a reload.
-  - When a save can't be written (disk full), the game's retry no longer reports it as saved.
+>   - Reload, empire list and quit send the game's last commands (unit moves too) at once instead of waiting a fixed time that could miss them.
+>   - A barracks queue keeps its timing after a unit comes out: the next speed-up is no longer refused (the game used to reload), and no unit is ready for free after a reload.
+>   - When a save can't be written (disk full), the game's retry no longer reports it as saved.
 > - Three commits from KamelK31's PR #48 are included, with his authorship: safe saves, desync fixes, and optional no-regeneration.
 > - Made by Berke Tezgöçen with Claude (AI). Licensed GPL-3.0, like the upstream project.
 
