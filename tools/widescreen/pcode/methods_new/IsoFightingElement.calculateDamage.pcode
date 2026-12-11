@@ -1,0 +1,157 @@
+method
+   name null
+   param null
+   returns QName(PackageNamespace(""),"Array")
+   
+   body
+      maxstack 6
+      localcount 8
+      initscopedepth 12
+      maxscopedepth 13
+      
+      code
+         getlocal0
+         pushscope
+         pushnan
+         jump ofs0016
+         kill 2
+         declocal 4
+         inclocal 3
+         setlocal3
+         coerce_a
+         getlocal3
+         setlocal 5
+         declocal 2
+         kill 4
+ofs0016:
+         setlocal2
+         pushnan
+         setlocal3
+         pushfalse
+         setlocal 4
+         pushnan
+         setlocal 5
+         pushbyte 0
+         setlocal 6
+         pushbyte 0
+         setlocal 7
+         getlex QName(PackageNamespace(""),"Math")
+         callproperty QName(PackageNamespace(""),"random"), 0
+         pushbyte 100
+         multiply
+         getlex QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
+         getproperty QName(PackageNamespace(""),"PERCENT_CRIT")
+         lessthan
+         setlocal 4
+         getlex QName(PackageNamespace(""),"Math")
+         callproperty QName(PackageNamespace(""),"random"), 0
+         pushbyte 2
+         multiply
+         pushbyte 1
+         subtract
+         getlex QName(PackageNamespace(""),"Math")
+         getlex QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
+         getproperty QName(PackageNamespace(""),"VARIANCE_DAMAGE")
+         pushbyte 2
+         divide
+         getlocal1
+         pushdouble 0.2
+         multiply
+         callproperty QName(PackageNamespace(""),"max"), 2
+         multiply
+         convert_d
+         setlocal3
+         getlocal 4
+         iffalse ofs007a
+         getlocal1
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal3
+         jump ofs0069
+         pushnan
+         declocal_i 2
+         declocal_i 3
+         lessequals
+         convert_d
+         dup
+         setlocal 4
+         declocal 5
+         setlocal 4
+ofs0069:
+         callproperty QName(PackageNamespace(""),"abs"), 1
+         add
+         getlex QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
+         getproperty QName(PackageNamespace(""),"CRIT_MULTIPLIER")
+         multiply
+         convert_d
+         setlocal2
+         jump ofs007f
+ofs007a:
+         getlocal1
+         getlocal3
+         add
+         convert_d
+         setlocal2
+ofs007f:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         pushnull
+         ifeq ofs00be
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal2
+         getlocal2
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Magic")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         callproperty QName(PackageNamespace(""),"getShieldFactor"), 2
+         multiply
+         jump ofs00b0
+         setlocal 5
+         getlocal2
+         bitor
+         kill 2
+         greaterequals
+         subtract
+         istypelate
+         getlocal1
+         declocal_i 3
+ofs00b0:
+         subtract
+         callproperty QName(PackageNamespace(""),"round"), 1
+         convert_i
+         setlocal 7
+         getlocal2
+         getlocal 7
+         subtract
+         convert_d
+         setlocal2
+ofs00be:
+         getlocal2
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uiDefense")
+         subtract
+         convert_d
+         setlocal 5
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal 5
+         callproperty QName(PackageNamespace(""),"round"), 1
+         convert_i
+         dup
+         setlocal 6
+         pushbyte 1
+         ifnlt ofs00dd
+         pushbyte 1
+         setlocal 6
+ofs00dd:
+         getlocal 6
+         getlocal 4
+         getlocal 7
+         newarray 3
+         returnvalue
+      end ; code
+   end ; body
+end ; method

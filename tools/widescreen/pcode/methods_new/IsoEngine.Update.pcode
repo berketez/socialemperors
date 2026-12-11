@@ -1,0 +1,574 @@
+method
+   name null
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 14
+      localcount 26
+      initscopedepth 5
+      maxscopedepth 6
+      
+      code
+         getlocal0
+         pushscope
+         pushnull
+         coerce QName(PackageNamespace("core.isoengine"),"IsoElement")
+         setlocal1
+         pushbyte 0
+         setlocal 4
+         getlocal0
+         getproperty QName(PackageNamespace(""),"vUpdatableElements")
+         coerce_a
+         setlocal 5
+         jump Lu_has
+Lu_loop:
+         label
+         getlocal 5
+         getlocal 4
+         nextvalue
+         coerce QName(PackageNamespace("core.isoengine"),"IsoElement")
+         setlocal1
+         getlocal1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uiGameFrame")
+         callpropvoid QName(PackageNamespace(""),"Update"), 1
+Lu_has:
+         hasnext2 5, 4
+         iftrue Lu_loop
+         kill 5
+         kill 4
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uiGameFrame")
+         pushbyte 50
+         modulo
+         pushbyte 0
+         ifne Lc_end
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"bMapInitialized")
+         iffalse Lc_end
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"tutorialMode")
+         iftrue Lc_end
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Gui")
+         getproperty QName(PackageNamespace(""),"countdownTimerOgres")
+         pushnull
+         ifeq Lc_end
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"gameModeCurrent")
+         getlex QName(PackageNamespace("core.constants"),"GameMode")
+         getproperty QName(PackageNamespace(""),"NORMAL")
+         ifeq Lc_normal
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Gui")
+         pushfalse
+         callpropvoid QName(PackageNamespace(""),"setVisibleTimerOgres"), 1
+         jump Lc_end
+Lc_normal:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"addingBuildings")
+         iftrue Lc_end
+         pushnull
+         setlocal 6
+         pushfalse
+         setlocal 7
+         pushnull
+         setlocal 8
+         pushbyte 0
+         setlocal 9
+         pushbyte 0
+         setlocal 10
+         pushbyte 0
+         setlocal 11
+         pushbyte 0
+         setlocal 12
+         pushnull
+         setlocal 15
+         pushbyte 0
+         setlocal 14
+         pushbyte 0
+         setlocal 18
+         pushbyte 0
+         setlocal 19
+         pushbyte 0
+         setlocal 20
+         pushbyte 0
+         setlocal 21
+         pushbyte 0
+         setlocal 22
+         pushfalse
+         setlocal 23
+         pushstring ""
+         setlocal 24
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getproperty QName(PackageNamespace(""),"arEnemyIsoFightingElements")
+         coerce_a
+         setlocal 13
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getproperty QName(PackageNamespace(""),"eTreasureChest")
+         coerce_a
+         setlocal 6
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Gui")
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"mcTrolls")
+         coerce_a
+         setlocal 8
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getproperty QName(PackageNamespace(""),"currentQuest")
+         getlex QName(PackageNamespace("quest"),"CustomQuest")
+         istypelate
+         iftrue Lc_cq
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getproperty QName(PackageNamespace(""),"currentQuest")
+         getlex QName(PackageNamespace("quest"),"CustomQuestNew")
+         istypelate
+         iffalse Lc_cqdone
+Lc_cq:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"currentQuestId")
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"NUM_QUESTS")
+         ifge Lc_cqdone
+         getlex QName(PackageNamespace("core"),"Utils")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"currentQuestId")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"PRINCESS_VILLAGE")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"GOKU_ARCHERS")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"KIDNAPPED_UNITS")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"TREASURE_VILLAGE")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"PRISONERS_VILLAGE")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"REBEL_TROLL")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"PRINCE_ARTHUR")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"KASPAR_2")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"KASPAR_4")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"KASPAR_6")
+         newarray 10
+         callproperty QName(PackageNamespace(""),"inArray"), 2
+         iftrue Lc_cqdone
+         pushtrue
+         setlocal 7
+Lc_cqdone:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"lastServerTimestamp")
+         getlex QName(PackageNamespace(""),"Math")
+         findpropstrict QName(PackageNamespace("flash.utils"),"getTimer")
+         callproperty QName(PackageNamespace("flash.utils"),"getTimer"), 0
+         pushshort 1000
+         divide
+         callproperty QName(PackageNamespace(""),"ceil"), 1
+         add
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"timestampLastTreasure")
+         subtract
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"TIMER_OGRES_VILLAGE")
+         lessthan
+         setlocal 25
+         getlocal 7
+         iftrue Lc_rectdone
+         getlocal 25
+         iftrue Lc_rectdone
+         getlocal 6
+         pushnull
+         ifeq Lc_rectdone
+         getlocal 6
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         pushnull
+         ifeq Lc_rectdone
+         getlocal 6
+         getproperty QName(PackageNamespace(""),"parent")
+         pushnull
+         ifeq Lc_rectdone
+         pushtrue
+         setlocal 23
+         getlocal 8
+         getproperty QName(PackageNamespace(""),"seChest")
+         getlocal 6
+         ifstricteq Lc_cached
+         getlocal 6
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         convert_i
+         setlocal 18
+         getlocal 6
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         convert_i
+         setlocal 19
+         getlocal 18
+         pushbyte 7
+         subtract
+         convert_i
+         setlocal 9
+         getlocal 19
+         pushbyte 7
+         subtract
+         convert_i
+         setlocal 10
+         getlocal 18
+         pushbyte 7
+         add
+         convert_i
+         setlocal 11
+         getlocal 19
+         pushbyte 7
+         add
+         convert_i
+         setlocal 12
+         pushbyte 0
+         setlocal 14
+         jump Lb_test
+Lb_loop:
+         label
+         getlocal 13
+         getlocal 14
+         getproperty MultinameL([PackageNamespace("")])
+         coerce_a
+         setlocal 15
+         getlocal 15
+         getlex QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         istypelate
+         iftrue Lb_next
+         getlocal 15
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         pushnull
+         ifeq Lb_next
+         getlocal 15
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         convert_i
+         setlocal 21
+         getlocal 15
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         convert_i
+         setlocal 22
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal 21
+         getlocal 18
+         subtract
+         callproperty QName(PackageNamespace(""),"abs"), 1
+         pushbyte 30
+         ifgt Lb_next
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal 22
+         getlocal 19
+         subtract
+         callproperty QName(PackageNamespace(""),"abs"), 1
+         pushbyte 30
+         ifgt Lb_next
+         getlocal 21
+         pushbyte 3
+         subtract
+         getlocal 9
+         ifnlt Lb_s1
+         getlocal 21
+         pushbyte 3
+         subtract
+         convert_i
+         setlocal 9
+Lb_s1:
+         getlocal 21
+         pushbyte 3
+         add
+         getlocal 11
+         ifngt Lb_s2
+         getlocal 21
+         pushbyte 3
+         add
+         convert_i
+         setlocal 11
+Lb_s2:
+         getlocal 22
+         pushbyte 3
+         subtract
+         getlocal 10
+         ifnlt Lb_s3
+         getlocal 22
+         pushbyte 3
+         subtract
+         convert_i
+         setlocal 10
+Lb_s3:
+         getlocal 22
+         pushbyte 3
+         add
+         getlocal 12
+         ifngt Lb_next
+         getlocal 22
+         pushbyte 3
+         add
+         convert_i
+         setlocal 12
+Lb_next:
+         inclocal_i 14
+Lb_test:
+         getlocal 14
+         getlocal 13
+         getproperty QName(PackageNamespace(""),"length")
+         iflt Lb_loop
+         getlocal 8
+         getlocal 6
+         setproperty QName(PackageNamespace(""),"seChest")
+         getlocal 8
+         getlocal 9
+         setproperty QName(PackageNamespace(""),"seX0")
+         getlocal 8
+         getlocal 10
+         setproperty QName(PackageNamespace(""),"seY0")
+         getlocal 8
+         getlocal 11
+         setproperty QName(PackageNamespace(""),"seX1")
+         getlocal 8
+         getlocal 12
+         setproperty QName(PackageNamespace(""),"seY1")
+         jump Lc_rectdone
+Lc_cached:
+         getlocal 8
+         getproperty QName(PackageNamespace(""),"seX0")
+         convert_i
+         setlocal 9
+         getlocal 8
+         getproperty QName(PackageNamespace(""),"seY0")
+         convert_i
+         setlocal 10
+         getlocal 8
+         getproperty QName(PackageNamespace(""),"seX1")
+         convert_i
+         setlocal 11
+         getlocal 8
+         getproperty QName(PackageNamespace(""),"seY1")
+         convert_i
+         setlocal 12
+Lc_rectdone:
+         newarray 0
+         coerce_a
+         setlocal 16
+         newarray 0
+         coerce_a
+         setlocal 17
+         pushbyte 0
+         setlocal 14
+         jump Lk_test
+Lk_loop:
+         label
+         getlocal 13
+         getlocal 14
+         getproperty MultinameL([PackageNamespace("")])
+         coerce_a
+         setlocal 15
+         getlocal 15
+         getlex QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         istypelate
+         iffalse Lk_next
+         getlocal 15
+         getproperty QName(PackageNamespace(""),"bDead")
+         iftrue Lk_next
+         getlocal 23
+         iffalse Lk_other
+         getlocal 15
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         pushnull
+         ifeq Lk_origin
+         getlocal 15
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         convert_i
+         setlocal 21
+         getlocal 15
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         convert_i
+         setlocal 22
+         getlocal 21
+         getlocal 9
+         iflt Lk_origin
+         getlocal 21
+         getlocal 11
+         ifgt Lk_origin
+         getlocal 22
+         getlocal 10
+         iflt Lk_origin
+         getlocal 22
+         getlocal 12
+         ifgt Lk_origin
+         jump Lk_camp
+Lk_origin:
+         getlocal 15
+         getproperty QName(PackageNamespace(""),"iOriginTx")
+         convert_i
+         setlocal 21
+         getlocal 15
+         getproperty QName(PackageNamespace(""),"iOriginTy")
+         convert_i
+         setlocal 22
+         getlocal 21
+         getlocal 9
+         iflt Lk_other
+         getlocal 21
+         getlocal 11
+         ifgt Lk_other
+         getlocal 22
+         getlocal 10
+         iflt Lk_other
+         getlocal 22
+         getlocal 12
+         ifgt Lk_other
+Lk_camp:
+         getlocal 16
+         getlocal 15
+         callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+         jump Lk_next
+Lk_other:
+         getlocal 17
+         getlocal 15
+         callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+Lk_next:
+         inclocal_i 14
+Lk_test:
+         getlocal 14
+         getlocal 13
+         getproperty QName(PackageNamespace(""),"length")
+         iflt Lk_loop
+         getlocal 8
+         getlocal 16
+         setproperty QName(PackageNamespace(""),"seCamp")
+         getlocal 8
+         getlocal 17
+         setproperty QName(PackageNamespace(""),"seOther")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Gui")
+         getlocal 25
+         iftrue Lc_show
+         getlocal 7
+         not
+         jump Lc_vis
+Lc_show:
+         pushtrue
+Lc_vis:
+         callpropvoid QName(PackageNamespace(""),"setVisibleTimerOgres"), 1
+         getlocal 23
+         iffalse Lc_nocamp
+         getlocal 16
+         getproperty QName(PackageNamespace(""),"length")
+         convert_i
+         setlocal 20
+         getlocal 20
+         pushbyte 1
+         ifne Lc_plural
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"CONTADOR_ENEMIGOS_VIVOS_SINGULAR")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         jump Lc_txt
+Lc_plural:
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"CONTADOR_ENEMIGOS_VIVOS_PLURAL")
+         getlocal 20
+         newarray 1
+         callproperty QName(PackageNamespace(""),"getLiteral"), 2
+Lc_txt:
+         coerce_s
+         setlocal 24
+         getlocal 17
+         getproperty QName(PackageNamespace(""),"length")
+         pushbyte 0
+         ifngt Lc_settext
+         getlocal 24
+         pushstring " (+"
+         add
+         getlocal 17
+         getproperty QName(PackageNamespace(""),"length")
+         add
+         pushstring ")"
+         add
+         coerce_s
+         setlocal 24
+Lc_settext:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Gui")
+         getproperty QName(PackageNamespace(""),"countdownTimerOgres")
+         getlocal 20
+         getlocal 24
+         callpropvoid QName(PackageNamespace(""),"setTextOgres"), 2
+         getlocal 20
+         pushbyte 0
+         ifgt Lc_end
+         getlocal 6
+         getproperty QName(PackageNamespace(""),"activation")
+         pushbyte 0
+         ifne Lc_end
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         callpropvoid QName(PackageNamespace(""),"allTrollsDefeated"), 0
+         jump Lc_end
+Lc_nocamp:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Gui")
+         getproperty QName(PackageNamespace(""),"countdownTimerOgres")
+         getlocal 17
+         getproperty QName(PackageNamespace(""),"length")
+         convert_i
+         callpropvoid QName(PackageNamespace(""),"setTextOgres"), 1
+Lc_end:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uiGameFrame")
+         pushbyte 70
+         modulo
+         pushbyte 0
+         ifne Lo_end
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"gameModeCurrent")
+         getlex QName(PackageNamespace("core.constants"),"GameMode")
+         getproperty QName(PackageNamespace(""),"NORMAL")
+         ifne Lo_end
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"amOverattacked"), 0
+Lo_end:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uiGameFrame")
+         pushbyte 85
+         modulo
+         pushbyte 0
+         ifne Lb_end
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getlex QName(PackageNamespace("core"),"MapInitializer")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getproperty QName(PackageNamespace(""),"arPlayerUnits")
+         callproperty QName(PackageNamespace(""),"calcularBBox"), 1
+         setproperty QName(PackageNamespace(""),"bboxPlayers")
+Lb_end:
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uiGameFrame")
+         increment
+         setproperty QName(PackageNamespace(""),"uiGameFrame")
+         returnvoid
+      end ; code
+   end ; body
+end ; method

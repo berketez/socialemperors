@@ -1,0 +1,131 @@
+method
+   name null
+   param QName(PackageNamespace(""),"int")
+   param QName(PackageNamespace(""),"int")
+   param QName(PackageNamespace(""),"int")
+   returns QName(PackageNamespace(""),"Array")
+   
+   body
+      maxstack 7
+      localcount 9
+      initscopedepth 5
+      maxscopedepth 6
+      
+      code
+         getlocal0
+         pushscope
+         newarray 0
+         coerce QName(PackageNamespace(""),"Array")
+         setlocal 4
+         getlocal2
+         pushbyte 12
+         subtract
+         convert_i
+         setlocal 5
+         jump Lfe_i_test
+Lfe_i_body:
+         label
+         getlocal3
+         pushbyte 12
+         subtract
+         convert_i
+         setlocal 6
+         jump Lfe_j_test
+Lfe_j_body:
+         label
+         getlocal 5
+         pushbyte 0
+         iflt Lfe_j_next
+         getlocal 6
+         pushbyte 0
+         iflt Lfe_j_next
+         getlocal 5
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         ifge Lfe_j_next
+         getlocal 6
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_HEIGHT")
+         ifge Lfe_j_next
+         getlocal 5
+         getlocal2
+         ifne Lfe_not_center
+         getlocal 6
+         getlocal3
+         ifeq Lfe_j_next
+Lfe_not_center:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal 6
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         multiply
+         getlocal 5
+         add
+         getproperty MultinameL([PrivateNamespace("*","20"),PackageNamespace(""),PackageNamespace("core.isoengine"),PrivateNamespace("*","24"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.isoengine.isounits"),ProtectedNamespace("_-10"),StaticProtectedNs("_-10"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         coerce_a
+         setlocal 7
+         getlocal 7
+         getlex QName(PackageNamespace("core"),"BuildingReference")
+         istypelate
+         iffalse Lfe_j_next
+         getlocal 7
+         getproperty QName(PackageNamespace(""),"mc")
+         pushnull
+         ifeq Lfe_j_next
+         getlocal 7
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"subcat_functional")
+         getlocal1
+         ifne Lfe_j_next
+         getlocal 7
+         getproperty QName(PackageNamespace(""),"tx")
+         getlocal 5
+         ifne Lfe_j_next
+         getlocal 7
+         getproperty QName(PackageNamespace(""),"ty")
+         getlocal 6
+         ifne Lfe_j_next
+         getlocal 7
+         getproperty QName(PackageNamespace(""),"mc")
+         getproperty QName(PackageNamespace(""),"bDead")
+         iftrue Lfe_j_next
+         getlocal 7
+         getproperty QName(PackageNamespace(""),"mc")
+         getlocal0
+         getlocal2
+         getlocal3
+         getlocal 5
+         getlocal 6
+         callproperty QName(PackageNamespace(""),"distanceTilesAprox"), 4
+         setproperty QName(PackageNamespace(""),"sort")
+         getlocal 4
+         getlocal 7
+         getproperty QName(PackageNamespace(""),"mc")
+         callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+Lfe_j_next:
+         inclocal_i 6
+Lfe_j_test:
+         getlocal 6
+         getlocal3
+         pushbyte 12
+         add
+         ifle Lfe_j_body
+         inclocal_i 5
+Lfe_i_test:
+         getlocal 5
+         getlocal2
+         pushbyte 12
+         add
+         ifle Lfe_i_body
+         getlocal 4
+         pushstring "sort"
+         getlex QName(PackageNamespace(""),"Array")
+         getproperty QName(PackageNamespace(""),"NUMERIC")
+         callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"sortOn"), 2
+         getlocal 4
+         returnvalue
+      end ; code
+   end ; body
+end ; method

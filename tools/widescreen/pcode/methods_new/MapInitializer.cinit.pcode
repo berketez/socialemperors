@@ -1,0 +1,209 @@
+method
+   name null
+   returns null
+   
+   body
+      maxstack 26
+      localcount 1
+      initscopedepth 3
+      maxscopedepth 4
+      
+      code
+         getlocal0
+         pushscope
+         findproperty QName(PackageNamespace(""),"NUM_TROLL_CLUSTERS")
+         jump ofs0012
+         strictequals
+         decrement_i
+         pushnull
+         pushwith
+         convert_u
+         instanceof
+         add
+         nextvalue
+         getlocal2
+ofs0012:
+         pushbyte 6
+         setproperty QName(PackageNamespace(""),"NUM_TROLL_CLUSTERS")
+         findproperty QName(PackageNamespace(""),"NUM_TROLL_CLUSTER_MIN")
+         pushbyte 4
+         setproperty QName(PackageNamespace(""),"NUM_TROLL_CLUSTER_MIN")
+         findproperty QName(PackageNamespace(""),"NUM_TROLL_CLUSTER_MAX")
+         pushbyte 6
+         setproperty QName(PackageNamespace(""),"NUM_TROLL_CLUSTER_MAX")
+         findproperty QName(PackageNamespace(""),"NUM_GOLD_CLUSTERS")
+         pushbyte 3
+         setproperty QName(PackageNamespace(""),"NUM_GOLD_CLUSTERS")
+         findproperty QName(PackageNamespace(""),"NUM_GOLD_CLUSTER_MIN")
+         pushbyte 5
+         setproperty QName(PackageNamespace(""),"NUM_GOLD_CLUSTER_MIN")
+         findproperty QName(PackageNamespace(""),"NUM_GOLD_CLUSTER_MAX")
+         pushbyte 7
+         setproperty QName(PackageNamespace(""),"NUM_GOLD_CLUSTER_MAX")
+         findproperty QName(PackageNamespace(""),"NUM_STONE_CLUSTERS")
+         pushbyte 3
+         setproperty QName(PackageNamespace(""),"NUM_STONE_CLUSTERS")
+         findproperty QName(PackageNamespace(""),"NUM_STONE_CLUSTER_MIN")
+         pushbyte 5
+         setproperty QName(PackageNamespace(""),"NUM_STONE_CLUSTER_MIN")
+         findproperty QName(PackageNamespace(""),"NUM_STONE_CLUSTER_MAX")
+         pushbyte 7
+         setproperty QName(PackageNamespace(""),"NUM_STONE_CLUSTER_MAX")
+         findproperty QName(PackageNamespace(""),"NUM_TREE_CLUSTERS")
+         pushbyte 10
+         setproperty QName(PackageNamespace(""),"NUM_TREE_CLUSTERS")
+         findproperty QName(PackageNamespace(""),"NUM_TREE_CLUSTER_MIN")
+         pushbyte 16
+         setproperty QName(PackageNamespace(""),"NUM_TREE_CLUSTER_MIN")
+         findproperty QName(PackageNamespace(""),"NUM_TREE_CLUSTER_MAX")
+         pushbyte 20
+         setproperty QName(PackageNamespace(""),"NUM_TREE_CLUSTER_MAX")
+         findproperty QName(PackageNamespace(""),"NUM_TREE_DISPERSE")
+         pushbyte 100
+         setproperty QName(PackageNamespace(""),"NUM_TREE_DISPERSE")
+         findproperty QName(PackageNamespace(""),"NUM_BOAR")
+         pushbyte 7
+         setproperty QName(PackageNamespace(""),"NUM_BOAR")
+         findproperty QName(PackageNamespace(""),"NUM_SHEEP")
+         pushbyte 7
+         setproperty QName(PackageNamespace(""),"NUM_SHEEP")
+         findproperty QName(PackageNamespace(""),"NUM_COW")
+         pushbyte 7
+         setproperty QName(PackageNamespace(""),"NUM_COW")
+         findproperty QName(PackageNamespace(""),"NUM_HORSE")
+         pushbyte 6
+         setproperty QName(PackageNamespace(""),"NUM_HORSE")
+         findproperty QName(PackageNamespace(""),"LEVEL_SPAWN_HORSE")
+         pushbyte 11
+         setproperty QName(PackageNamespace(""),"LEVEL_SPAWN_HORSE")
+         findproperty QName(PackageNamespace(""),"POSX_TROL_TUTORIAL")
+         pushbyte 40
+         setproperty QName(PackageNamespace(""),"POSX_TROL_TUTORIAL")
+         findproperty QName(PackageNamespace(""),"POSY_TROL_TUTORIAL")
+         pushbyte 40
+         setproperty QName(PackageNamespace(""),"POSY_TROL_TUTORIAL")
+         findproperty QName(PackageNamespace(""),"POSX_TROL_TUTORIAL2")
+         pushbyte 39
+         setproperty QName(PackageNamespace(""),"POSX_TROL_TUTORIAL2")
+         findproperty QName(PackageNamespace(""),"POSY_TROL_TUTORIAL2")
+         pushbyte 40
+         setproperty QName(PackageNamespace(""),"POSY_TROL_TUTORIAL2")
+         findproperty QName(PackageNamespace(""),"POSX_TROL_TUTORIAL3")
+         pushbyte 30
+         setproperty QName(PackageNamespace(""),"POSX_TROL_TUTORIAL3")
+         jump ofs00d4
+         astypelate
+         pushfalse
+         typeof
+         dxnslate
+         subtract
+         modulo
+         getlocal2
+         equals
+         decrement
+ofs00d4:
+         findproperty QName(PackageNamespace(""),"POSY_TROL_TUTORIAL3")
+         pushbyte 33
+         setproperty QName(PackageNamespace(""),"POSY_TROL_TUTORIAL3")
+         findproperty QName(PrivateNamespace("*","18"),"dispatcher")
+         findpropstrict QName(PackageNamespace("flash.events"),"EventDispatcher")
+         constructprop QName(PackageNamespace("flash.events"),"EventDispatcher"), 0
+         setproperty QName(PrivateNamespace("*","18"),"dispatcher")
+         findproperty QName(PackageNamespace(""),"arAssaultStartTiles")
+         pushbyte -2
+         pushbyte -3
+         pushbyte -4
+         pushbyte -6
+         pushbyte -10
+         pushbyte -11
+         pushbyte -15
+         pushbyte -16
+         pushbyte -20
+         pushbyte -22
+         pushbyte -23
+         pushbyte -24
+         newarray 12
+         setproperty QName(PackageNamespace(""),"arAssaultStartTiles")
+         findproperty QName(PackageNamespace(""),"arBorderTiles")
+         pushbyte -1
+         pushbyte -2
+         pushbyte -3
+         pushbyte -4
+         pushbyte -5
+         pushbyte -6
+         pushbyte -10
+         pushbyte -11
+         pushbyte -15
+         pushbyte -16
+         pushbyte -20
+         pushbyte -21
+         pushbyte -22
+         pushbyte -23
+         pushbyte -24
+         pushbyte -25
+         newarray 16
+         setproperty QName(PackageNamespace(""),"arBorderTiles")
+         findproperty QName(PackageNamespace(""),"arInnerTiles")
+         pushbyte 7
+         pushbyte 8
+         pushbyte 9
+         pushbyte 12
+         pushbyte 13
+         pushbyte 14
+         pushbyte 17
+         pushbyte 18
+         pushbyte 19
+         newarray 9
+         setproperty QName(PackageNamespace(""),"arInnerTiles")
+         findproperty QName(PackageNamespace(""),"arAllTiles")
+         pushbyte -1
+         pushbyte -2
+         pushbyte -3
+         pushbyte -4
+         pushbyte -5
+         pushbyte -6
+         pushbyte 7
+         pushbyte 8
+         jump ofs0169
+         lessequals
+         pushscope
+         rshift
+         instanceof
+         popscope
+         pushscope
+         hasnext
+         pop
+         bitxor
+ofs0169:
+         pushbyte 9
+         pushbyte -10
+         pushbyte -11
+         pushbyte 12
+         pushbyte 13
+         pushbyte 14
+         pushbyte -15
+         pushbyte -16
+         pushbyte 17
+         pushbyte 18
+         pushbyte 19
+         pushbyte -20
+         pushbyte -21
+         pushbyte -22
+         pushbyte -23
+         pushbyte -24
+         pushbyte -25
+         newarray 25
+         setproperty QName(PackageNamespace(""),"arAllTiles")
+         findproperty QName(PackageNamespace(""),"arEnemyTile")
+         pushnull
+         setproperty QName(PackageNamespace(""),"arEnemyTile")
+         findproperty QName(PackageNamespace(""),"EVT_LOADED")
+         pushstring "game_loaded"
+         initproperty QName(PackageNamespace(""),"EVT_LOADED")
+         findproperty QName(PrivateNamespace("*","18"),"DRAGON_NEST_INITAL_STEP")
+         pushbyte 9
+         initproperty QName(PrivateNamespace("*","18"),"DRAGON_NEST_INITAL_STEP")
+         returnvoid
+      end ; code
+   end ; body
+end ; method

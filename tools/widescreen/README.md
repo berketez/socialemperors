@@ -16,7 +16,7 @@ Fark dosyaları:
 - `diffs/pcode_methods.diff`: yöntem p-code'u.
 - `diffs/as_decompiled.diff`: decompile edilmiş AS.
 
-## Değişen yöntemler (31 gövde, 13 sınıf; ilk 17'si aşağıdaki tabloda)
+## Değişen yöntemler (56 gövde; ilk 17'si aşağıdaki tabloda, 1.5.1'in 25 gövdesi ayrı bölümde)
 
 | Sınıf.yöntem (gövde) | Ne değişti | Neden |
 |---|---|---|
@@ -37,6 +37,36 @@ Fark dosyaları:
 | GUI.states.StateNormal.setFullScreen (3555) | Oyunun kendi tam ekran yerleşimi, ama idempotent (ayrıntı aşağıda) | Her RESIZE'da çalışabilsin, kaymalar birikmesin. |
 | GUI.states.StateSpy.adjustScreen (3638) | `600` ve `fullScreenHeight` → `stageHeight` | PvP keşif düğmeleri (Attack, Find Next, My Town) sahnenin altına otursun. |
 | popups.MissionPopup.adjustToScreen (3465) | `y = max(825, H-125) - parent.y`. Eskiden normalde H/2, tam ekranda 0 idi. | Tam ekran formülü H < ~830 iken hedef düğmelerini sahnenin üstüne itiyordu. Yeni formül: geniş yerleşimde `max(0, 950-H)`, klasik yerleşimde özgün 300. |
+
+## 1.5.1 gövdeleri (25 gövde: 21 yeni, 4 değişen)
+
+Kaynaklar `~/SocialEmpires/work-1.5/<hat>/deliver/` (depo dışında; her hattın üretici betiği ve test kanıtı orada). Depodaki `pcode/methods_new` dosyaları esastır. Hepsi `methods.txt`'te; derleme `build.sh`, birleştirme/denetim `work-1.5/integrate.py` (aynı yöntemin iki teslimde olması, gövde indeksi uyuşmazlığı ve build_pcode.py'nin ürettiği bir yönteme dokunma durdurulur; derlenen SWF'teki her gövde methods_new ile karşılaştırılır).
+
+| Sınıf.yöntem (gövde) | Ne değişti | Neden |
+|---|---|---|
+| battle.IA.Update (16687) | D1–D5 + D6 (duvarlı kuleye ulaşamayan yakın dövüşçü aradaki duvarı yıkar) + D7 (hedefsiz birim 14 kare içinde dövüşen müttefikinin hedefine katılır, yalnız oyuncu tarafı) | "Yanda savaş dönerken asker kenarda boş duruyor": boş duran birim-saniye 18,4 → 0 |
+| battle.IA.BeingAttacked (16694) | D3 + D3b: menzilindeki hedefi döverken menzil dışı bir bina vurursa hedefini bırakmaz | Kule her atışta birimi ulaşamadığı kuleye çekiyordu |
+| core.isoengine.IsoUnit.updateAttack (1986) | S1: kadro (Squad) üyeleri kendi hedefini kovalar | Hedef yürüyünce bütün kadro FORCE_MOVE ile sürükleniyordu |
+| core.isoengine.IsoFightingElement.calculateDamage (1854) | Sapma max(±4, saldırının ±%20'si), kritik/kalkan/en az 1 aynı | Hasar her vuruşta neredeyse aynıydı |
+| core.isoengine.delegates.FireTRexDelegate.onAttack (13714) | Kuyruk ateşi yalnız hedef IsoUnit ise | Binaya vurunca `IsoUnit(...)` TypeError, isIncinerating hep true, T-Rex normal vuruşu bırakıyordu |
+| core.isoengine.delegates.NecroScorpionDelegate.onAttack (14169) | `IsoUnit(...)` → `IsoFightingElement(...)` | Binaya vuruşta TypeError bütün simülasyonu durduruyordu |
+| core.isoengine.delegates.MedusaDelegate._applyStoneAttack (14018) | Hedef birim değilse çık | Binada TypeError #1034 |
+| core.isoengine.IsoUnit.attackSpecialMerlinRed (2002) | null `onAttackFunction` büyünün onAttack'ını ezmiyor | Her özelde Error #1006, büyü hasarsız |
+| core.isoengine.delegates.AmazonDelegate.tTick (13129) | Kasırga bitince animasyon ATTACKING'e döner | Binaya 5–9 sn hasarsız aralar |
+| core.isoengine.IsoElement.tick (1209) | Tükenen kaynaktaki köylüye yeni seçim döngüsü (kuyruk, otomatik liste, yol sonu ≤ 1 kare, ilk kaynağın 6 kare yakını, en çok 6 deneme); ortak StaticData'nın `elevation`'ına dokunulmuyor | Köylü 2–3 ağaçta duruyordu: bütün o türden ağaçlar "boş kare" sayılıyordu |
+| core.isoengine.IsoEngine.findElementsOf (2807) | 8 komşu taşkın doldurma yerine 12 karelik yarıçap | Kesildikçe bölünen ormanın öbür parçası kaçıyordu |
+| core.isoengine.IsoUnit.updateMove (2025) | Orman içine tıklanınca yanındaki, tıklanana en yakın ağaçtan başlar | Köylü 2 kare öteye gidip boş duruyordu |
+| managers.SoundManager.getBGMChannel (489), loopMusic (491) | Yeni kanala düzey 0 açıkça; döngü MUSIC_VOLUME ile başlar, kısılan eski parça döngüye girmez | Ruffle 0.8.0'da yüklenen kanalın sesi 1 okunuyor: döngüde müzik %20'den 20 kat yükseliyordu |
+| core.isoengine.IsoEngine.Update (2696) | Ödül, kamp alanındaki (sandık ±7 ∪ yakın düşman binaları ±3) düşmanlar ölünce açılır; `!Quest.currentQuest is CustomQuest` düzeltildi; 30+ bölümler hiç CustomQuest sayılmaz; sayaç güncellenir | Kenar grupları prensesi kilitliyordu |
+| GUI.GuiManager.setVisibleTimerOgres (625) | Trol yüzlü sayaç: "Enemy Camp / N enemies alive (+M)", tıklayınca kamera sıradaki düşmana | 1.4.07 sayacı gizlemişti |
+| core.MapInitializer.getEnemyIds (2848), cinit (2824), spawnRemainingIdleTrolls (2834), loadNextQuest (2899) | Kenar: eşikler yarıya + Trol Okçusu 6'dan, gruplar 4–6 (trol oyuncu 8–12). Kamp: bütün türler 10/2/1 ağırlıklı (bayrak `arEnemyTile`) | Kamplar zor, kenar seviyeli |
+| core.MapInitializer.spawnInit (2867), Init (2825) | Görev zinciri gövdelerinin üstüne: kamp havuzu bayrağı, `Quest.currentQuest = null`, 30+ bölümleri kamp olarak sürdürme | |
+| core.MapInitializer.spawnQuestInMap (2900) | 30–35 → TrollCamp01, TrollCamp02, Kaspar8, DoubleWall, Kaspar9, Kaspar7 | Gizli SP kampları bölüm oldu |
+| quest.QuestsInMap.finalizeQuest (4390) | Sonraki bölüm tablodan (insan: 0→30→1, 2→31→3, 4→32→5, 6→33→7, 10→34→11, 12→35→13; trol: (id+1)%30) | |
+| quest.QuestsInMap.spawnSavedQuest (4387) | 20'den geniş yerleşim yalnız üst/alt kenar, x ≤ 100−genişlik; kamp hayvanları nötr; kamp kuleleri 10 kule sınırına takılmaz | Satır taşması, eksik kuleler |
+| core.isoengine.IsoElement.collect (1218) | 30+ bölümde ödül binası bölüm numarasını ezmez | |
+| popups.PopupQuestInfo2.ctor (5795) | Bitiş penceresi biten bölümü zincirden bulur, mevcut metin/görseli kullanır; numara zincirdeki sıra | |
+| quest.QuestBase.difficulty (4331), quest.QuestIslaCivilizacion.difficulty (7462) | 2★ can/saldırı ×1,2, 3★ ×1,4 (kopyalar dahil, can çubuğu dolu) | Berke'nin isteği; boss görevleri kendi ölçeğini kullanır |
 
 ## Hızlandırma kancaları (lider isteği, 22 gövdeye çıktı)
 

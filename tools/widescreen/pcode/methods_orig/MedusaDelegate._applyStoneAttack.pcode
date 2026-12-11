@@ -1,0 +1,175 @@
+method
+   name null
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 6
+      localcount 4
+      initscopedepth 5
+      maxscopedepth 6
+      
+      code
+         getlocal0
+         pushscope
+         pushnull
+         jump ofs0012
+         divide
+         getglobalscope
+         getlocal2
+         convert_o
+         declocal 2
+         setlocal2
+         kill 2
+         pop
+         bitnot
+ofs0012:
+         coerce QName(PackageNamespace("core.isoengine"),"IsoElement")
+         setlocal1
+         getlocal0
+         getproperty QName(PrivateNamespace("*","128"),"_selfUnit")
+         not
+         dup
+         iftrue ofs0027
+         pop
+         getlocal0
+         getproperty QName(PrivateNamespace("*","128"),"_selfUnit")
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         not
+ofs0027:
+         iffalse ofs002c
+         returnvoid
+ofs002c:
+         getlocal0
+         getproperty QName(PrivateNamespace("*","128"),"_selfUnit")
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         coerce QName(PackageNamespace("core.isoengine"),"IsoElement")
+         setlocal1
+         getlex QName(PrivateNamespace("*","128"),"_stonedUnits")
+         getlocal1
+         getproperty MultinameL([PrivateNamespace("*","128"),PackageNamespace(""),PrivateNamespace("*","1343"),PackageNamespace("core.isoengine.delegates"),PackageInternalNs("core.isoengine.delegates"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-7K"),StaticProtectedNs("_-7K"),StaticProtectedNs("_-5f"),StaticProtectedNs("Object")])
+         coerce QName(PackageNamespace("utils"),"TimerProxy")
+         setlocal2
+         getlocal2
+         iffalse ofs0046
+         returnvoid
+ofs0046:
+         newarray 0
+         coerce QName(PackageNamespace(""),"Array")
+         setlocal3
+         getlocal3
+         pushdouble 0.5
+         pushdouble 0.5
+         pushdouble 0.5
+         pushbyte 0
+         dup
+         newarray 5
+         callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 1
+         coerce QName(PackageNamespace(""),"Array")
+         setlocal3
+         getlocal3
+         pushdouble 0.5
+         pushdouble 0.5
+         pushdouble 0.5
+         pushbyte 0
+         dup
+         newarray 5
+         callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 1
+         coerce QName(PackageNamespace(""),"Array")
+         jump ofs0080
+         not
+         greaterequals
+         increment
+         getlocal2
+         inclocal_i 2
+         declocal_i 2
+         declocal_i 2
+         astypelate
+         bitnot
+ofs0080:
+         setlocal3
+         getlocal3
+         pushdouble 0.5
+         pushdouble 0.5
+         pushdouble 0.5
+         pushbyte 0
+         dup
+         newarray 5
+         callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 1
+         coerce QName(PackageNamespace(""),"Array")
+         setlocal3
+         getlocal3
+         pushbyte 0
+         dup
+         dup
+         pushbyte 1
+         pushbyte 0
+         newarray 5
+         callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 1
+         coerce QName(PackageNamespace(""),"Array")
+         setlocal3
+         getlocal1
+         findpropstrict QName(PackageNamespace("flash.filters"),"ColorMatrixFilter")
+         getlocal3
+         constructprop QName(PackageNamespace("flash.filters"),"ColorMatrixFilter"), 1
+         newarray 1
+         setproperty QName(PackageNamespace(""),"filters")
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         getlocal1
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoUnit"), 1
+         pushtrue
+         setproperty QName(PackageNamespace(""),"Incapacitated")
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         getlocal1
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoUnit"), 1
+         callpropvoid QName(PackageNamespace(""),"cancelMovement"), 0
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         getlocal1
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoUnit"), 1
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ANIMATION_IDLE")
+         setproperty QName(PackageNamespace(""),"iAnimation")
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         jump ofs00e7
+         inclocal 2
+         getlocal2
+         declocal 2
+         urshift
+         inclocal_i 2
+         getlocal2
+         inclocal_i 2
+         increment
+         add_i
+ofs00e7:
+         getlocal1
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoUnit"), 1
+         pushtrue
+         setproperty QName(PackageNamespace(""),"animationLocked")
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         getlocal1
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoUnit"), 1
+         callpropvoid QName(PackageNamespace(""),"updateAnimation"), 0
+         findpropstrict QName(PackageNamespace("utils"),"TimerProxy")
+         pushshort 3000
+         pushbyte 1
+         constructprop QName(PackageNamespace("utils"),"TimerProxy"), 2
+         coerce QName(PackageNamespace("utils"),"TimerProxy")
+         setlocal2
+         getlocal2
+         getlocal1
+         setproperty QName(PackageNamespace(""),"userData")
+         getlocal2
+         getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+         getproperty QName(PackageNamespace(""),"TIMER")
+         getlocal0
+         getproperty QName(PrivateNamespace("*","128"),"_endStoneAttackHandler")
+         callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+         getlocal2
+         callpropvoid QName(PackageNamespace(""),"start"), 0
+         getlex QName(PrivateNamespace("*","128"),"_stonedUnits")
+         getlocal1
+         getlocal2
+         setproperty MultinameL([PrivateNamespace("*","128"),PackageNamespace(""),PrivateNamespace("*","1343"),PackageNamespace("core.isoengine.delegates"),PackageInternalNs("core.isoengine.delegates"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-7K"),StaticProtectedNs("_-7K"),StaticProtectedNs("_-5f"),StaticProtectedNs("Object")])
+         returnvoid
+      end ; code
+   end ; body
+end ; method

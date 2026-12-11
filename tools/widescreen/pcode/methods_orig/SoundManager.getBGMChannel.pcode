@@ -1,0 +1,108 @@
+method
+   name null
+   flag NEED_ACTIVATION
+   param QName(PackageNamespace(""),"int")
+   returns QName(PackageNamespace("flash.media"),"SoundChannel")
+   
+   body
+      maxstack 7
+      localcount 3
+      initscopedepth 5
+      maxscopedepth 7
+      trait slot QName(PackageInternalNs("managers"),"bgmId")
+         slotid 1
+         type QName(PackageNamespace(""),"int")
+      end ; trait
+      
+      code
+         getlocal0
+         pushscope
+         newactivation
+         jump ofs0010
+         nextvalue
+         instanceof
+         convert_i
+         swap
+         popscope
+         lessequals
+         hasnext
+         equals
+         convert_i
+ofs0010:
+         dup
+         setlocal2
+         pushscope
+         getscopeobject 1
+         getlocal1
+         setslot 1
+         getlocal0
+         getproperty QName(PrivateNamespace("*","17"),"_bgmChannels")
+         getscopeobject 1
+         getslot 1
+         getproperty MultinameL([PrivateNamespace("*","17"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace("*","272"),PackageNamespace("managers"),PackageInternalNs("managers"),ProtectedNamespace("_-ET"),StaticProtectedNs("_-ET"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace(""),"undefined")
+         ifne ofs0097
+         getlocal0
+         jump ofs0038
+         popscope
+         checkfilter
+         convert_i
+         convert_u
+         swap
+         swap
+         greaterequals
+         negate_i
+         dup
+ofs0038:
+         getproperty QName(PrivateNamespace("*","17"),"_bgmChannels")
+         getscopeobject 1
+         getslot 1
+         findpropstrict QName(PackageNamespace("flash.media"),"Sound")
+         findpropstrict QName(PackageNamespace("flash.net"),"URLRequest")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         jump ofs0056
+         bitnot
+         pushfalse
+         greaterthan
+         subtract_i
+         bitxor
+         subtract
+         dup
+         nextname
+         lessequals
+ofs0056:
+         getproperty QName(PackageNamespace(""),"apfx")
+         getlex QName(PrivateNamespace("*","17"),"MUSIC")
+         getscopeobject 1
+         getslot 1
+         getproperty MultinameL([PrivateNamespace("*","17"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace("*","272"),PackageNamespace("managers"),PackageInternalNs("managers"),ProtectedNamespace("_-ET"),StaticProtectedNs("_-ET"),StaticProtectedNs("Object")])
+         add
+         constructprop QName(PackageNamespace("flash.net"),"URLRequest"), 1
+         constructprop QName(PackageNamespace("flash.media"),"Sound"), 1
+         pushbyte 0
+         dup
+         findpropstrict QName(PackageNamespace("flash.media"),"SoundTransform")
+         pushbyte 0
+         constructprop QName(PackageNamespace("flash.media"),"SoundTransform"), 1
+         callproperty QName(PackageNamespace(""),"play"), 3
+         setproperty MultinameL([PrivateNamespace("*","17"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace("*","272"),PackageNamespace("managers"),PackageInternalNs("managers"),ProtectedNamespace("_-ET"),StaticProtectedNs("_-ET"),StaticProtectedNs("Object")])
+         getlocal0
+         getproperty QName(PrivateNamespace("*","17"),"_bgmChannels")
+         getscopeobject 1
+         getslot 1
+         getproperty MultinameL([PrivateNamespace("*","17"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace("*","272"),PackageNamespace("managers"),PackageInternalNs("managers"),ProtectedNamespace("_-ET"),StaticProtectedNs("_-ET"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("flash.events"),"Event")
+         getproperty QName(PackageNamespace(""),"SOUND_COMPLETE")
+         newfunction 488
+         callpropvoid Multiname("addEventListener",[PrivateNamespace("*","17"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace("*","272"),PackageNamespace("managers"),PackageInternalNs("managers"),ProtectedNamespace("_-ET"),StaticProtectedNs("_-ET"),StaticProtectedNs("Object")]), 2
+ofs0097:
+         getlocal0
+         getproperty QName(PrivateNamespace("*","17"),"_bgmChannels")
+         getscopeobject 1
+         getslot 1
+         getproperty MultinameL([PrivateNamespace("*","17"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace("*","272"),PackageNamespace("managers"),PackageInternalNs("managers"),ProtectedNamespace("_-ET"),StaticProtectedNs("_-ET"),StaticProtectedNs("Object")])
+         returnvalue
+      end ; code
+   end ; body
+end ; method

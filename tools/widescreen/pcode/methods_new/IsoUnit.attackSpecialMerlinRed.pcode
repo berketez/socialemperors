@@ -1,0 +1,136 @@
+method
+   name null
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 9
+      localcount 5
+      initscopedepth 13
+      maxscopedepth 14
+      
+      code
+         getlocal0
+         pushscope
+         pushnull
+         jump ofs0014
+         declocal_i 2
+         setlocal3
+         declocal_i 3
+         equals
+         getlocal3
+         setlocal3
+         declocal_i 3
+         declocal_i 3
+         getlocal3
+ofs0014:
+         coerce QName(PackageNamespace("core"),"MagicParticle")
+         setlocal1
+         pushbyte 0
+         setlocal2
+         pushbyte 0
+         setlocal3
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"attack")
+         pushdouble 1.5
+         multiply
+         convert_i
+         setlocal 4
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         pushnull
+         equals
+         not
+         dup
+         iffalse ofs004e
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         getproperty QName(PackageNamespace(""),"bDead")
+         pushtrue
+         equals
+         jump ofs004d
+         negate
+         convert_s
+         kill 3
+         multiply
+         getlocal0
+         inclocal 2
+         getlocal2
+         not
+         rshift
+ofs004d:
+         not
+ofs004e:
+         dup
+         iffalse ofs005b
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"spell")
+         pushnull
+         equals
+         not
+ofs005b:
+         iffalse ofs00ba
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         convert_i
+         setlocal2
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         jump ofs007e
+         inclocal 2
+         getlocal3
+         not
+         convert_s
+         pushnan
+         convert_o
+         kill 3
+         subtract_i
+         setlocal2
+ofs007e:
+         convert_i
+         setlocal3
+         getlex QName(PackageNamespace("com.socialpoint.debug"),"Tracing")
+         pushstring "CASTING RED MERLIN\'S SPECIAL ATTACK"
+         callpropvoid QName(PackageNamespace(""),"Trace"), 1
+         findpropstrict QName(PackageNamespace("core"),"MagicParticleSpell")
+         getlocal2
+         getlocal3
+         getlocal 4
+         pushbyte 0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"spell")
+         getproperty QName(PackageNamespace(""),"magicAsset")
+         pushbyte 1
+         dup
+         getlex QName(PackageNamespace("core"),"MagicParticleSpell")
+         getproperty QName(PackageNamespace(""),"DEPTH_ABOVE_ALL")
+         constructprop QName(PackageNamespace("core"),"MagicParticleSpell"), 8
+         coerce QName(PackageNamespace("core"),"MagicParticle")
+         setlocal1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"spell")
+         getproperty QName(PackageNamespace(""),"onAttackFunction")
+         pushnull
+         ifeq ofs00c4
+         getlocal1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"spell")
+         getproperty QName(PackageNamespace(""),"onAttackFunction")
+         setproperty QName(PackageNamespace(""),"onAttack")
+         jump ofs00c4
+ofs00ba:
+         getlex QName(PackageNamespace("com.socialpoint.debug"),"Tracing")
+         pushstring "NOT CASTING RED MERLIN\'S SPECIAL ATTACK COZ NO TARGETELEMENT OR DEAD"
+         callpropvoid QName(PackageNamespace(""),"Trace"), 1
+ofs00c4:
+         returnvoid
+      end ; code
+   end ; body
+end ; method

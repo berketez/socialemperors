@@ -1,0 +1,442 @@
+method
+   name null
+   param QName(PackageNamespace(""),"int")
+   param QName(PackageNamespace(""),"int")
+   param QName(PackageNamespace(""),"int")
+   returns null
+   
+   body
+      maxstack 42
+      localcount 10
+      initscopedepth 11
+      maxscopedepth 12
+      
+      code
+         getlocal0
+         pushscope
+         pushnull
+         jump ofs0012
+         lshift
+         kill 5
+         hasnext
+         lessequals
+         pushtrue
+         negate_i
+         setlocal3
+         declocal 3
+         dup
+ofs0012:
+         coerce_s
+         setlocal 4
+         pushbyte 0
+         setlocal 5
+         getlocal0
+         constructsuper 0
+         getlocal0
+         getlocal3
+         initproperty QName(PackageNamespace(""),"tipo")
+         getlocal0
+         getlocal1
+         initproperty QName(PackageNamespace(""),"x")
+         getlocal0
+         getlocal2
+         initproperty QName(PackageNamespace(""),"y")
+         getlex QName(PackageNamespace("core"),"GameStatic")
+         getlex QName(PackageNamespace(""),"btnOk")
+         callpropvoid QName(PackageNamespace(""),"buttonize"), 1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"btnOk")
+         getlex QName(PackageNamespace("flash.events"),"MouseEvent")
+         getproperty QName(PackageNamespace(""),"MOUSE_UP")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"closeWindow")
+         callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+         jump ofs00f4
+ofs0045:
+         label
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"setStartLiterals"), 0
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"currentQuestId")
+         convert_i
+         setlocal 5
+         getlex QName(PackageNamespace(""),"mcCompleted")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"visible")
+         jump ofs0131
+ofs0060:
+         label
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"currentQuestId")
+         convert_i
+         setlocal 7
+         getlocal 7
+         decrement
+         convert_i
+         setlocal 5
+         getlocal 5
+         pushbyte 0
+         ifge Lpq_fin
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"NUM_QUESTS")
+         decrement
+         convert_i
+         setlocal 5
+Lpq_fin:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"currentRace")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"FACTION_HUMAN")
+         ifne Lpq_src
+         getlocal 7
+         pushbyte 0
+         iflt Lpq_src
+         getlocal 7
+         pushbyte 36
+         ifge Lpq_src
+         pushbyte 29
+         pushbyte 30
+         pushbyte 1
+         pushbyte 31
+         pushbyte 3
+         pushbyte 32
+         pushbyte 5
+         pushbyte 33
+         pushbyte 7
+         pushbyte 8
+         pushbyte 9
+         pushbyte 34
+         pushbyte 11
+         pushbyte 35
+         pushbyte 13
+         pushbyte 14
+         pushbyte 15
+         pushbyte 16
+         pushbyte 17
+         pushbyte 18
+         pushbyte 19
+         pushbyte 20
+         pushbyte 21
+         pushbyte 22
+         pushbyte 23
+         pushbyte 24
+         pushbyte 25
+         pushbyte 26
+         pushbyte 27
+         pushbyte 28
+         pushbyte 0
+         pushbyte 2
+         pushbyte 4
+         pushbyte 6
+         pushbyte 10
+         pushbyte 12
+         newarray 36
+         getlocal 7
+         getproperty MultinameL([PackageNamespace("")])
+         convert_i
+         setlocal 5
+Lpq_src:
+         getlocal 5
+         setlocal 8
+         getlocal 5
+         pushbyte 0
+         iflt Lpq_lit
+         getlocal 5
+         pushbyte 36
+         ifge Lpq_lit
+         pushbyte 0
+         pushbyte 1
+         pushbyte 2
+         pushbyte 3
+         pushbyte 4
+         pushbyte 5
+         pushbyte 6
+         pushbyte 7
+         pushbyte 8
+         pushbyte 9
+         pushbyte 10
+         pushbyte 11
+         pushbyte 12
+         pushbyte 13
+         pushbyte 14
+         pushbyte 15
+         pushbyte 16
+         pushbyte 17
+         pushbyte 18
+         pushbyte 19
+         pushbyte 20
+         pushbyte 21
+         pushbyte 22
+         pushbyte 23
+         pushbyte 24
+         pushbyte 25
+         pushbyte 26
+         pushbyte 27
+         pushbyte 28
+         pushbyte 29
+         pushbyte 3
+         pushbyte 4
+         pushbyte 0
+         pushbyte 3
+         pushbyte 0
+         pushbyte 10
+         newarray 36
+         getlocal 5
+         getproperty MultinameL([PackageNamespace("")])
+         convert_i
+         setlocal 8
+Lpq_lit:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlocal 8
+         increment_i
+         setproperty QName(PackageNamespace(""),"currentQuestId")
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"setEndLiterals"), 0
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlocal 7
+         setproperty QName(PackageNamespace(""),"currentQuestId")
+ofs0082:
+         getlex QName(PackageNamespace("utils"),"TextFieldUtil")
+         getlex QName(PackageNamespace(""),"mcCompleted")
+         getproperty Multiname("txtCompleted",[PrivateNamespace("*","1097"),PackageNamespace(""),PackageNamespace("core"),PackageNamespace("flash.events"),PrivateNamespace("*","1096"),PackageNamespace("popups"),PackageInternalNs("popups"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.external"),PackageNamespace("flash.net"),PackageNamespace("flash.text"),PackageNamespace("quest"),ProtectedNamespace("_-48"),StaticProtectedNs("_-48"),StaticProtectedNs("PopupQuestInfo2MC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"AUX_COMPLETADO")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         callpropvoid QName(PackageNamespace(""),"setHTML"), 2
+         getlex QName(PackageNamespace(""),"mcCompleted")
+         pushbyte 0
+         setproperty QName(PackageNamespace(""),"alpha")
+         getlex QName(PackageNamespace(""),"mcCompleted")
+         getlex QName(PackageNamespace(""),"mcCompleted")
+         pushbyte 10
+         jump ofs00b8
+         getlocal2
+         getlocal3
+         inclocal 2
+         istypelate
+         getlocal2
+         getlocal1
+         getlocal2
+         declocal 3
+         kill 4
+ofs00b8:
+         dup
+         setlocal 6
+         setproperty QName(PackageNamespace(""),"scaleY")
+         getlocal 6
+         kill 6
+         setproperty QName(PackageNamespace(""),"scaleX")
+         getlex QName(PackageNamespace("caurina.transitions"),"Tweener")
+         getlex QName(PackageNamespace(""),"mcCompleted")
+         pushstring "time"
+         pushbyte 1
+         pushstring "alpha"
+         pushbyte 1
+         pushstring "scaleX"
+         pushbyte 1
+         pushstring "scaleY"
+         pushbyte 1
+         pushstring "transition"
+         pushstring "easeinback"
+         newobject 5
+         callpropvoid QName(PackageNamespace(""),"addTween"), 2
+         jump ofs0131
+ofs00ef:
+         label
+         jump ofs0131
+ofs00f4:
+         getlocal3
+         setlocal 6
+         getlex QName(PackageNamespace(""),"TYPE_START")
+         getlocal 6
+         ifstrictne ofs0106
+         pushbyte 0
+         jump ofs0121
+ofs0106:
+         getlex QName(PackageNamespace(""),"TYPE_END")
+         getlocal 6
+         ifstrictne ofs0115
+         pushbyte 1
+         jump ofs0121
+ofs0115:
+         jump ofs011f
+         pushbyte 2
+         jump ofs011f
+ofs011f:
+         pushbyte 2
+ofs0121:
+         kill 6
+         lookupswitch ofs00ef, [ofs0045, ofs0060, ofs00ef]
+ofs0131:
+         getlocal 5
+         setlocal 8
+         getlocal 5
+         increment_i
+         setlocal 9
+         getlocal 5
+         pushbyte 0
+         iflt Lpq_num
+         getlocal 5
+         pushbyte 36
+         ifge Lpq_num
+         pushbyte 0
+         pushbyte 1
+         pushbyte 2
+         pushbyte 3
+         pushbyte 4
+         pushbyte 5
+         pushbyte 6
+         pushbyte 7
+         pushbyte 8
+         pushbyte 9
+         pushbyte 10
+         pushbyte 11
+         pushbyte 12
+         pushbyte 13
+         pushbyte 14
+         pushbyte 15
+         pushbyte 16
+         pushbyte 17
+         pushbyte 18
+         pushbyte 19
+         pushbyte 20
+         pushbyte 21
+         pushbyte 22
+         pushbyte 23
+         pushbyte 24
+         pushbyte 25
+         pushbyte 26
+         pushbyte 27
+         pushbyte 28
+         pushbyte 29
+         pushbyte 3
+         pushbyte 4
+         pushbyte 0
+         pushbyte 3
+         pushbyte 0
+         pushbyte 10
+         newarray 36
+         getlocal 5
+         getproperty MultinameL([PackageNamespace("")])
+         convert_i
+         setlocal 8
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"currentRace")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"FACTION_HUMAN")
+         ifne Lpq_num
+         pushbyte 1
+         pushbyte 3
+         pushbyte 4
+         pushbyte 6
+         pushbyte 7
+         pushbyte 9
+         pushbyte 10
+         pushbyte 12
+         pushbyte 13
+         pushbyte 14
+         pushbyte 14
+         pushbyte 16
+         pushbyte 16
+         pushbyte 18
+         pushbyte 19
+         pushbyte 20
+         pushbyte 21
+         pushbyte 22
+         pushbyte 23
+         pushbyte 24
+         pushbyte 25
+         pushbyte 26
+         pushbyte 27
+         pushbyte 28
+         pushbyte 29
+         pushbyte 30
+         pushbyte 31
+         pushbyte 32
+         pushbyte 33
+         pushbyte 34
+         pushbyte 2
+         pushbyte 5
+         pushbyte 8
+         pushbyte 11
+         pushbyte 15
+         pushbyte 17
+         newarray 36
+         getlocal 5
+         getproperty MultinameL([PackageNamespace("")])
+         convert_i
+         setlocal 9
+Lpq_num:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"currentRace")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"FACTION_HUMAN")
+         ifne ofs0152
+         getlex QName(PackageNamespace("core"),"GameStatic")
+         getproperty QName(PackageNamespace(""),"IMAGES_QUESTSINMAP")
+         getlocal 8
+         getproperty MultinameL([PrivateNamespace("*","1097"),PackageNamespace(""),PackageNamespace("core"),PackageNamespace("flash.events"),PrivateNamespace("*","1096"),PackageNamespace("popups"),PackageInternalNs("popups"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.external"),PackageNamespace("flash.net"),PackageNamespace("flash.text"),PackageNamespace("quest"),ProtectedNamespace("_-48"),StaticProtectedNs("_-48"),StaticProtectedNs("PopupQuestInfo2MC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         coerce_s
+         setlocal 4
+         jump ofs015f
+ofs0152:
+         getlex QName(PackageNamespace("core"),"GameStatic")
+         getproperty QName(PackageNamespace(""),"IMAGES_QUESTSINMAP_TROLL")
+         getlocal 8
+         getproperty MultinameL([PrivateNamespace("*","1097"),PackageNamespace(""),PackageNamespace("core"),PackageNamespace("flash.events"),PrivateNamespace("*","1096"),PackageNamespace("popups"),PackageInternalNs("popups"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.external"),PackageNamespace("flash.net"),PackageNamespace("flash.text"),PackageNamespace("quest"),ProtectedNamespace("_-48"),StaticProtectedNs("_-48"),StaticProtectedNs("PopupQuestInfo2MC"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         coerce_s
+         setlocal 4
+ofs015f:
+         getlex QName(PackageNamespace(""),"foto")
+         getlex QName(PackageNamespace("managers"),"ImageManager")
+         getproperty QName(PackageNamespace(""),"instance")
+         jump ofs0176
+         setlocal3
+         getlocal1
+         setlocal 4
+         inclocal 2
+         swap
+         pushscope
+         getlocal1
+         pushfalse
+         multiply_i
+ofs0176:
+         getlocal 4
+         callproperty QName(PackageNamespace(""),"getLocalitzationImage"), 1
+         callproperty QName(PackageNamespace(""),"getRealSizeBitmap"), 0
+         callpropvoid QName(PackageNamespace(""),"addChild"), 1
+         getlex QName(PackageNamespace("utils"),"TextFieldUtil")
+         getlex QName(PackageNamespace(""),"txTitle")
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"POPUP_QUEST_INFO_TITLE")
+         getlocal 9
+         newarray 1
+         callproperty QName(PackageNamespace(""),"getLiteral"), 2
+         pushstring " : "
+         add
+         getlex QName(PackageNamespace("core"),"Language")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"titleId")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         add
+         callpropvoid QName(PackageNamespace(""),"setHTML"), 2
+         getlex QName(PackageNamespace("utils"),"TextFieldUtil")
+         getlex QName(PackageNamespace(""),"txDesc")
+         getlex QName(PackageNamespace("core"),"Language")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"footerId")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         callpropvoid QName(PackageNamespace(""),"setHTML"), 2
+         returnvoid
+      end ; code
+   end ; body
+end ; method

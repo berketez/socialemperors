@@ -1,0 +1,117 @@
+method
+   name null
+   flag HAS_OPTIONAL
+   param QName(PackageNamespace("flash.events"),"TimerEvent")
+   optional Null()
+   returns null
+   
+   body
+      maxstack 2
+      localcount 6
+      initscopedepth 5
+      maxscopedepth 6
+      
+      code
+         getlocal0
+         pushscope
+         pushnull
+         jump ofs0015
+         add_i
+         getlocal3
+         kill 3
+         inclocal 4
+         getlocal 4
+         inclocal_i 2
+         inclocal_i 2
+         nextvalue
+         convert_u
+ofs0015:
+         coerce QName(PackageNamespace(""),"Array")
+         setlocal3
+         pushnull
+         coerce QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
+         setlocal2
+         jump ofs0087
+ofs0020:
+         label
+         getlocal0
+         dup
+         setlocal 4
+         getproperty QName(PrivateNamespace("*","364"),"timePower")
+         decrement_i
+         setlocal 5
+         getlocal 4
+         getlocal 5
+         setproperty QName(PrivateNamespace("*","364"),"timePower")
+         jump ofs0042
+         pushnan
+         getlocal 4
+         swap
+         declocal 2
+         decrement_i
+         setlocal3
+         pushscope
+         kill 3
+         greaterequals
+ofs0042:
+         kill 5
+         kill 4
+         getlocal0
+         getproperty QName(PrivateNamespace("*","364"),"timePower")
+         pushbyte 0
+         ifnle ofs0079
+         getlocal0
+         getproperty QName(PrivateNamespace("*","364"),"_unit")
+         pushfalse
+         jump ofs0067
+         coerce_s
+         increment_i
+         getlocal 4
+         inclocal_i 4
+         inclocal 4
+         inclocal_i 2
+         add
+         declocal_i 3
+         convert_b
+ofs0067:
+         setproperty QName(PackageNamespace(""),"animationLocked")
+         getlocal0
+         getproperty QName(PrivateNamespace("*","364"),"_unit")
+         callpropvoid QName(PackageNamespace(""),"updateAnimation"), 0
+         getlocal0
+         pushfalse
+         initproperty QName(PrivateNamespace("*","364"),"inWhirlwind")
+         jump ofs007e
+ofs0079:
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*","364"),"samuraiWhirlwind"), 0
+ofs007e:
+         jump ofs00b8
+ofs0082:
+         label
+         jump ofs00b8
+ofs0087:
+         getlocal0
+         getproperty QName(PrivateNamespace("*","364"),"_unit")
+         getproperty QName(PackageNamespace(""),"iAnimation")
+         setlocal 4
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ANIMATION_ATTACKING_SPECIAL1")
+         getlocal 4
+         ifstrictne ofs009f
+         pushbyte 0
+         jump ofs00ab
+ofs009f:
+         jump ofs00a9
+         pushbyte 1
+         jump ofs00a9
+ofs00a9:
+         pushbyte 1
+ofs00ab:
+         kill 4
+         lookupswitch ofs0082, [ofs0020, ofs0082]
+ofs00b8:
+         returnvoid
+      end ; code
+   end ; body
+end ; method

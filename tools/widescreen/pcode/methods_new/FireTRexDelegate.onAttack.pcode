@@ -1,0 +1,134 @@
+method
+   name null
+   param QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
+   returns QName(PackageNamespace(""),"Boolean")
+   
+   body
+      maxstack 2
+      localcount 2
+      initscopedepth 5
+      maxscopedepth 6
+      
+      code
+         getlocal0
+         pushscope
+         getlocal0
+         jump ofs0010
+         convert_s
+         strictequals
+         swap
+         modulo
+         typeof
+         pushnan
+         greaterequals
+         pushtrue
+         divide
+ofs0010:
+         getproperty QName(PrivateNamespace("*","87"),"attacker")
+         getproperty QName(PackageNamespace(""),"iAnimation")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ANIMATION_ATTACKING_SPECIAL1")
+         equals
+         dup
+         iffalse ofs0025
+         pop
+         getlocal0
+         getproperty QName(PrivateNamespace("*","87"),"isIncinerating")
+         not
+ofs0025:
+         iffalse ofs0033
+         getlocal0
+         getproperty QName(PrivateNamespace("*","87"),"attacker")
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         getlex QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         istypelate
+         iffalse ofs0033
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*","87"),"startIncinerating"), 0
+         jump ofs0093
+ofs0033:
+         getlocal0
+         getproperty QName(PrivateNamespace("*","87"),"attacker")
+         getproperty QName(PackageNamespace(""),"iAnimation")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ANIMATION_ATTACKING_SPECIAL2")
+         equals
+         dup
+         jump ofs004d
+         pop
+         not
+         modulo
+         pushwith
+         convert_u
+         dup
+         lshift
+         negate_i
+         bitand
+ofs004d:
+         iffalse ofs0057
+         pop
+         getlocal0
+         getproperty QName(PrivateNamespace("*","87"),"unitToEat")
+         not
+ofs0057:
+         iffalse ofs0065
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*","87"),"startEating"), 0
+         jump ofs0093
+ofs0065:
+         getlocal0
+         getproperty QName(PrivateNamespace("*","87"),"attacker")
+         getproperty QName(PackageNamespace(""),"iAnimation")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ANIMATION_ATTACKING_SPECIAL3")
+         equals
+         dup
+         jump ofs007f
+         istypelate
+         popscope
+         pushwith
+         pushwith
+         subtract_i
+         urshift
+         rshift
+         multiply
+         lshift
+ofs007f:
+         iffalse ofs0089
+         pop
+         getlocal0
+         getproperty QName(PrivateNamespace("*","87"),"isTurning")
+         not
+ofs0089:
+         iffalse ofs0093
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*","87"),"startTurning"), 0
+ofs0093:
+         getlocal0
+         getproperty QName(PrivateNamespace("*","87"),"unitToEat")
+         coerce_a
+         convert_b
+         dup
+         iftrue ofs00a5
+         pop
+         getlocal0
+         getproperty QName(PrivateNamespace("*","87"),"isTurning")
+         coerce_a
+         convert_b
+ofs00a5:
+         dup
+         iftrue ofs00b0
+         pop
+         getlocal0
+         getproperty QName(PrivateNamespace("*","87"),"isIncinerating")
+         convert_b
+ofs00b0:
+         iffalse ofs00b6
+         pushfalse
+         returnvalue
+ofs00b6:
+         pushtrue
+         returnvalue
+      end ; code
+   end ; body
+end ; method

@@ -1,0 +1,288 @@
+method
+   name null
+   flag HAS_OPTIONAL
+   param QName(PackageNamespace(""),"int")
+   param QName(PackageNamespace(""),"int")
+   optional Integer(0)
+   optional Integer(0)
+   returns QName(PackageNamespace(""),"Object")
+   
+   body
+      maxstack 10
+      localcount 7
+      initscopedepth 3
+      maxscopedepth 4
+      
+      code
+         getlocal0
+         pushscope
+         pushbyte 0
+         jump ofs0014
+         lshift
+         declocal_i 2
+         add
+         getlocal3
+         declocal 3
+         kill 4
+         decrement
+         negate
+         lessequals
+ofs0014:
+         setlocal3
+         pushbyte 0
+         setlocal 4
+         pushnull
+         coerce QName(PackageNamespace("quest"),"CustomQuestNew")
+         setlocal 6
+         pushbyte 1
+         convert_d
+         setlocal 5
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"LESS_REWARD_QUESTS_CHAPTERS")
+         iffalse ofs005b
+         findpropstrict QName(PackageNamespace(""),"parseFloat")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Items")
+         getproperty QName(PackageNamespace(""),"globals")
+         getproperty Multiname("REWARD_QUESTS_CHAPTERS_MULTIPLIER",[PrivateNamespace("*","285"),PackageNamespace(""),PackageNamespace("core"),PackageNamespace("core.isoengine"),PackageNamespace("core.statics"),PrivateNamespace("*","280"),PackageNamespace("quest"),PackageInternalNs("quest"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.socialpoint.debug"),ProtectedNamespace("_-7B"),StaticProtectedNs("_-7B"),StaticProtectedNs("Object")])
+         callproperty QName(PackageNamespace(""),"parseFloat"), 1
+         convert_d
+         dup
+         setlocal 5
+         pushbyte 0
+         ifnlt ofs004e
+         pushbyte 0
+         convert_d
+         setlocal 5
+ofs004e:
+         getlocal 5
+         pushbyte 2
+         ifngt ofs005b
+         pushbyte 2
+         convert_d
+         setlocal 5
+ofs005b:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"lastServerTimestamp")
+         getlex QName(PackageNamespace(""),"Math")
+         findpropstrict QName(PackageNamespace("flash.utils"),"getTimer")
+         callproperty QName(PackageNamespace("flash.utils"),"getTimer"), 0
+         pushshort 1000
+         divide
+         callproperty QName(PackageNamespace(""),"ceil"), 1
+         add
+         setproperty QName(PackageNamespace(""),"timestampLastTreasure")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"iLevel")
+         pushbyte 5
+         ifnle ofs0094
+         pushshort 250
+         setlocal3
+         pushbyte 50
+         setlocal 4
+         jump ofs011d
+ofs0094:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"iLevel")
+         pushbyte 10
+         ifnle ofs00ad
+         pushshort 350
+         setlocal3
+         pushbyte 60
+         setlocal 4
+         jump ofs011d
+ofs00ad:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"iLevel")
+         pushbyte 15
+         ifnle ofs00c6
+         pushshort 450
+         setlocal3
+         pushbyte 70
+         setlocal 4
+         jump ofs011d
+ofs00c6:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"iLevel")
+         pushbyte 20
+         ifnle ofs00df
+         pushshort 550
+         setlocal3
+         pushbyte 80
+         setlocal 4
+         jump ofs011d
+ofs00df:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"iLevel")
+         pushbyte 25
+         ifnle ofs00f8
+         pushshort 650
+         setlocal3
+         pushbyte 90
+         setlocal 4
+         jump ofs011d
+ofs00f8:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"iLevel")
+         pushbyte 26
+         jump ofs0111
+         istypelate
+         negate
+         declocal 4
+         inclocal_i 4
+         decrement
+         getlocal2
+         kill 4
+         dxnslate
+         modulo
+ofs0111:
+         ifngt ofs011d
+         pushshort 750
+         setlocal3
+         pushbyte 100
+         setlocal 4
+ofs011d:
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal3
+         getlocal 5
+         multiply
+         callproperty QName(PackageNamespace(""),"ceil"), 1
+         convert_i
+         setlocal3
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal 4
+         getlocal 5
+         multiply
+         callproperty QName(PackageNamespace(""),"ceil"), 1
+         convert_i
+         setlocal 4
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"HAS_DISPATCHED_QUEST_END")
+         iftrue ofs015d
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         findpropstrict QName(PackageNamespace("core.isoengine.events"),"ExtraEvent")
+         getlex QName(PackageNamespace("core.isoengine"),"IsoEngine")
+         getproperty QName(PackageNamespace(""),"QUEST_IN_MAP_FINISHED")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"currentQuestId")
+         constructprop QName(PackageNamespace("core.isoengine.events"),"ExtraEvent"), 2
+         callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+ofs015d:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         pushtrue
+         setproperty QName(PackageNamespace(""),"HAS_DISPATCHED_QUEST_END")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getlocal3
+         getlex QName(PackageNamespace("core.statics"),"CostType")
+         getproperty QName(PackageNamespace(""),"GOLD")
+         getlocal 4
+         callpropvoid QName(PackageNamespace(""),"adjustStatByType"), 3
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getlocal1
+         getlex QName(PackageNamespace("core.statics"),"CostType")
+         getproperty QName(PackageNamespace(""),"FOOD")
+         pushbyte 0
+         callpropvoid QName(PackageNamespace(""),"adjustStatByType"), 3
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getlocal2
+         getlex QName(PackageNamespace("core.statics"),"CostType")
+         getproperty QName(PackageNamespace(""),"STONE")
+         pushbyte 0
+         callpropvoid QName(PackageNamespace(""),"adjustStatByType"), 3
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"currentQuestId")
+         pushbyte 1
+         add
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"NUM_QUESTS")
+         modulo
+         setproperty QName(PackageNamespace(""),"currentQuestId")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Commands")
+         pushstring "cmd"
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"CMD_COLLECT_TREASURE")
+         pushstring "args"
+         getlocal3
+         getlocal 4
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"currentQuestId")
+         getlocal1
+         getlocal2
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"townID")
+         newarray 6
+         newobject 2
+         callpropvoid QName(PackageNamespace(""),"addCommand"), 1
+         getlex QName(PackageNamespace("quest"),"Quest")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"olderQuestSpawned")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Gui")
+         getproperty QName(PackageNamespace(""),"countdownTimerOgres")
+         callpropvoid QName(PackageNamespace(""),"setTimerOgres"), 0
+         jump ofs01f9
+         setlocal3
+         inclocal_i 2
+         hasnext
+         declocal 4
+         declocal_i 3
+         inclocal 3
+         inclocal_i 4
+         getglobalscope
+         setlocal 5
+ofs01f9:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         callpropvoid QName(PackageNamespace(""),"openPopupTreasure"), 0
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getproperty QName(PackageNamespace(""),"currentQuest")
+         pushnull
+         equals
+         not
+         dup
+         iffalse ofs0218
+         pop
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getproperty QName(PackageNamespace(""),"currentQuest")
+         getlex QName(PackageNamespace("quest"),"CustomQuestNew")
+         istypelate
+ofs0218:
+         iffalse ofs0230
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getproperty QName(PackageNamespace(""),"currentQuest")
+         getlex QName(PackageNamespace("quest"),"CustomQuestNew")
+         astypelate
+         coerce QName(PackageNamespace("quest"),"CustomQuestNew")
+         dup
+         setlocal 6
+         callpropvoid QName(PackageNamespace(""),"giveRewards"), 0
+ofs0230:
+         pushstring "gold"
+         getlocal3
+         pushstring "xp"
+         getlocal 4
+         newobject 2
+         returnvalue
+      end ; code
+   end ; body
+end ; method

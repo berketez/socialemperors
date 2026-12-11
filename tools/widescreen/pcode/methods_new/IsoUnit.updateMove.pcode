@@ -1,0 +1,1544 @@
+method
+   name null
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 12
+      localcount 34
+      initscopedepth 13
+      maxscopedepth 14
+      
+      code
+         getlocal0
+         pushscope
+         pushbyte 0
+         jump ofs0014
+         coerce_s
+         inclocal_i 13
+         hasnext
+         greaterequals
+         multiply_i
+         declocal 11
+         strictequals
+         bitand
+         inclocal_i 18
+ofs0014:
+         setlocal1
+         pushbyte 0
+         setlocal2
+         pushnull
+         coerce QName(PackageNamespace("core.statics"),"StaticData")
+         setlocal3
+         pushnull
+         coerce QName(PackageNamespace(""),"Object")
+         setlocal 4
+         pushnull
+         coerce QName(PackageNamespace(""),"Object")
+         setlocal 5
+         pushnull
+         coerce QName(PackageNamespace(""),"Array")
+         setlocal 6
+         pushnull
+         coerce QName(PackageNamespace("flash.geom"),"Point")
+         setlocal 7
+         pushbyte 0
+         setlocal 8
+         pushbyte 0
+         setlocal 9
+         pushnull
+         coerce QName(PackageNamespace(""),"Object")
+         setlocal 10
+         pushbyte 0
+         setlocal 11
+         pushnull
+         coerce QName(PackageNamespace("core.isoengine"),"IsoElement")
+         setlocal 12
+         pushnull
+         coerce QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         setlocal 13
+         pushnan
+         setlocal 14
+         pushnan
+         setlocal 15
+         pushnull
+         coerce QName(PackageNamespace("core.isoengine"),"IsoElement")
+         setlocal 16
+         pushnan
+         setlocal 17
+         pushnan
+         setlocal 18
+         pushnan
+         setlocal 19
+         pushnan
+         setlocal 20
+         pushbyte 0
+         setlocal 21
+         pushbyte 0
+         setlocal 22
+         getlex QName(PackageNamespace(""),"delegate")
+         pushnull
+         equals
+         not
+         dup
+         iffalse ofs007e
+         pop
+         getlex QName(PackageNamespace(""),"delegate")
+         getlocal0
+         callproperty QName(Namespace("_-0u"),"onUpdateMove"), 1
+         not
+ofs007e:
+         dup
+         iftrue ofs0088
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"Incapacitated")
+         convert_b
+ofs0088:
+         iffalse ofs008d
+         returnvoid
+ofs008d:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"myMove")
+         pushbyte 0
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         pushbyte 0
+         equals
+         not
+         dup
+         iftrue ofs00ad
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"myMove")
+         pushbyte 1
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         pushbyte 0
+         equals
+         not
+ofs00ad:
+         dup
+         iffalse ofs00ba
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uiSpeed")
+         pushbyte 0
+         greaterthan
+ofs00ba:
+         iffalse ofs0a58
+         getlocal0
+         pushtrue
+         setproperty QName(PackageNamespace(""),"bMoving")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iIsoID")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"iDebugIsoID")
+         ifne ofs00d7
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iIsoID")
+         pop
+ofs00d7:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"myMove")
+         pushbyte 0
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlocal0
+         getproperty QName(PackageNamespace(""),"previousPathX")
+         equals
+         not
+         dup
+         iftrue ofs00fb
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"myMove")
+         pushbyte 1
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlocal0
+         getproperty QName(PackageNamespace(""),"previousPathY")
+         equals
+         not
+ofs00fb:
+         iffalse ofs012d
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"myMove")
+         pushbyte 0
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         setproperty QName(PackageNamespace(""),"previousPathX")
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"myMove")
+         pushbyte 1
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         setproperty QName(PackageNamespace(""),"previousPathY")
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"previousPathX")
+         setproperty QName(PackageNamespace(""),"nextPathX")
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"previousPathY")
+         setproperty QName(PackageNamespace(""),"nextPathY")
+         jump ofs079f
+ofs012d:
+         getlex QName(PackageNamespace(""),"x")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"nextPathX")
+         equals
+         dup
+         iffalse ofs0141
+         pop
+         getlex QName(PackageNamespace(""),"y")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"nextPathY")
+         equals
+ofs0141:
+         dup
+         iftrue ofs014e
+         pop
+         getlocal0
+         callproperty QName(PackageNamespace(""),"checkMapCenterUnit"), 0
+         convert_b
+ofs014e:
+         iffalse ofs079f
+         getlocal0
+         getproperty QName(PackageNamespace(""),"aNodes")
+         getproperty QName(PackageNamespace(""),"length")
+         pushbyte 0
+         ifeq ofs02ee
+         pushstring "x"
+         getlocal0
+         getproperty QName(PackageNamespace(""),"aNodes")
+         pushbyte 0
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("x",[PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         pushstring "y"
+         getlocal0
+         getproperty QName(PackageNamespace(""),"aNodes")
+         pushbyte 0
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("y",[PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         newobject 2
+         coerce QName(PackageNamespace(""),"Object")
+         setlocal 5
+         findpropstrict QName(PackageNamespace(""),"Array")
+         pushbyte 2
+         constructprop QName(PackageNamespace(""),"Array"), 1
+         coerce QName(PackageNamespace(""),"Array")
+         dup
+         setlocal 6
+         pushbyte 0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"myMove")
+         pushbyte 0
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         setproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlocal 6
+         pushbyte 1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"myMove")
+         pushbyte 1
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         setproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("core"),"Utils")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"aNodes")
+         pushbyte 0
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("x",[PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlocal0
+         getproperty QName(PackageNamespace(""),"aNodes")
+         pushbyte 0
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("y",[PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         callproperty QName(PackageNamespace(""),"TileToPixel"), 2
+         coerce QName(PackageNamespace(""),"Object")
+         setlocal 4
+         getlocal0
+         getlocal 4
+         getproperty Multiname("x",[PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlocal 4
+         getproperty Multiname("y",[PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         newarray 2
+         initproperty QName(PackageNamespace(""),"myMove")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"aNodes")
+         pushbyte 0
+         pushbyte 1
+         callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"splice"), 2
+         findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+         findpropstrict QName(PackageNamespace("flash.events"),"Event")
+         getlex QName(PackageNamespace(""),"ENTER_TILE")
+         constructprop QName(PackageNamespace("flash.events"),"Event"), 1
+         callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+         getlex QName(PackageNamespace(""),"delegate")
+         pushnull
+         equals
+         not
+         dup
+         iffalse ofs020b
+         pop
+         getlex QName(PackageNamespace(""),"delegate")
+         getlocal0
+         callproperty QName(Namespace("_-0u"),"onEnterTile"), 1
+         not
+ofs020b:
+         iffalse ofs0210
+         returnvoid
+ofs0210:
+         getlex QName(PackageNamespace("core"),"Utils")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"myMove")
+         pushbyte 0
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlocal0
+         getproperty QName(PackageNamespace(""),"myMove")
+         pushbyte 1
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         callproperty QName(PackageNamespace(""),"PixelToTile"), 2
+         coerce QName(PackageNamespace("flash.geom"),"Point")
+         dup
+         setlocal 7
+         getproperty QName(PackageNamespace(""),"x")
+         convert_i
+         setlocal 8
+         getlocal 7
+         getproperty QName(PackageNamespace(""),"y")
+         convert_i
+         setlocal 9
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal 9
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         multiply
+         getlocal 8
+         add
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         coerce QName(PackageNamespace(""),"Object")
+         dup
+         setlocal 10
+         pushbyte -1
+         equals
+         not
+         dup
+         iffalse ofs0267
+         pop
+         getlocal 10
+         getproperty Multiname("mc",[PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("buildingReference",[PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         pushnull
+         equals
+         not
+ofs0267:
+         iffalse ofs02ea
+         getlocal 10
+         getproperty Multiname("mc",[PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("buildingReference",[PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("building",[PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("subcat_functional",[PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         convert_i
+         setlocal 11
+         getlocal 10
+         getproperty Multiname("mc",[PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         istypelate
+         dup
+         iffalse ofs0293
+         pop
+         getlocal 11
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SUBCATFUNC_BUILDING_FARM")
+         equals
+         not
+ofs0293:
+         dup
+         iffalse ofs02a2
+         pop
+         getlocal 11
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SUBCATFUNC_BUILDING_DOOR")
+         equals
+         not
+ofs02a2:
+         dup
+         iftrue ofs02c0
+         pop
+         getlocal 11
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SUBCATFUNC_BUILDING_DOOR")
+         equals
+         dup
+         iffalse ofs02c0
+         pop
+         getlocal 10
+         getproperty Multiname("mc",[PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("murallaAbierta",[PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         not
+ofs02c0:
+         iffalse ofs02ea
+         getlocal0
+         getproperty QName(PackageNamespace(""),"flying")
+         iftrue ofs02ea
+         getlocal0
+         getproperty QName(PackageNamespace(""),"myMove")
+         pushbyte 0
+         dup
+         setproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlocal0
+         getproperty QName(PackageNamespace(""),"myMove")
+         pushbyte 1
+         pushbyte 0
+         setproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlocal0
+         findpropstrict QName(PackageNamespace(""),"Array")
+         constructprop QName(PackageNamespace(""),"Array"), 0
+         initproperty QName(PackageNamespace(""),"aNodes")
+ofs02ea:
+         jump ofs079f
+ofs02ee:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"aNodes")
+         getproperty QName(PackageNamespace(""),"length")
+         pushbyte 0
+         ifne ofs079f
+         getlocal0
+         getproperty QName(PackageNamespace(""),"myMove")
+         pushbyte 0
+         dup
+         setproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlocal0
+         getproperty QName(PackageNamespace(""),"myMove")
+         pushbyte 1
+         pushbyte 0
+         setproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlocal0
+         pushfalse
+         initproperty QName(PackageNamespace(""),"bMoving")
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         setproperty QName(PackageNamespace(""),"iLastExplicitMoveX")
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         setproperty QName(PackageNamespace(""),"iLastExplicitMoveY")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iaIA")
+         callpropvoid QName(PackageNamespace(""),"DestinyReached"), 0
+         getlex QName(PackageNamespace(""),"delegate")
+         pushnull
+         ifeq ofs033d
+         getlex QName(PackageNamespace(""),"delegate")
+         getlocal0
+         callpropvoid QName(Namespace("_-0u"),"onStopMove"), 1
+ofs033d:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bMovingToDoAction")
+         iffalse ofs0790
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         coerce_a
+         setlocal 24
+         getlocal 24
+         pushnull
+         ifeq Lu_end
+         getlocal 24
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         pushnull
+         ifeq Lu_end
+         getlocal0
+         getlocal 24
+         callproperty QName(PackageNamespace(""),"CanHarvest"), 1
+         iffalse Lu_end
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getlocal0
+         getlocal 24
+         callproperty QName(PackageNamespace(""),"distance"), 2
+         pushbyte 0
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"DISTANCE_INTERACTION")
+         ifle Lu_end
+         getlocal 24
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"subcat_functional")
+         convert_i
+         setlocal 25
+         getlocal 25
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SUBCATFUNC_RESOURCE_TREE")
+         ifeq Lu_scan
+         getlocal 25
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SUBCATFUNC_RESOURCE_STONE")
+         ifeq Lu_scan
+         getlocal 25
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SUBCATFUNC_RESOURCE_GOLD")
+         ifne Lu_end
+Lu_scan:
+         pushnull
+         setlocal 26
+         pushbyte 99
+         setlocal 27
+         pushbyte -1
+         setlocal 28
+         jump Lu_x_test
+Lu_x_body:
+         label
+         pushbyte -1
+         setlocal 29
+         jump Lu_y_test
+Lu_y_body:
+         label
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         getlocal 28
+         add
+         convert_i
+         setlocal 30
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         getlocal 29
+         add
+         convert_i
+         setlocal 31
+         getlocal 30
+         pushbyte 0
+         iflt Lu_y_next
+         getlocal 31
+         pushbyte 0
+         iflt Lu_y_next
+         getlocal 30
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         ifge Lu_y_next
+         getlocal 31
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_HEIGHT")
+         ifge Lu_y_next
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal 31
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         multiply
+         getlocal 30
+         add
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         coerce_a
+         setlocal 32
+         getlocal 32
+         getlex QName(PackageNamespace("core"),"BuildingReference")
+         istypelate
+         iffalse Lu_y_next
+         getlocal 32
+         getproperty QName(PackageNamespace(""),"mc")
+         pushnull
+         ifeq Lu_y_next
+         getlocal 32
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"subcat_functional")
+         getlocal 25
+         ifne Lu_y_next
+         getlocal 32
+         getproperty QName(PackageNamespace(""),"mc")
+         getproperty QName(PackageNamespace(""),"bDead")
+         iftrue Lu_y_next
+         getlocal 32
+         getproperty QName(PackageNamespace(""),"mc")
+         getproperty QName(PackageNamespace(""),"vUnitsContained")
+         getproperty QName(PackageNamespace(""),"length")
+         pushbyte 0
+         ifgt Lu_y_next
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getlocal 30
+         getlocal 31
+         getlocal 24
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         getlocal 24
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         callproperty QName(PackageNamespace(""),"distanceTilesAprox"), 4
+         convert_i
+         dup
+         setlocal 33
+         getlocal 27
+         ifge Lu_y_next
+         getlocal 33
+         setlocal 27
+         getlocal 32
+         getproperty QName(PackageNamespace(""),"mc")
+         setlocal 26
+Lu_y_next:
+         inclocal_i 29
+Lu_y_test:
+         getlocal 29
+         pushbyte 1
+         ifle Lu_y_body
+         inclocal_i 28
+Lu_x_test:
+         getlocal 28
+         pushbyte 1
+         ifle Lu_x_body
+         getlocal 26
+         pushnull
+         ifeq Lu_end
+         getlocal0
+         getlocal 26
+         setproperty QName(PackageNamespace(""),"TargetElement")
+Lu_end:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         pushnull
+         equals
+         not
+         dup
+         iffalse ofs035a
+         pop
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace(""),"CanRepair"), 1
+         convert_b
+ofs035a:
+         dup
+         iffalse ofs0377
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace(""),"distance"), 2
+         pushbyte 0
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"DISTANCE_INTERACTION")
+         lessequals
+ofs0377:
+         iffalse ofs0389
+         getlocal0
+         pushfalse
+         setproperty QName(PackageNamespace(""),"bGoingToRepairing")
+         getlocal0
+         pushtrue
+         setproperty QName(PackageNamespace(""),"bRepairing")
+         jump ofs078b
+ofs0389:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         pushnull
+         equals
+         not
+         dup
+         iffalse ofs039f
+         pop
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         pushtrue
+         callproperty QName(PackageNamespace(""),"CanGetInside"), 2
+         convert_b
+ofs039f:
+         dup
+         iffalse ofs03bc
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace(""),"distance"), 2
+         pushbyte 0
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"DISTANCE_INTERACTION")
+         lessequals
+ofs03bc:
+         iffalse ofs071a
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_STABLE_TRAINING")
+         equals
+         dup
+         iffalse ofs03e5
+         pop
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoBuilding"), 1
+         getproperty QName(PackageNamespace(""),"vUnitsContained")
+         getproperty QName(PackageNamespace(""),"length")
+         pushbyte 1
+         greaterequals
+ofs03e5:
+         dup
+         iffalse ofs047d
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_ARCHER_1")
+         equals
+         dup
+         iftrue ofs040b
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_ARCHER_2")
+         equals
+ofs040b:
+         dup
+         iftrue ofs041e
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_ARCHER_3")
+         equals
+ofs041e:
+         dup
+         iftrue ofs0431
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_ARCHER_4")
+         equals
+ofs0431:
+         dup
+         iftrue ofs0444
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_FOOTMAN_1")
+         equals
+ofs0444:
+         dup
+         iftrue ofs0457
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_FOOTMAN_2")
+         equals
+ofs0457:
+         dup
+         iftrue ofs046a
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_FOOTMAN_3")
+         equals
+ofs046a:
+         dup
+         iftrue ofs047d
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_FOOTMAN_4")
+         equals
+ofs047d:
+         iffalse ofs0705
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         coerce QName(PackageNamespace("core.isoengine"),"IsoElement")
+         setlocal 12
+         jump ofs0501
+ofs048c:
+         label
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_ARCHER1_MOUNTED")
+         convert_i
+         setlocal2
+         jump ofs05c0
+ofs0498:
+         label
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_ARCHER2_MOUNTED")
+         convert_i
+         setlocal2
+         jump ofs05c0
+ofs04a4:
+         label
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_ARCHER3_MOUNTED")
+         convert_i
+         setlocal2
+         jump ofs05c0
+ofs04b0:
+         label
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_ARCHER4_MOUNTED")
+         convert_i
+         setlocal2
+         jump ofs05c0
+ofs04bc:
+         label
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_MOUNTED_1")
+         convert_i
+         setlocal2
+         jump ofs05c0
+ofs04c8:
+         label
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_MOUNTED_2")
+         convert_i
+         setlocal2
+         jump ofs05c0
+ofs04d4:
+         label
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_MOUNTED_3")
+         convert_i
+         setlocal2
+         jump ofs05c0
+ofs04e0:
+         label
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_MOUNTED_4")
+         convert_i
+         setlocal2
+         jump ofs05c0
+         jump ofs04f0
+ofs04f0:
+         pushtrue
+         inclocal 21
+         declocal 15
+         bitnot
+         getlocal 10
+         getlocal2
+         negate
+         nextname
+         lshift
+ofs04fc:
+         label
+         jump ofs05c0
+ofs0501:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         setlocal 23
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_ARCHER_1")
+         getlocal 23
+         ifstrictne ofs051b
+         pushbyte 0
+         jump ofs059e
+ofs051b:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_ARCHER_2")
+         getlocal 23
+         ifstrictne ofs052c
+         pushbyte 1
+         jump ofs059e
+ofs052c:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_ARCHER_3")
+         getlocal 23
+         ifstrictne ofs053d
+         pushbyte 2
+         jump ofs059e
+ofs053d:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_ARCHER_4")
+         getlocal 23
+         ifstrictne ofs054e
+         pushbyte 3
+         jump ofs059e
+ofs054e:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_FOOTMAN_1")
+         getlocal 23
+         ifstrictne ofs055f
+         pushbyte 4
+         jump ofs059e
+ofs055f:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_FOOTMAN_2")
+         getlocal 23
+         ifstrictne ofs0570
+         pushbyte 5
+         jump ofs059e
+ofs0570:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_FOOTMAN_3")
+         getlocal 23
+         ifstrictne ofs0581
+         pushbyte 6
+         jump ofs059e
+ofs0581:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_FOOTMAN_4")
+         getlocal 23
+         ifstrictne ofs0592
+         pushbyte 7
+         jump ofs059e
+ofs0592:
+         jump ofs059c
+         pushbyte 8
+         jump ofs059c
+ofs059c:
+         pushbyte 8
+ofs059e:
+         kill 23
+         lookupswitch ofs04fc, [ofs048c, ofs0498, ofs04a4, ofs04b0, ofs04bc, ofs04c8, ofs04d4, ofs04e0, ofs04fc]
+ofs05c0:
+         getlex QName(PackageNamespace("core.statics"),"StaticDataLibrary")
+         getproperty QName(PackageNamespace(""),"api")
+         getlocal2
+         callproperty QName(PackageNamespace(""),"getItem"), 1
+         coerce QName(PackageNamespace("core.statics"),"StaticData")
+         setlocal3
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoBuilding"), 1
+         getproperty QName(PackageNamespace(""),"vUnitsContained")
+         pushbyte 0
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         coerce QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         setlocal 13
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoBuilding"), 1
+         getlocal 13
+         pushfalse
+         pushtrue
+         pushfalse
+         callpropvoid QName(PackageNamespace(""),"PopUnit"), 4
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         multiply
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         add
+         convert_i
+         setlocal1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Commands")
+         pushstring "cmd"
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"CMD_POP_UNIT")
+         pushstring "args"
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoBuilding"), 1
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoBuilding"), 1
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"townID")
+         getlocal 13
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         newarray 4
+         newobject 2
+         callpropvoid QName(PackageNamespace(""),"addCommand"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Commands")
+         pushstring "cmd"
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"CMD_SELL")
+         pushstring "args"
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iLastPosSentToServerX")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iLastPosSentToServerY")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"townID")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"PARAM_DONT_MODIFY_RESOURCES")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SELL_REASON_STABLES")
+         newarray 6
+         newobject 2
+         callpropvoid QName(PackageNamespace(""),"addCommand"), 1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         convert_d
+         setlocal 14
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         convert_d
+         setlocal 15
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         pushtrue
+         callpropvoid QName(PackageNamespace(""),"removeElementByBuildRef"), 2
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlocal1
+         getlocal3
+         pushtrue
+         pushfalse
+         getlocal0
+         getproperty QName(PackageNamespace(""),"PlayerID")
+         callproperty QName(PackageNamespace(""),"addElement"), 5
+         coerce QName(PackageNamespace("core.isoengine"),"IsoElement")
+         setlocal 16
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         findpropstrict QName(PackageNamespace("core.isoengine.events"),"IsoElementEvent")
+         getlex QName(PackageNamespace("core.isoengine"),"IsoEngine")
+         getproperty QName(PackageNamespace(""),"UNIT_TRAINED")
+         getlocal 16
+         getlocal 12
+         constructprop QName(PackageNamespace("core.isoengine.events"),"IsoElementEvent"), 3
+         callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Commands")
+         pushstring "cmd"
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"CMD_BUY")
+         pushstring "args"
+         getlocal3
+         getproperty QName(PackageNamespace(""),"id")
+         getlocal 14
+         getlocal 15
+         pushbyte 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"townID")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"PARAM_DONT_MODIFY_RESOURCES")
+         pushbyte 1
+         getlocal3
+         getproperty QName(PackageNamespace(""),"type")
+         newarray 8
+         newobject 2
+         callpropvoid QName(PackageNamespace(""),"addCommand"), 1
+         getlex QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         getproperty QName(PackageNamespace(""),"SIG_UNIT_TRAINED")
+         getlocal 12
+         getlex QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         astypelate
+         getlocal 16
+         getlex QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         astypelate
+         callpropvoid QName(PackageNamespace(""),"dispatch"), 2
+         jump ofs0716
+ofs0705:
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoBuilding"), 1
+         getlocal0
+         callproperty QName(PackageNamespace(""),"PushUnit"), 1
+         iftrue ofs0716
+ofs0716:
+         jump ofs078b
+ofs071a:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         pushnull
+         equals
+         not
+         dup
+         iffalse ofs072f
+         pop
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace(""),"CanHarvest"), 1
+         convert_b
+ofs072f:
+         dup
+         iffalse ofs074c
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace(""),"distance"), 2
+         pushbyte 0
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"DISTANCE_INTERACTION")
+         lessequals
+ofs074c:
+         iffalse ofs078b
+         getlocal0
+         pushtrue
+         setproperty QName(PackageNamespace(""),"bHarvesting")
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoBuilding"), 1
+         getlocal0
+         pushfalse
+         pushfalse
+         callpropvoid QName(PackageNamespace(""),"PushUnit"), 3
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoBuilding"), 1
+         getproperty QName(PackageNamespace(""),"activation")
+         pushbyte 0
+         ifnle ofs078b
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoBuilding"), 1
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoBuilding"), 1
+         getproperty QName(PackageNamespace(""),"iOriginalActivation")
+         setproperty QName(PackageNamespace(""),"activation")
+ofs078b:
+         getlocal0
+         pushfalse
+         initproperty QName(PackageNamespace(""),"bMovingToDoAction")
+ofs0790:
+         findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+         findpropstrict QName(PackageNamespace("flash.events"),"Event")
+         getlex QName(PackageNamespace(""),"DESTINATION_REACHED")
+         constructprop QName(PackageNamespace("flash.events"),"Event"), 1
+         callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+ofs079f:
+         getlex QName(PackageNamespace(""),"x")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"nextPathX")
+         equals
+         not
+         dup
+         iftrue ofs07b5
+         pop
+         getlex QName(PackageNamespace(""),"y")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"nextPathY")
+         equals
+         not
+ofs07b5:
+         iffalse ofs0a54
+         pushbyte 1
+         convert_d
+         setlocal 17
+         pushbyte 1
+         convert_d
+         setlocal 18
+         getlex QName(PackageNamespace(""),"x")
+         convert_d
+         setlocal 19
+         getlex QName(PackageNamespace(""),"y")
+         convert_d
+         setlocal 20
+         getlex QName(PackageNamespace(""),"Math")
+         getlex QName(PackageNamespace(""),"y")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"nextPathY")
+         subtract
+         callproperty QName(PackageNamespace(""),"abs"), 1
+         getlex QName(PackageNamespace(""),"Math")
+         getlex QName(PackageNamespace(""),"x")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"nextPathX")
+         subtract
+         callproperty QName(PackageNamespace(""),"abs"), 1
+         ifngt ofs080d
+         getlex QName(PackageNamespace(""),"Math")
+         getlex QName(PackageNamespace(""),"x")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"nextPathX")
+         subtract
+         callproperty QName(PackageNamespace(""),"abs"), 1
+         getlex QName(PackageNamespace(""),"Math")
+         getlex QName(PackageNamespace(""),"y")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"nextPathY")
+         subtract
+         callproperty QName(PackageNamespace(""),"abs"), 1
+         divide
+         convert_d
+         setlocal 17
+         jump ofs082b
+ofs080d:
+         getlex QName(PackageNamespace(""),"Math")
+         getlex QName(PackageNamespace(""),"y")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"nextPathY")
+         subtract
+         callproperty QName(PackageNamespace(""),"abs"), 1
+         getlex QName(PackageNamespace(""),"Math")
+         getlex QName(PackageNamespace(""),"x")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"nextPathX")
+         subtract
+         callproperty QName(PackageNamespace(""),"abs"), 1
+         divide
+         convert_d
+         setlocal 18
+ofs082b:
+         getlex QName(PackageNamespace(""),"Math")
+         getlex QName(PackageNamespace(""),"x")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"nextPathX")
+         subtract
+         callproperty QName(PackageNamespace(""),"abs"), 1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uiSpeed")
+         ifngt ofs086c
+         getlex QName(PackageNamespace(""),"x")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"nextPathX")
+         ifngt ofs085b
+         getlex QName(PackageNamespace(""),"x")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uiSpeed")
+         getlocal 17
+         multiply
+         subtract
+         convert_d
+         setlocal 19
+         jump ofs0868
+ofs085b:
+         getlex QName(PackageNamespace(""),"x")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uiSpeed")
+         getlocal 17
+         multiply
+         add
+         convert_d
+         setlocal 19
+ofs0868:
+         jump ofs0873
+ofs086c:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"nextPathX")
+         convert_d
+         setlocal 19
+ofs0873:
+         getlex QName(PackageNamespace(""),"Math")
+         getlex QName(PackageNamespace(""),"y")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"nextPathY")
+         subtract
+         callproperty QName(PackageNamespace(""),"abs"), 1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uiSpeed")
+         ifngt ofs08b4
+         getlex QName(PackageNamespace(""),"y")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"nextPathY")
+         ifngt ofs08a3
+         getlex QName(PackageNamespace(""),"y")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uiSpeed")
+         getlocal 18
+         multiply
+         subtract
+         convert_d
+         setlocal 20
+         jump ofs08b0
+ofs08a3:
+         getlex QName(PackageNamespace(""),"y")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uiSpeed")
+         getlocal 18
+         multiply
+         add
+         convert_d
+         setlocal 20
+ofs08b0:
+         jump ofs08bb
+ofs08b4:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"nextPathY")
+         convert_d
+         setlocal 20
+ofs08bb:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_SHIP")
+         equals
+         dup
+         iftrue ofs08db
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_EAGLE")
+         equals
+ofs08db:
+         dup
+         iftrue ofs08ee
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_BOAT")
+         equals
+ofs08ee:
+         dup
+         iftrue ofs0901
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_ZEPPELIN")
+         equals
+ofs0901:
+         iffalse ofs0915
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"moveSpecialUnit"), 0
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"centerMapOnUnit"), 0
+         jump ofs0921
+ofs0915:
+         findproperty QName(PackageNamespace(""),"x")
+         getlocal 19
+         initproperty QName(PackageNamespace(""),"x")
+         findproperty QName(PackageNamespace(""),"y")
+         getlocal 20
+         initproperty QName(PackageNamespace(""),"y")
+ofs0921:
+         getlex QName(PackageNamespace("core"),"Utils")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"x")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"y")
+         callproperty QName(PackageNamespace(""),"PixelToTile"), 2
+         coerce QName(PackageNamespace("flash.geom"),"Point")
+         dup
+         setlocal 7
+         getproperty QName(PackageNamespace(""),"x")
+         convert_i
+         setlocal 21
+         getlocal 7
+         getproperty QName(PackageNamespace(""),"y")
+         convert_i
+         setlocal 22
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         pushnull
+         equals
+         not
+         dup
+         iffalse ofs0962
+         pop
+         getlocal 21
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         equals
+         not
+         dup
+         iftrue ofs0962
+         pop
+         getlocal 22
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         equals
+         not
+ofs0962:
+         iffalse ofs0a54
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         multiply
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         add
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         pushbyte -1
+         equals
+         not
+         dup
+         iffalse ofs09a7
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         multiply
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         add
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         pushnull
+         equals
+         not
+ofs09a7:
+         dup
+         iffalse ofs09cc
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         multiply
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         add
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("mc",[PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlocal0
+         equals
+ofs09cc:
+         iffalse ofs09ec
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         multiply
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         add
+         pushbyte -1
+         setproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+ofs09ec:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal 22
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         multiply
+         getlocal 21
+         add
+         getproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         pushbyte -1
+         ifne ofs0a30
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"tileArray")
+         jump ofs0a20
+         setlocal 11
+         inclocal_i 3
+         setlocal 9
+         multiply_i
+         getlocal 17
+         inclocal_i 22
+         kill 20
+         pushwith
+         add_i
+ofs0a20:
+         getlocal 22
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         multiply
+         getlocal 21
+         add
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         setproperty MultinameL([PrivateNamespace("*","4"),PackageNamespace(""),PackageNamespace("core.isoengine"),PackageNamespace("core"),PrivateNamespace("*","9"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("com.greensock"),PackageNamespace("com.socialpoint.debug"),PackageNamespace("core.statics"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.text"),PackageNamespace("flash.utils"),PackageNamespace("quest"),ProtectedNamespace("_-9-"),StaticProtectedNs("_-9-"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+ofs0a30:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getlocal 21
+         setproperty QName(PackageNamespace(""),"tx")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getlocal 22
+         setproperty QName(PackageNamespace(""),"ty")
+         getlex QName(PackageNamespace("core"),"Utils")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         callpropvoid QName(PackageNamespace(""),"assignZIndex"), 1
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"comprovarCambioVisibilidad"), 0
+         findpropstrict QName(PackageNamespace(""),"checkVisible")
+         callpropvoid QName(PackageNamespace(""),"checkVisible"), 0
+ofs0a54:
+         jump ofs0a5d
+ofs0a58:
+         getlocal0
+         pushfalse
+         setproperty QName(PackageNamespace(""),"bMoving")
+ofs0a5d:
+         returnvoid
+      end ; code
+   end ; body
+end ; method

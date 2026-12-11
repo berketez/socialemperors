@@ -1,0 +1,96 @@
+method
+   name null
+   param QName(PackageNamespace(""),"Boolean")
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 2
+      localcount 2
+      initscopedepth 11
+      maxscopedepth 12
+      
+      code
+         getlocal0
+         pushscope
+         getlocal0
+         jump ofs0010
+         increment_i
+         getlocal2
+         pushscope
+         add_i
+         bitand
+         pushnan
+         equals
+         strictequals
+         convert_d
+ofs0010:
+         getproperty QName(PackageNamespace(""),"countdownTimerOgres")
+         getlocal1
+         setproperty QName(PackageNamespace(""),"visible")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"mcTrolls")
+         getproperty QName(PackageNamespace(""),"cara")
+         getlocal1
+         setproperty QName(PackageNamespace(""),"visible")
+         getlocal0
+         jump ofs0031
+         multiply_i
+         lessequals
+         instanceof
+         getlocal3
+         popscope
+         getlocal0
+         pushnan
+         greaterthan
+         nextname
+ofs0031:
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"mcTrolls")
+         getproperty QName(PackageNamespace(""),"buf")
+         jump ofs0048
+         bitnot
+         pushnull
+         popscope
+         add
+         typeof
+         lessequals
+         urshift
+         add_i
+         increment_i
+ofs0048:
+         pushfalse
+         setproperty QName(PackageNamespace(""),"visible")
+         getlocal1
+         iffalse ofs0094
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"currentRace")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"FACTION_HUMAN")
+         ifne ofs0074
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"mcTrolls")
+         getproperty QName(PackageNamespace(""),"cara")
+         pushbyte 1
+         callpropvoid QName(PackageNamespace(""),"gotoAndStop"), 1
+         jump ofs0094
+ofs0074:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"currentRace")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"FACTION_HUMAN")
+         ifne ofs0094
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"mcTrolls")
+         getproperty QName(PackageNamespace(""),"cara")
+         pushbyte 2
+         callpropvoid QName(PackageNamespace(""),"gotoAndStop"), 1
+ofs0094:
+         returnvoid
+      end ; code
+   end ; body
+end ; method

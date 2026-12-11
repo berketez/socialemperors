@@ -1,0 +1,93 @@
+method
+   name null
+   param QName(PackageNamespace(""),"Boolean")
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 4
+      localcount 2
+      initscopedepth 11
+      maxscopedepth 12
+      
+      code
+         getlocal0
+         pushscope
+         getlocal0
+         getproperty QName(PackageNamespace(""),"countdownTimerOgres")
+         pushnull
+         ifeq Lv_end
+         getlocal0
+         getproperty QName(PackageNamespace(""),"countdownTimerOgres")
+         getproperty QName(PackageNamespace(""),"parent")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"mcTrolls")
+         ifstricteq Lv_attached
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"mcTrolls")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"countdownTimerOgres")
+         callpropvoid QName(PackageNamespace(""),"addChild"), 1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"countdownTimerOgres")
+         pushtrue
+         setproperty QName(PackageNamespace(""),"mouseEnabled")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"mcTrolls")
+         pushtrue
+         setproperty QName(PackageNamespace(""),"buttonMode")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"mcTrolls")
+         getlex QName(PackageNamespace("flash.events"),"MouseEvent")
+         getproperty QName(PackageNamespace(""),"CLICK")
+         getlex QName(PackageNamespace("core"),"MapInitializer")
+         getproperty QName(PackageNamespace(""),"loadNextQuest")
+         callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+Lv_attached:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"mcTrolls")
+         getlocal1
+         setproperty QName(PackageNamespace(""),"visible")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"countdownTimerOgres")
+         getlocal1
+         setproperty QName(PackageNamespace(""),"visible")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"mcTrolls")
+         getproperty QName(PackageNamespace(""),"cara")
+         getlocal1
+         setproperty QName(PackageNamespace(""),"visible")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"mcTrolls")
+         getproperty QName(PackageNamespace(""),"buf")
+         pushfalse
+         setproperty QName(PackageNamespace(""),"visible")
+         getlocal1
+         iffalse Lv_end
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"mcTrolls")
+         getproperty QName(PackageNamespace(""),"cara")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"currentRace")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"FACTION_HUMAN")
+         ifne Lv_troll
+         pushbyte 1
+         jump Lv_frame
+Lv_troll:
+         pushbyte 2
+Lv_frame:
+         callpropvoid QName(PackageNamespace(""),"gotoAndStop"), 1
+Lv_end:
+         returnvoid
+      end ; code
+   end ; body
+end ; method

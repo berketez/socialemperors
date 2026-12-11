@@ -1,0 +1,182 @@
+method
+   name null
+   returns QName(PackageNamespace(""),"Array")
+   
+   body
+      maxstack 15
+      localcount 10
+      initscopedepth 3
+      maxscopedepth 4
+      
+      code
+         getlocal0
+         pushscope
+         newarray 0
+         coerce QName(PackageNamespace(""),"Array")
+         setlocal1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"iLevel")
+         convert_i
+         setlocal 7
+         getlex QName(PackageNamespace("core"),"MapInitializer")
+         getproperty QName(PackageNamespace(""),"arEnemyTile")
+         pushnull
+         equals
+         not
+         setlocal 8
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"currentRace")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"FACTION_HUMAN")
+         ifne Le_troll
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_TROLL_1")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_TROLL_2")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_TROLL_3")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_TROLL_6")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_TROLL_ARCHER")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_TROLL_7")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_TROLL_4")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_TROLL_5")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_TROLL_8")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_TROLL_RHINORIDER")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_TROLL_HEALER")
+         newarray 11
+         setlocal2
+         pushbyte 0
+         pushbyte 2
+         pushbyte 4
+         pushbyte 6
+         pushbyte 6
+         pushbyte 8
+         pushbyte 10
+         pushbyte 10
+         pushbyte 13
+         pushbyte 14
+         pushbyte 15
+         newarray 11
+         setlocal3
+         jump Le_go
+Le_troll:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_FOOTMAN_1")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_ARCHER_1")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_MOUNTED_1")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_FOOTMAN_2")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_ARCHER_2")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_MOUNTED_2")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_FOOTMAN_3")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_ARCHER_3")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_MOUNTED_3")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_FOOTMAN_4")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_ARCHER_4")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_MOUNTED_4")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_CLERIC_HEALER")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_CLERIC_MONK")
+         newarray 14
+         setlocal2
+         pushbyte 0
+         pushbyte 0
+         pushbyte 0
+         pushbyte 3
+         pushbyte 3
+         pushbyte 3
+         pushbyte 6
+         pushbyte 6
+         pushbyte 6
+         pushbyte 9
+         pushbyte 9
+         pushbyte 9
+         pushbyte 15
+         pushbyte 15
+         newarray 14
+         setlocal3
+Le_go:
+         pushbyte 0
+         setlocal 4
+         jump Le_itest
+Le_iloop:
+         label
+         getlocal3
+         getlocal 4
+         getproperty MultinameL([PackageNamespace("")])
+         convert_i
+         setlocal 9
+         getlocal 7
+         getlocal 9
+         iflt Le_locked
+         getlocal 8
+         iftrue Le_open
+         pushbyte 1
+         setlocal 5
+         jump Le_w
+Le_open:
+         pushbyte 10
+         setlocal 5
+         jump Le_w
+Le_locked:
+         pushbyte 0
+         setlocal 5
+         getlocal 8
+         iffalse Le_w
+         pushbyte 1
+         setlocal 5
+         getlocal 9
+         getlocal 7
+         subtract
+         pushbyte 6
+         ifgt Le_w
+         pushbyte 2
+         setlocal 5
+Le_w:
+         pushbyte 0
+         setlocal 6
+         jump Le_jtest
+Le_jloop:
+         label
+         getlocal1
+         getlocal2
+         getlocal 4
+         getproperty MultinameL([PackageNamespace("")])
+         callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+         inclocal_i 6
+Le_jtest:
+         getlocal 6
+         getlocal 5
+         iflt Le_jloop
+         inclocal_i 4
+Le_itest:
+         getlocal 4
+         getlocal2
+         getproperty QName(PackageNamespace(""),"length")
+         iflt Le_iloop
+         getlocal1
+         returnvalue
+      end ; code
+   end ; body
+end ; method

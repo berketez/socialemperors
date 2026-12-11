@@ -1,0 +1,206 @@
+method
+   name null
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 3
+      localcount 6
+      initscopedepth 5
+      maxscopedepth 6
+      
+      code
+         getlocal0
+         pushscope
+         pushnull
+         jump ofs0018
+         declocal 4
+         inclocal_i 3
+         setlocal 4
+         kill 2
+         inclocal_i 3
+         declocal_i 2
+         setlocal 4
+         declocal_i 4
+         pushnan
+ofs0018:
+         coerce QName(PackageNamespace("core.isoengine"),"IsoElement")
+         setlocal1
+         pushbyte 0
+         setlocal2
+         pushnull
+         coerce QName(PackageNamespace("quest"),"QuestInterface")
+         setlocal3
+         pushbyte 0
+         setlocal 4
+         getlocal0
+         getproperty QName(PackageNamespace(""),"vUpdatableElements")
+         coerce_a
+         setlocal 5
+         jump ofs0044
+ofs0032:
+         label
+         getlocal 5
+         getlocal 4
+         nextvalue
+         coerce QName(PackageNamespace("core.isoengine"),"IsoElement")
+         setlocal1
+         getlocal1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uiGameFrame")
+         callpropvoid QName(PackageNamespace(""),"Update"), 1
+ofs0044:
+         hasnext2 5, 4
+         iftrue ofs0032
+         kill 5
+         kill 4
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uiGameFrame")
+         pushbyte 50
+         modulo
+         pushbyte 0
+         equals
+         dup
+         iffalse ofs0067
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"bMapInitialized")
+         convert_b
+ofs0067:
+         dup
+         iffalse ofs0077
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getproperty QName(PackageNamespace(""),"eTreasureChest")
+         pushnull
+         equals
+         not
+ofs0077:
+         dup
+         iffalse ofs008a
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getproperty QName(PackageNamespace(""),"eTreasureChest")
+         getproperty QName(PackageNamespace(""),"activation")
+         pushbyte 0
+         equals
+ofs008a:
+         dup
+         iffalse ofs00ab
+         jump ofs009c
+         pushundefined
+         getlocal3
+         equals
+         increment_i
+         increment_i
+         pushtrue
+         setlocal2
+         setlocal3
+         getlocal2
+ofs009c:
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"gameModeCurrent")
+         getlex QName(PackageNamespace("core.constants"),"GameMode")
+         getproperty QName(PackageNamespace(""),"NORMAL")
+         equals
+ofs00ab:
+         iffalse ofs00f8
+         getlocal0
+         callproperty QName(PackageNamespace(""),"countTrolls"), 0
+         convert_i
+         setlocal2
+         getlocal2
+         pushbyte 0
+         ifnle ofs00f8
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Gui")
+         getproperty QName(PackageNamespace(""),"countdownTimerOgres")
+         pushbyte 0
+         callpropvoid QName(PackageNamespace(""),"setTextOgres"), 1
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getproperty QName(PackageNamespace(""),"currentQuest")
+         coerce QName(PackageNamespace("quest"),"QuestInterface")
+         setlocal3
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getproperty QName(PackageNamespace(""),"currentQuest")
+         pushnull
+         equals
+         dup
+         iftrue ofs00eb
+         pop
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getproperty QName(PackageNamespace(""),"currentQuest")
+         not
+         getlex QName(PackageNamespace("quest"),"CustomQuest")
+         istypelate
+ofs00eb:
+         iffalse ofs00f8
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         callpropvoid QName(PackageNamespace(""),"allTrollsDefeated"), 0
+ofs00f8:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uiGameFrame")
+         pushbyte 70
+         modulo
+         pushbyte 0
+         equals
+         dup
+         iffalse ofs0127
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"gameModeCurrent")
+         getlex QName(PackageNamespace("core.constants"),"GameMode")
+         getproperty QName(PackageNamespace(""),"NORMAL")
+         jump ofs0126
+         setlocal3
+         inclocal 4
+         inclocal_i 3
+         kill 2
+         pushnan
+         getlocal3
+         convert_b
+         inclocal_i 2
+         decrement_i
+ofs0126:
+         equals
+ofs0127:
+         iffalse ofs0131
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"amOverattacked"), 0
+ofs0131:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uiGameFrame")
+         pushbyte 85
+         modulo
+         pushbyte 0
+         ifne ofs0153
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getlex QName(PackageNamespace("core"),"MapInitializer")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getproperty QName(PackageNamespace(""),"arPlayerUnits")
+         callproperty QName(PackageNamespace(""),"calcularBBox"), 1
+         setproperty QName(PackageNamespace(""),"bboxPlayers")
+ofs0153:
+         getlocal0
+         dup
+         setlocal 4
+         getproperty QName(PackageNamespace(""),"uiGameFrame")
+         increment
+         setlocal 5
+         getlocal 4
+         getlocal 5
+         setproperty QName(PackageNamespace(""),"uiGameFrame")
+         kill 5
+         kill 4
+         returnvoid
+      end ; code
+   end ; body
+end ; method

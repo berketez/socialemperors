@@ -1,0 +1,159 @@
+method
+   name null
+   param QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
+   returns QName(PackageNamespace(""),"Boolean")
+   
+   body
+      maxstack 4
+      localcount 5
+      initscopedepth 6
+      maxscopedepth 7
+      
+      code
+         getlocal0
+         pushscope
+         getlocal0
+         jump ofs0012
+         pushnan
+         inclocal_i 2
+         declocal_i 3
+         getlocal2
+         convert_i
+         coerce_s
+         subtract
+         lessthan
+         getlocal1
+ofs0012:
+         getproperty QName(PrivateNamespace("*","418"),"spinning")
+         iffalse ofs001b
+         pushfalse
+         returnvalue
+ofs001b:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getlocal1
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         getlocal1
+         callproperty QName(PackageNamespace(""),"distance"), 2
+         coerce QName(PackageNamespace(""),"Array")
+         setlocal2
+         getlocal2
+         pushbyte 0
+         getproperty MultinameL([PrivateNamespace("*","418"),PackageNamespace(""),PrivateNamespace("*","1914"),PackageNamespace("core.isoengine.delegates"),PackageInternalNs("core.isoengine.delegates"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_-Ji"),StaticProtectedNs("_-Ji"),StaticProtectedNs("_-3D"),StaticProtectedNs("_-5f"),StaticProtectedNs("Object")])
+         pushbyte 2
+         ifnle ofs0114
+         getlocal0
+         getproperty QName(PrivateNamespace("*","418"),"attackCounter")
+         pushbyte 3
+         ifne ofs0062
+         findpropstrict QName(PackageNamespace(""),"setForcedAnimation")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ANIMATION_ATTACKING_SPECIAL1")
+         callpropvoid QName(PackageNamespace(""),"setForcedAnimation"), 1
+         findpropstrict QName(PackageNamespace(""),"checkForFrameToDoAction")
+         pushbyte 10
+         newarray 1
+         getlocal0
+         getproperty QName(PrivateNamespace("*","418"),"poisonEnemies")
+         callpropvoid QName(PackageNamespace(""),"checkForFrameToDoAction"), 2
+         findpropstrict QName(PackageNamespace(""),"checkForFinalFrameToStopForcedAnimation")
+         pushtrue
+         callpropvoid QName(PackageNamespace(""),"checkForFinalFrameToStopForcedAnimation"), 1
+         jump ofs00f1
+ofs0062:
+         getlocal0
+         getproperty QName(PrivateNamespace("*","418"),"attackCounter")
+         pushbyte 6
+         ifne ofs00c8
+         getlocal0
+         jump ofs007e
+         inclocal 3
+         bitnot
+         checkfilter
+         bitxor
+         inclocal 2
+         declocal_i 2
+         add
+         newactivation
+         inclocal_i 2
+ofs007e:
+         pushbyte 0
+         initproperty QName(PrivateNamespace("*","418"),"numOfSpins")
+         getlocal0
+         pushtrue
+         initproperty QName(PrivateNamespace("*","418"),"spinning")
+         findpropstrict QName(PackageNamespace(""),"setForcedAnimation")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ANIMATION_ATTACKING_SPECIAL2")
+         callpropvoid QName(PackageNamespace(""),"setForcedAnimation"), 1
+         getlocal0
+         findpropstrict QName(PackageNamespace("flash.utils"),"Timer")
+         pushshort 1000
+         constructprop QName(PackageNamespace("flash.utils"),"Timer"), 1
+         initproperty QName(PrivateNamespace("*","418"),"spinTimer")
+         getlocal0
+         getproperty QName(PrivateNamespace("*","418"),"spinTimer")
+         getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+         getproperty QName(PackageNamespace(""),"TIMER")
+         getlocal0
+         getproperty QName(ProtectedNamespace("_-Ji"),"checkSpins")
+         callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+         getlocal0
+         getproperty QName(PrivateNamespace("*","418"),"spinTimer")
+         callpropvoid QName(PackageNamespace(""),"start"), 0
+         findpropstrict QName(PackageNamespace(""),"checkForFrameToDoAction")
+         pushbyte 15
+         newarray 1
+         getlocal0
+         getproperty QName(PrivateNamespace("*","418"),"spinAttack")
+         pushtrue
+         callpropvoid QName(PackageNamespace(""),"checkForFrameToDoAction"), 3
+         jump ofs00f1
+ofs00c8:
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
+         jump ofs00db
+         declocal_i 3
+         inclocal_i 2
+         inclocal 2
+         getlocal2
+         inclocal 2
+         setlocal3
+         pushnan
+         getlocal2
+         negate_i
+ofs00db:
+         getlocal0
+         getproperty QName(PrivateNamespace("*","418"),"unit")
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoFightingElement"), 1
+         getlocal0
+         getproperty QName(PrivateNamespace("*","418"),"unit")
+         getproperty QName(PackageNamespace(""),"uiAttack")
+         getlocal0
+         getproperty QName(PrivateNamespace("*","418"),"unit")
+         callpropvoid QName(PackageNamespace(""),"recibirAtaque"), 2
+ofs00f1:
+         getlocal0
+         dup
+         setlocal3
+         getproperty QName(PrivateNamespace("*","418"),"attackCounter")
+         increment_i
+         setlocal 4
+         getlocal3
+         getlocal 4
+         setproperty QName(PrivateNamespace("*","418"),"attackCounter")
+         kill 4
+         kill 3
+         getlocal0
+         getproperty QName(PrivateNamespace("*","418"),"attackCounter")
+         pushbyte 6
+         ifngt ofs0114
+         getlocal0
+         pushbyte 0
+         initproperty QName(PrivateNamespace("*","418"),"attackCounter")
+ofs0114:
+         pushfalse
+         returnvalue
+      end ; code
+   end ; body
+end ; method

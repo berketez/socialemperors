@@ -1,0 +1,123 @@
+method
+   name null
+   param QName(PackageNamespace(""),"int")
+   param QName(PackageNamespace(""),"int")
+   param QName(PackageNamespace(""),"int")
+   returns QName(PackageNamespace(""),"Array")
+   
+   body
+      maxstack 6
+      localcount 9
+      initscopedepth 5
+      maxscopedepth 6
+      
+      code
+         getlocal0
+         pushscope
+         pushnull
+         jump ofs0015
+         multiply_i
+         nextvalue
+         increment_i
+         getlocal0
+         inclocal_i 5
+         getlocal 5
+         kill 5
+         setlocal 7
+         getlocal 4
+ofs0015:
+         coerce QName(PackageNamespace("core"),"BuildingReference")
+         setlocal 6
+         newarray 0
+         coerce QName(PackageNamespace(""),"Array")
+         setlocal 4
+         findpropstrict QName(PackageNamespace("flash.utils"),"Dictionary")
+         constructprop QName(PackageNamespace("flash.utils"),"Dictionary"), 0
+         coerce QName(PackageNamespace("flash.utils"),"Dictionary")
+         setlocal 5
+         getlocal0
+         getlocal 5
+         getlocal1
+         getlocal2
+         getlocal3
+         callpropvoid QName(PrivateNamespace("*","20"),"findRecursiveElementsOf"), 4
+         pushbyte 0
+         setlocal 7
+         getlocal 5
+         coerce_a
+         setlocal 8
+         jump ofs00a5
+ofs0040:
+         label
+         jump ofs0054
+         declocal_i 3
+         getlocal 5
+         declocal_i 2
+         not
+         declocal 4
+         pushnan
+         declocal 3
+         divide
+         declocal 2
+ofs0054:
+         getlocal 8
+         getlocal 7
+         nextvalue
+         coerce QName(PackageNamespace("core"),"BuildingReference")
+         dup
+         setlocal 6
+         getproperty QName(PackageNamespace(""),"tx")
+         getlocal2
+         equals
+         not
+         dup
+         iftrue ofs0081
+         pop
+         getlocal 6
+         getproperty QName(PackageNamespace(""),"ty")
+         jump ofs007e
+         setlocal2
+         coerce_s
+         declocal_i 6
+         pop
+         multiply_i
+         hasnext
+         inclocal 6
+         inclocal_i 6
+         inclocal 7
+ofs007e:
+         getlocal3
+         equals
+         not
+ofs0081:
+         iffalse ofs00a5
+         getlocal 6
+         getproperty QName(PackageNamespace(""),"mc")
+         getlocal0
+         getlocal2
+         getlocal3
+         getlocal 6
+         getproperty QName(PackageNamespace(""),"tx")
+         getlocal 6
+         getproperty QName(PackageNamespace(""),"ty")
+         callproperty QName(PackageNamespace(""),"distanceTilesAprox"), 4
+         setproperty QName(PackageNamespace(""),"sort")
+         getlocal 4
+         getlocal 6
+         getproperty QName(PackageNamespace(""),"mc")
+         callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+ofs00a5:
+         hasnext2 8, 7
+         iftrue ofs0040
+         kill 8
+         kill 7
+         getlocal 4
+         pushstring "sort"
+         getlex QName(PackageNamespace(""),"Array")
+         getproperty QName(PackageNamespace(""),"NUMERIC")
+         callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"sortOn"), 2
+         getlocal 4
+         returnvalue
+      end ; code
+   end ; body
+end ; method

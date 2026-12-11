@@ -87,6 +87,59 @@ ofs008c:
          getlex QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
          astypelate
          setlocal 9
+         pushfalse
+         setlocal 10
+         getlocal 9
+         pushnull
+         ifeq d3b0
+         getlocal 9
+         getproperty QName(PackageNamespace(""),"bDead")
+         iftrue d3b0
+         getlocal 9
+         getlocal1
+         ifstricteq d3b0
+         getlocal1
+         getlex QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         istypelate
+         iftrue d3b0
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getlocal 9
+         callproperty QName(PackageNamespace(""),"distance"), 2
+         pushbyte 0
+         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageInternalNs("battle"),PackageNamespace("core"),PackageNamespace("core.isoengine"),PackageNamespace("core.statics"),PrivateNamespace("battle:IA"),ProtectedNamespace("battle:IA"),StaticProtectedNs("battle:IA"),PrivateNamespace("IA.as$102")])
+         convert_i
+         setlocal 6
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getlocal1
+         callproperty QName(PackageNamespace(""),"distance"), 2
+         pushbyte 0
+         getproperty MultinameL([PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageInternalNs("battle"),PackageNamespace("core"),PackageNamespace("core.isoengine"),PackageNamespace("core.statics"),PrivateNamespace("battle:IA"),ProtectedNamespace("battle:IA"),StaticProtectedNs("battle:IA"),PrivateNamespace("IA.as$102")])
+         convert_i
+         setlocal 7
+         getlocal 6
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"iAttackRange")
+         pushbyte 1
+         callproperty QName(PackageNamespace(""),"max"), 2
+         ifgt d3b0
+         getlocal 7
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uUnit")
+         getproperty QName(PackageNamespace(""),"iAttackRange")
+         pushbyte 1
+         callproperty QName(PackageNamespace(""),"max"), 2
+         ifngt d3b0
+         jump d3decided
+d3b0:
          pushtrue
          setlocal 10
          getlocal 9

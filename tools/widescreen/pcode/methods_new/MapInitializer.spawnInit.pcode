@@ -51,11 +51,33 @@ ofs0034:
          getlocal1
          kill 1
          pop
+         getlex QName(PackageNamespace("quest"),"Quest")
+         pushnull
+         setproperty QName(PackageNamespace(""),"currentQuest")
+         getlex QName(PackageNamespace("core"),"MapInitializer")
+         newarray 0
+         setproperty QName(PackageNamespace(""),"arEnemyTile")
+Lpool_try:
          getlex QName(PackageNamespace("core"),"MapInitializer")
          getlex QName(PackageNamespace("core"),"Base")
          getproperty QName(PackageNamespace(""),"Main")
          getproperty QName(PackageNamespace(""),"currentQuestId")
          callpropvoid QName(PackageNamespace(""),"spawnQuestInMap"), 1
+Lpool_tryend:
+         jump Lpool_off
+Lpool_catch:
+         getlocal0
+         pushscope
+         setlocal1
+         getlex QName(PackageNamespace("core"),"MapInitializer")
+         pushnull
+         setproperty QName(PackageNamespace(""),"arEnemyTile")
+         getlocal1
+         throw
+Lpool_off:
+         getlex QName(PackageNamespace("core"),"MapInitializer")
+         pushnull
+         setproperty QName(PackageNamespace(""),"arEnemyTile")
          getlex QName(PackageNamespace("core"),"Base")
          getproperty QName(PackageNamespace(""),"Main")
          getproperty QName(PackageNamespace(""),"tutorialMode")
@@ -78,5 +100,6 @@ ofs006e:
          callpropvoid QName(PackageNamespace(""),"spawnRemainingIdleTrolls"), 0
          returnvoid
       end ; code
+      try from Lpool_try to Lpool_tryend target Lpool_catch type null name null end
    end ; body
 end ; method

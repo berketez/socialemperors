@@ -1,0 +1,122 @@
+method
+   name null
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 8
+      localcount 7
+      initscopedepth 3
+      maxscopedepth 4
+      
+      code
+         getlocal0
+         pushscope
+         pushbyte 0
+         jump ofs0013
+         getlocal 4
+         getglobalscope
+         checkfilter
+         pushfalse
+         kill 2
+         nextvalue
+         getlocal0
+         convert_d
+         greaterequals
+ofs0013:
+         setlocal1
+         pushbyte 0
+         setlocal2
+         pushbyte 0
+         setlocal3
+         pushbyte 0
+         setlocal 4
+         pushbyte 0
+         setlocal 5
+         pushbyte 0
+         setlocal 6
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         callproperty QName(PackageNamespace(""),"countTrolls"), 0
+         convert_i
+         setlocal1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"currentRace")
+         pushstring "h"
+         ifne ofs0063
+         getlex QName(PackageNamespace("core"),"MapInitializer")
+         getproperty QName(PackageNamespace(""),"NUM_TROLL_CLUSTER_MIN")
+         jump ofs0053
+         multiply
+         getlocal2
+         dxnslate
+         divide
+         declocal_i 4
+         setlocal 4
+         multiply_i
+         divide
+         getlocal2
+ofs0053:
+         convert_i
+         setlocal 5
+         getlex QName(PackageNamespace("core"),"MapInitializer")
+         getproperty QName(PackageNamespace(""),"NUM_TROLL_CLUSTER_MAX")
+         convert_i
+         setlocal 6
+         jump ofs008d
+ofs0063:
+         getlex QName(PackageNamespace("core"),"MapInitializer")
+         getproperty QName(PackageNamespace(""),"NUM_TROLL_CLUSTER_MIN")
+         pushbyte 2
+         multiply
+         convert_i
+         setlocal 5
+         getlex QName(PackageNamespace("core"),"MapInitializer")
+         getproperty QName(PackageNamespace(""),"NUM_TROLL_CLUSTER_MAX")
+         pushbyte 2
+         multiply
+         jump ofs008a
+         inclocal_i 2
+         kill 4
+         setlocal3
+         negate
+         getlocal 4
+         inclocal 2
+         getlocal 5
+         coerce_s
+         getlocal1
+ofs008a:
+         convert_i
+         setlocal 6
+ofs008d:
+         getlex QName(PackageNamespace(""),"Math")
+         getlex QName(PackageNamespace(""),"NUM_TROLL_CLUSTERS")
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal1
+         getlocal 5
+         getlocal 6
+         add
+         pushbyte 2
+         divide
+         divide
+         callproperty QName(PackageNamespace(""),"floor"), 1
+         subtract
+         pushbyte 0
+         callproperty QName(PackageNamespace(""),"max"), 2
+         convert_i
+         setlocal2
+         getlex QName(PackageNamespace("core"),"MapInitializer")
+         findpropstrict QName(PackageNamespace(""),"getEnemyIds")
+         callproperty QName(PackageNamespace(""),"getEnemyIds"), 0
+         getlex QName(PackageNamespace(""),"arBorderTiles")
+         getlocal2
+         getlocal 5
+         getlocal 6
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"PLAYER_ENEMY")
+         pushtrue
+         callpropvoid QName(PackageNamespace(""),"SpawnSubcatFuncCluster"), 7
+         returnvoid
+      end ; code
+   end ; body
+end ; method

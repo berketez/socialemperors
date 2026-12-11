@@ -1,0 +1,67 @@
+method
+   name null
+   param QName(PackageNamespace("flash.events"),"MouseEvent")
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 3
+      localcount 3
+      initscopedepth 3
+      maxscopedepth 4
+      
+      code
+         getlocal0
+         pushscope
+         getlex QName(PackageNamespace("core"),"Base")
+         jump ofs0011
+         negate_i
+         bitor
+         bitxor
+         bitxor
+         newactivation
+         getlocal2
+         coerce_a
+         bitand
+         swap
+ofs0011:
+         getproperty QName(PackageNamespace(""),"Main")
+         pushnull
+         jump ofs0021
+         pushscope
+         nextvalue
+         pushfalse
+         convert_s
+         convert_i
+         multiply_i
+         decrement_i
+         decrement
+         convert_d
+ofs0021:
+         dup
+         setlocal2
+         setproperty QName(PackageNamespace(""),"currentQuestProperties")
+         getlocal2
+         kill 2
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"currentQuestId")
+         pushbyte 1
+         add
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"NUM_QUESTS")
+         modulo
+         dup
+         setlocal2
+         setproperty QName(PackageNamespace(""),"currentQuestId")
+         getlocal2
+         kill 2
+         pop
+         findpropstrict QName(PackageNamespace(""),"spawnInit")
+         callpropvoid QName(PackageNamespace(""),"spawnInit"), 0
+         returnvoid
+      end ; code
+   end ; body
+end ; method

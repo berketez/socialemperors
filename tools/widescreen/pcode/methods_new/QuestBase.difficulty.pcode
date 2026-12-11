@@ -1,0 +1,233 @@
+method
+   name null
+   param QName(PackageNamespace(""),"int")
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 7
+      localcount 12
+      initscopedepth 4
+      maxscopedepth 5
+      
+      code
+         getlocal0
+         pushscope
+         pushnull
+         coerce QName(PackageNamespace("core"),"BuildingReference")
+         setlocal2
+         pushnull
+         coerce QName(PackageNamespace(""),"Object")
+         setlocal 4
+         pushnull
+         coerce QName(PackageNamespace("core.statics"),"StaticData")
+         setlocal 5
+         pushbyte 0
+         setlocal 7
+         pushnull
+         setlocal 10
+         getlocal0
+         getlocal1
+         initproperty QName(ProtectedNamespace("_-4D"),"_difficulty")
+         getlocal1
+         pushbyte 1
+         ifne ofs0036
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"divideReward"), 0
+         returnvoid
+ofs0036:
+         getlocal1
+         pushbyte 4
+         add
+         pushbyte 5
+         divide
+         convert_d
+         setlocal 11
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"buildingArray")
+         getproperty QName(PackageNamespace(""),"length")
+         convert_u
+         setlocal3
+         pushbyte 0
+         setlocal 6
+         jump ofs012c
+ofs0049:
+         label
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"buildingArray")
+         getlocal 6
+         getproperty MultinameL([PrivateNamespace("*","735"),ProtectedNamespace("_-4D"),PackageNamespace(""),PackageNamespace("quest"),PrivateNamespace("*","1099"),PackageInternalNs("quest"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-4D"),StaticProtectedNs("Object")])
+         coerce QName(PackageNamespace("core"),"BuildingReference")
+         setlocal2
+         getlocal2
+         pushnull
+         equals
+         not
+         dup
+         iffalse ofs0069
+         pop
+         getlocal2
+         getproperty QName(PackageNamespace(""),"mc")
+         pushnull
+         equals
+         not
+ofs0069:
+         iffalse ofs012a
+         getlocal2
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"type")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"TYPE_UNIT")
+         equals
+         dup
+         iffalse ofs009a
+         pop
+         getlocal2
+         getproperty QName(PackageNamespace(""),"mc")
+         getproperty QName(PackageNamespace(""),"PlayerID")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"PLAYER_ENEMY")
+         equals
+ofs009a:
+         iffalse ofs012a
+         getlocal2
+         getproperty QName(PackageNamespace(""),"mc")
+         getlex QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
+         astypelate
+         setlocal 10
+         getlocal 10
+         iffalse ofs_orig_done
+         getlocal 10
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal 10
+         getproperty QName(PackageNamespace(""),"iHealth")
+         getlocal 11
+         multiply
+         callproperty QName(PackageNamespace(""),"round"), 1
+         setproperty QName(PackageNamespace(""),"iHealth")
+         getlocal 10
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal 10
+         getproperty QName(PackageNamespace(""),"maxLife")
+         getlocal 11
+         multiply
+         callproperty QName(PackageNamespace(""),"round"), 1
+         setproperty QName(PackageNamespace(""),"maxLife")
+         getlocal 10
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal 10
+         getproperty QName(PackageNamespace(""),"uiAttack")
+         getlocal 11
+         multiply
+         callproperty QName(PackageNamespace(""),"round"), 1
+         setproperty QName(PackageNamespace(""),"uiAttack")
+         getlocal 10
+         callpropvoid QName(PackageNamespace(""),"updateVida"), 0
+ofs_orig_done:
+         getlex QName(PackageNamespace("core.statics"),"StaticDataLibrary")
+         getproperty QName(PackageNamespace(""),"api")
+         getlocal2
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         callproperty QName(PackageNamespace(""),"getItem"), 1
+         coerce QName(PackageNamespace("core.statics"),"StaticData")
+         setlocal 5
+         pushbyte 1
+         setlocal 7
+         jump ofs0123
+ofs00b6:
+         label
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getlocal2
+         getproperty QName(PackageNamespace(""),"tx")
+         getlocal2
+         getproperty QName(PackageNamespace(""),"ty")
+         callproperty QName(PackageNamespace(""),"encontrarTileProximaLibre"), 2
+         coerce QName(PackageNamespace(""),"Object")
+         dup
+         setlocal 4
+         getproperty Multiname("encontrado",[PrivateNamespace("*","735"),ProtectedNamespace("_-4D"),PackageNamespace(""),PackageNamespace("quest"),PrivateNamespace("*","1099"),PackageInternalNs("quest"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-4D"),StaticProtectedNs("Object")])
+         iffalse ofs0121
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlocal 4
+         getproperty Multiname("ty",[PrivateNamespace("*","735"),ProtectedNamespace("_-4D"),PackageNamespace(""),PackageNamespace("quest"),PrivateNamespace("*","1099"),PackageInternalNs("quest"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-4D"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         multiply
+         getlocal 4
+         getproperty Multiname("tx",[PrivateNamespace("*","735"),ProtectedNamespace("_-4D"),PackageNamespace(""),PackageNamespace("quest"),PrivateNamespace("*","1099"),PackageInternalNs("quest"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-4D"),StaticProtectedNs("Object")])
+         add
+         getlocal 5
+         pushtrue
+         pushfalse
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"PLAYER_ENEMY")
+         pushtrue
+         callproperty QName(PackageNamespace(""),"addElement"), 6
+         getlex QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
+         astypelate
+         setlocal 10
+         getlocal 10
+         iffalse ofs_copy_done
+         getlocal 10
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal 10
+         getproperty QName(PackageNamespace(""),"iHealth")
+         getlocal 11
+         multiply
+         callproperty QName(PackageNamespace(""),"round"), 1
+         setproperty QName(PackageNamespace(""),"iHealth")
+         getlocal 10
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal 10
+         getproperty QName(PackageNamespace(""),"maxLife")
+         getlocal 11
+         multiply
+         callproperty QName(PackageNamespace(""),"round"), 1
+         setproperty QName(PackageNamespace(""),"maxLife")
+         getlocal 10
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal 10
+         getproperty QName(PackageNamespace(""),"uiAttack")
+         getlocal 11
+         multiply
+         callproperty QName(PackageNamespace(""),"round"), 1
+         setproperty QName(PackageNamespace(""),"uiAttack")
+         getlocal 10
+         callpropvoid QName(PackageNamespace(""),"updateVida"), 0
+ofs_copy_done:
+         getlocal0
+         dup
+         setlocal 8
+         getproperty QName(ProtectedNamespace("_-4D"),"remainingEnemies")
+         increment_i
+         setlocal 9
+         getlocal 8
+         getlocal 9
+         setproperty QName(ProtectedNamespace("_-4D"),"remainingEnemies")
+         kill 9
+         kill 8
+         getlocal0
+         getlocal2
+         callpropvoid QName(ProtectedNamespace("_-4D"),"checkGoldUnit"), 1
+ofs0121:
+         inclocal_i 7
+ofs0123:
+         getlocal 7
+         getlocal1
+         iflt ofs00b6
+ofs012a:
+         inclocal_i 6
+ofs012c:
+         getlocal 6
+         getlocal3
+         iflt ofs0049
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"divideReward"), 0
+         returnvoid
+      end ; code
+   end ; body
+end ; method

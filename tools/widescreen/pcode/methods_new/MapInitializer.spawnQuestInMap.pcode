@@ -1,0 +1,692 @@
+method
+   name null
+   param QName(PackageNamespace(""),"int")
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 3
+      localcount 3
+      initscopedepth 3
+      maxscopedepth 4
+      
+      code
+         getlocal0
+         pushscope
+         getlocal1
+         pushbyte 30
+         ifne Lnc_30
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         callpropvoid QName(PackageNamespace(""),"spawnQuestTrollCamp01"), 0
+         returnvoid
+Lnc_30:
+         getlocal1
+         pushbyte 31
+         ifne Lnc_31
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         callpropvoid QName(PackageNamespace(""),"spawnQuestTrollCamp02"), 0
+         returnvoid
+Lnc_31:
+         getlocal1
+         pushbyte 32
+         ifne Lnc_32
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         callpropvoid QName(PackageNamespace(""),"spawnQuestKaspar8"), 0
+         returnvoid
+Lnc_32:
+         getlocal1
+         pushbyte 33
+         ifne Lnc_33
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         callpropvoid QName(PackageNamespace(""),"spawnQuestDoubleWall"), 0
+         returnvoid
+Lnc_33:
+         getlocal1
+         pushbyte 34
+         ifne Lnc_34
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         callpropvoid QName(PackageNamespace(""),"spawnQuestKaspar9"), 0
+         returnvoid
+Lnc_34:
+         getlocal1
+         pushbyte 35
+         ifne Lnc_35
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         callpropvoid QName(PackageNamespace(""),"spawnQuestKaspar7"), 0
+         returnvoid
+Lnc_35:
+         jump ofs0383
+         jump ofs000a
+ofs000a:
+         setlocal3
+         convert_i
+         increment
+         getlocal1
+         multiply_i
+         bitand
+         getlocal2
+         negate
+         add_i
+ofs0013:
+         label
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         callpropvoid QName(PackageNamespace(""),"spawnPrincessVillage"), 0
+         jump ofs0600
+ofs0020:
+         label
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         callpropvoid QName(PackageNamespace(""),"spawnQuestGokuArchers"), 0
+         jump ofs0600
+ofs002d:
+         label
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         callpropvoid QName(PackageNamespace(""),"spawnQuestKidnappedUnits"), 0
+         jump ofs0600
+ofs003a:
+         label
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         callpropvoid QName(PackageNamespace(""),"spawnTreasureVillage"), 0
+         jump ofs0600
+ofs0046:
+         label
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         callpropvoid QName(PackageNamespace(""),"spawnPrisonersVillage"), 0
+         jump ofs0600
+ofs0053:
+         label
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         callpropvoid QName(PackageNamespace(""),"spawnQuestRebelTroll"), 0
+         jump ofs0600
+ofs005f:
+         label
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         callpropvoid QName(PackageNamespace(""),"spawnQuestPrinceArthur"), 0
+         jump ofs0600
+ofs006b:
+         label
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_1")
+         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
+         getlex QName(PackageNamespace("quest"),"Quest")
+         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
+         jump ofs0600
+ofs0082:
+         label
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         callpropvoid QName(PackageNamespace(""),"spawnQuestKaspar2"), 0
+         jump ofs0600
+ofs008e:
+         label
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_3")
+         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
+         getlex QName(PackageNamespace("quest"),"Quest")
+         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
+         jump ofs0600
+ofs00a5:
+         label
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         callpropvoid QName(PackageNamespace(""),"spawnQuestKaspar4"), 0
+         jump ofs0600
+ofs00b1:
+         label
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_5")
+         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
+         getlex QName(PackageNamespace("quest"),"Quest")
+         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
+         jump ofs0600
+ofs00c8:
+         label
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         callpropvoid QName(PackageNamespace(""),"spawnQuestKaspar6"), 0
+         jump ofs0600
+ofs00d5:
+         label
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_7")
+         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
+         getlex QName(PackageNamespace("quest"),"Quest")
+         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
+         jump ofs0600
+ofs00ec:
+         label
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_FIREWORKS")
+         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
+         getlex QName(PackageNamespace("quest"),"Quest")
+         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
+         jump ofs0600
+ofs0103:
+         label
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_GOLDEN_GOLEM")
+         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_GOLDEN_GOLEM")
+         dup
+         setlocal2
+         setproperty QName(PackageNamespace(""),"currentQuestId")
+         getlocal2
+         kill 2
+         pop
+         getlex QName(PackageNamespace("quest"),"Quest")
+         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
+         jump ofs0600
+ofs012d:
+         label
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_BLACK_YETI")
+         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_BLACK_YETI")
+         dup
+         setlocal2
+         setproperty QName(PackageNamespace(""),"currentQuestId")
+         getlocal2
+         kill 2
+         pop
+         getlex QName(PackageNamespace("quest"),"Quest")
+         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
+         jump ofs0600
+ofs0157:
+         label
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_GIANT_VYPER")
+         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_GIANT_VYPER")
+         dup
+         setlocal2
+         setproperty QName(PackageNamespace(""),"currentQuestId")
+         getlocal2
+         kill 2
+         pop
+         getlex QName(PackageNamespace("quest"),"Quest")
+         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
+         jump ofs0600
+ofs0181:
+         label
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_VIKING_BEER")
+         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
+         getlex QName(PackageNamespace("quest"),"Quest")
+         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
+         jump ofs0600
+ofs0198:
+         label
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_THE_MUMMY")
+         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_THE_MUMMY")
+         dup
+         setlocal2
+         setproperty QName(PackageNamespace(""),"currentQuestId")
+         getlocal2
+         kill 2
+         pop
+         getlex QName(PackageNamespace("quest"),"Quest")
+         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
+         jump ofs0600
+ofs01c2:
+         label
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_AZTEC_ALTAR")
+         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_AZTEC_ALTAR")
+         dup
+         setlocal2
+         setproperty QName(PackageNamespace(""),"currentQuestId")
+         getlocal2
+         kill 2
+         pop
+         getlex QName(PackageNamespace("quest"),"Quest")
+         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
+         jump ofs0600
+ofs01ec:
+         label
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_ELFOS_ARBOL")
+         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_ELFOS_ARBOL")
+         dup
+         setlocal2
+         setproperty QName(PackageNamespace(""),"currentQuestId")
+         getlocal2
+         kill 2
+         pop
+         getlex QName(PackageNamespace("quest"),"Quest")
+         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
+         jump ofs0600
+ofs0216:
+         label
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_AZTEC_DRILLER")
+         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_AZTEC_DRILLER")
+         dup
+         setlocal2
+         setproperty QName(PackageNamespace(""),"currentQuestId")
+         getlocal2
+         kill 2
+         pop
+         getlex QName(PackageNamespace("quest"),"Quest")
+         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
+         jump ofs0600
+ofs0240:
+         label
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_CHINOS_DRAGON")
+         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_CHINOS_DRAGON")
+         dup
+         setlocal2
+         setproperty QName(PackageNamespace(""),"currentQuestId")
+         getlocal2
+         kill 2
+         pop
+         getlex QName(PackageNamespace("quest"),"Quest")
+         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
+         jump ofs0600
+ofs026a:
+         label
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_NEPTUNO_CLEOPATRA")
+         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_NEPTUNO_CLEOPATRA")
+         dup
+         setlocal2
+         setproperty QName(PackageNamespace(""),"currentQuestId")
+         getlocal2
+         kill 2
+         pop
+         getlex QName(PackageNamespace("quest"),"Quest")
+         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
+         jump ofs0600
+ofs0294:
+         label
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_ELFOS_ENT")
+         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
+         jump ofs02ae
+         lessthan
+         dxnslate
+         lshift
+         lshift
+         bitor
+         subtract
+         divide
+         add_i
+         increment_i
+ofs02ae:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_ELFOS_ENT")
+         dup
+         setlocal2
+         setproperty QName(PackageNamespace(""),"currentQuestId")
+         getlocal2
+         kill 2
+         pop
+         getlex QName(PackageNamespace("quest"),"Quest")
+         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
+         jump ofs0600
+ofs02cb:
+         label
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_TESORO_ATLANTE")
+         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_TESORO_ATLANTE")
+         dup
+         setlocal2
+         setproperty QName(PackageNamespace(""),"currentQuestId")
+         getlocal2
+         kill 2
+         pop
+         getlex QName(PackageNamespace("quest"),"Quest")
+         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
+         jump ofs0600
+ofs02f5:
+         label
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_BALROG")
+         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_BALROG")
+         dup
+         setlocal2
+         setproperty QName(PackageNamespace(""),"currentQuestId")
+         getlocal2
+         kill 2
+         pop
+         getlex QName(PackageNamespace("quest"),"Quest")
+         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
+         jump ofs0600
+ofs031f:
+         label
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_DEMON_PORTALS")
+         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_DEMON_PORTALS")
+         dup
+         setlocal2
+         setproperty QName(PackageNamespace(""),"currentQuestId")
+         getlocal2
+         kill 2
+         pop
+         getlex QName(PackageNamespace("quest"),"Quest")
+         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
+         jump ofs0600
+ofs0349:
+         label
+         getlex QName(PackageNamespace("quest"),"Quest")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_MAGOSCORRUPTOS")
+         callpropvoid QName(PackageNamespace(""),"setMapQuest"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_MAGOSCORRUPTOS")
+         dup
+         setlocal2
+         setproperty QName(PackageNamespace(""),"currentQuestId")
+         getlocal2
+         kill 2
+         pop
+         getlex QName(PackageNamespace("quest"),"Quest")
+         callpropvoid QName(PackageNamespace(""),"prepareInit"), 0
+         jump ofs0600
+ofs0373:
+         label
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         callpropvoid QName(PackageNamespace(""),"spawnTreasureVillage"), 0
+         jump ofs0600
+         jump ofs0383
+ofs0383:
+         getlocal1
+         setlocal2
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"PRINCESS_VILLAGE")
+         getlocal2
+         ifstrictne ofs0396
+         pushbyte 0
+         jump ofs059c
+ofs0396:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"GOKU_ARCHERS")
+         getlocal2
+         ifstrictne ofs03a7
+         pushbyte 1
+         jump ofs059c
+ofs03a7:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"KIDNAPPED_UNITS")
+         getlocal2
+         ifstrictne ofs03b8
+         pushbyte 2
+         jump ofs059c
+ofs03b8:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"TREASURE_VILLAGE")
+         getlocal2
+         ifstrictne ofs03c9
+         pushbyte 3
+         jump ofs059c
+ofs03c9:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"PRISONERS_VILLAGE")
+         getlocal2
+         ifstrictne ofs03da
+         pushbyte 4
+         jump ofs059c
+ofs03da:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"REBEL_TROLL")
+         getlocal2
+         ifstrictne ofs03eb
+         pushbyte 5
+         jump ofs059c
+ofs03eb:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"PRINCE_ARTHUR")
+         getlocal2
+         ifstrictne ofs03fc
+         pushbyte 6
+         jump ofs059c
+ofs03fc:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_1")
+         getlocal2
+         ifstrictne ofs040d
+         pushbyte 7
+         jump ofs059c
+ofs040d:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"KASPAR_2")
+         getlocal2
+         ifstrictne ofs041e
+         pushbyte 8
+         jump ofs059c
+ofs041e:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_3")
+         getlocal2
+         ifstrictne ofs042f
+         pushbyte 9
+         jump ofs059c
+ofs042f:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"KASPAR_4")
+         getlocal2
+         ifstrictne ofs0440
+         pushbyte 10
+         jump ofs059c
+ofs0440:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_5")
+         getlocal2
+         ifstrictne ofs0451
+         pushbyte 11
+         jump ofs059c
+ofs0451:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"KASPAR_6")
+         getlocal2
+         ifstrictne ofs0462
+         pushbyte 12
+         jump ofs059c
+ofs0462:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_7")
+         getlocal2
+         ifstrictne ofs0473
+         pushbyte 13
+         jump ofs059c
+ofs0473:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_FIREWORKS")
+         getlocal2
+         ifstrictne ofs0484
+         pushbyte 14
+         jump ofs059c
+ofs0484:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_GOLDEN_GOLEM")
+         getlocal2
+         ifstrictne ofs0495
+         pushbyte 15
+         jump ofs059c
+ofs0495:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_BLACK_YETI")
+         getlocal2
+         ifstrictne ofs04a6
+         pushbyte 16
+         jump ofs059c
+ofs04a6:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_GIANT_VYPER")
+         getlocal2
+         ifstrictne ofs04b7
+         pushbyte 17
+         jump ofs059c
+ofs04b7:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_VIKING_BEER")
+         getlocal2
+         ifstrictne ofs04c8
+         pushbyte 18
+         jump ofs059c
+ofs04c8:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_THE_MUMMY")
+         getlocal2
+         ifstrictne ofs04d9
+         pushbyte 19
+         jump ofs059c
+ofs04d9:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_AZTEC_ALTAR")
+         getlocal2
+         ifstrictne ofs04ea
+         pushbyte 20
+         jump ofs059c
+ofs04ea:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_ELFOS_ARBOL")
+         getlocal2
+         ifstrictne ofs04fb
+         pushbyte 21
+         jump ofs059c
+ofs04fb:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_AZTEC_DRILLER")
+         getlocal2
+         ifstrictne ofs050c
+         pushbyte 22
+         jump ofs059c
+ofs050c:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_CHINOS_DRAGON")
+         getlocal2
+         ifstrictne ofs051d
+         pushbyte 23
+         jump ofs059c
+ofs051d:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_NEPTUNO_CLEOPATRA")
+         getlocal2
+         ifstrictne ofs052e
+         pushbyte 24
+         jump ofs059c
+ofs052e:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_ELFOS_ENT")
+         getlocal2
+         ifstrictne ofs053f
+         pushbyte 25
+         jump ofs059c
+ofs053f:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         jump ofs054f
+         pushfalse
+         not
+         greaterthan
+         pushtrue
+         coerce_a
+         astypelate
+         bitnot
+         equals
+         getlocal0
+ofs054f:
+         getproperty QName(PackageNamespace(""),"C_QUEST_TESORO_ATLANTE")
+         getlocal2
+         ifstrictne ofs055d
+         pushbyte 26
+         jump ofs059c
+ofs055d:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_BALROG")
+         getlocal2
+         ifstrictne ofs056e
+         pushbyte 27
+         jump ofs059c
+ofs056e:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_DEMON_PORTALS")
+         getlocal2
+         ifstrictne ofs057f
+         pushbyte 28
+         jump ofs059c
+ofs057f:
+         getlex QName(PackageNamespace("quest"),"QuestsInMap")
+         getproperty QName(PackageNamespace(""),"C_QUEST_MAGOSCORRUPTOS")
+         getlocal2
+         ifstrictne ofs0590
+         pushbyte 29
+         jump ofs059c
+ofs0590:
+         jump ofs059a
+         pushbyte 30
+         jump ofs059a
+ofs059a:
+         pushbyte 30
+ofs059c:
+         kill 2
+         lookupswitch ofs0373, [ofs0013, ofs0020, ofs002d, ofs003a, ofs0046, ofs0053, ofs005f, ofs006b, ofs0082, ofs008e, ofs00a5, ofs00b1, ofs00c8, ofs00d5, ofs00ec, ofs0103, ofs012d, ofs0157, ofs0181, ofs0198, ofs01c2, ofs01ec, ofs0216, ofs0240, ofs026a, ofs0294, ofs02cb, ofs02f5, ofs031f, ofs0349, ofs0373]
+ofs0600:
+         returnvoid
+      end ; code
+   end ; body
+end ; method

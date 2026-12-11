@@ -1,0 +1,161 @@
+method
+   name null
+   param QName(PackageNamespace("flash.events"),"MouseEvent")
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 9
+      localcount 10
+      initscopedepth 3
+      maxscopedepth 4
+      
+      code
+         getlocal0
+         pushscope
+         pushnull
+         setlocal 7
+         pushbyte 0
+         setlocal 8
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Gui")
+         getproperty QName(PackageNamespace(""),"bgBar")
+         getproperty QName(PackageNamespace(""),"mcTrolls")
+         coerce_a
+         setlocal2
+         getlocal2
+         getproperty QName(PackageNamespace(""),"seCamp")
+         coerce_a
+         setlocal3
+         getlocal3
+         pushnull
+         ifeq Ln_other
+         getlocal3
+         getproperty QName(PackageNamespace(""),"length")
+         pushbyte 0
+         ifgt Ln_have
+Ln_other:
+         getlocal2
+         getproperty QName(PackageNamespace(""),"seOther")
+         coerce_a
+         setlocal3
+         getlocal3
+         pushnull
+         ifeq Ln_end
+         getlocal3
+         getproperty QName(PackageNamespace(""),"length")
+         pushbyte 0
+         ifngt Ln_end
+Ln_have:
+         getlocal3
+         getproperty QName(PackageNamespace(""),"length")
+         convert_i
+         setlocal 4
+         getlocal3
+         getlocal2
+         getproperty QName(PackageNamespace(""),"seLast")
+         callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"indexOf"), 1
+         convert_i
+         setlocal 9
+         getlocal2
+         getproperty QName(PackageNamespace(""),"seLast")
+         pushnull
+         ifne Ln_pass
+         pushbyte 1
+         setlocal 8
+Ln_pass:
+         label
+         getlocal 9
+         setlocal 6
+         pushbyte 0
+         setlocal 5
+         jump Ln_test
+Ln_loop:
+         label
+         getlocal 6
+         pushbyte 1
+         add
+         getlocal 4
+         modulo
+         convert_i
+         setlocal 6
+         getlocal3
+         getlocal 6
+         getproperty MultinameL([PackageNamespace("")])
+         coerce_a
+         setlocal 7
+         getlocal 7
+         pushnull
+         ifeq Ln_next
+         getlocal 7
+         getproperty QName(PackageNamespace(""),"bDead")
+         iftrue Ln_next
+         getlocal 7
+         getproperty QName(PackageNamespace(""),"parent")
+         pushnull
+         ifeq Ln_next
+         getlocal 7
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         pushnull
+         ifeq Ln_next
+         getlocal 8
+         pushbyte 0
+         ifne Ln_found
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal 7
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         getlocal2
+         getproperty QName(PackageNamespace(""),"seLastTx")
+         subtract
+         callproperty QName(PackageNamespace(""),"abs"), 1
+         pushbyte 6
+         ifgt Ln_found
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal 7
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         getlocal2
+         getproperty QName(PackageNamespace(""),"seLastTy")
+         subtract
+         callproperty QName(PackageNamespace(""),"abs"), 1
+         pushbyte 6
+         ifgt Ln_found
+         jump Ln_next
+Ln_found:
+         getlocal2
+         getlocal 7
+         setproperty QName(PackageNamespace(""),"seLast")
+         getlocal2
+         getlocal 7
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         setproperty QName(PackageNamespace(""),"seLastTx")
+         getlocal2
+         getlocal 7
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         setproperty QName(PackageNamespace(""),"seLastTy")
+         getlex QName(PackageNamespace("core"),"MapInitializer")
+         getlocal 7
+         pushtrue
+         callpropvoid QName(PackageNamespace(""),"centerMapOnElement"), 2
+         getlocal 7
+         callpropvoid QName(PackageNamespace(""),"glow"), 0
+         returnvoid
+Ln_next:
+         inclocal_i 5
+Ln_test:
+         getlocal 5
+         getlocal 4
+         iflt Ln_loop
+         getlocal 8
+         pushbyte 0
+         ifne Ln_end
+         pushbyte 1
+         setlocal 8
+         jump Ln_pass
+Ln_end:
+         returnvoid
+      end ; code
+   end ; body
+end ; method

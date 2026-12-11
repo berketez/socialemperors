@@ -280,6 +280,10 @@ Lqc_resume:
          getlocal 14
          callproperty QName(PackageNamespace(""),"isQuestOutOfRange"), 1
          iftrue Lqc_correct
+         getlocal 14
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"NUM_QUESTS")
+         ifge Lqc_spawn
          jump Lqc_custom
 Lqc_camp:
          findpropstrict QName(PackageNamespace(""),"isQuestOutOfRange")
@@ -295,6 +299,10 @@ Lqc_camp:
          getlocal 14
          pushbyte 11
          ifeq Lqc_custom
+         getlocal 14
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"NUM_QUESTS")
+         ifge Lqc_units
          getlocal 14
          pushbyte 13
          ifge Lqc_custom
@@ -332,8 +340,13 @@ Lqc_units:
          pushbyte 11
          ifeq Lqc_end
          getlocal 14
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"NUM_QUESTS")
+         ifge Lqc_defensive
+         getlocal 14
          pushbyte 13
          ifge Lqc_end
+Lqc_defensive:
          getlex QName(PackageNamespace("core"),"Base")
          getproperty QName(PackageNamespace(""),"Iso")
          getproperty QName(PackageNamespace(""),"arEnemyIsoFightingElements")
