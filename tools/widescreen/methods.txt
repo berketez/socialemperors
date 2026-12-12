@@ -59,3 +59,4 @@ core.isoengine.IsoInteractiveElement IsoInteractiveElement.clickItem 1280
 core.isoengine.isounits.IsoSnakeDragonElec IsoSnakeDragonElec.doProjectileDamage 9775
 core.Base Base.onTimerProgressiveAdd 51
 core.isoengine.IsoUnit IsoUnit.Update 1984
+core.isoengine.IsoElement IsoElement.controlAnimation 1210

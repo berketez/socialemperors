@@ -16,7 +16,7 @@ Fark dosyaları:
 - `diffs/pcode_methods.diff`: yöntem p-code'u.
 - `diffs/as_decompiled.diff`: decompile edilmiş AS.
 
-## Değişen yöntemler (61 gövde; ilk 17'si aşağıdaki tabloda, 1.5.1'in 25 ve 1.5.2'nin 5 gövdesi ayrı bölümlerde)
+## Değişen yöntemler (62 gövde; ilk 17'si aşağıdaki tabloda, 1.5.1'in 25 ve 1.5.2'nin 5 gövdesi ayrı bölümlerde)
 
 | Sınıf.yöntem (gövde) | Ne değişti | Neden |
 |---|---|---|
@@ -81,6 +81,12 @@ Kaynaklar `~/SocialEmpires/work-1.6/<hat>/deliver/` (depo dışında; ölçüm n
 | core.isoengine.isounits.IsoSnakeDragonElec.doProjectileDamage (9775) | Mermi `Beam` ise `super.doProjectileDamage` | Geçersiz kılan gövdede temel yöntemin "ışın her zaman vurur" koşulu yoktu; ışın uzunluğu vuruş yarıçapını aşıyor, hasar 0. 2016: 92 ışında 2 hasar → 51 ışında 43 (75'er) |
 
 Açık kalanlar: kılıç görünürken basışın düşmanın yanındaki zemine düşmesi (2/10, Ruffle fare altını yalnız fare olayında yeniliyor); `doDragMapQuadrat` seçim karesi Sprite'ı fare olaylarını yutuyor (`mouseEnabled=false` önerisi); savaş dönüşünde görünür öğe sayısı 1874 → 4832 (ekran dışı gizleme yapılmıyor) ve Projectiles katmanında adadan kalan 31 mermi; Electric Dynasty Dragon ışınlanınca saldırı emri düşüyor (`IsoSpecialUnit.setMove`); ateş kulesinde ara sıra `ReferenceError #1065 fireBall`; kalabalık savaşta kare süresi ölçülmedi.
+
+## 1.5.4 gövdesi
+
+| Sınıf.yöntem (gövde) | Ne değişti | Neden (ölçüm) |
+|---|---|---|
+| core.isoengine.IsoElement.controlAnimation (1210) | 24 `gotoAndStop(N)` yalnız `currentFrame != N` ise, 3 `gotoAndPlay(N)` yalnız `!isPlaying` ise çağrılır | `Base.harvestTimer` (1000 ms) → `onTimerHouseTick` → her binanın `tick()` → `controlAnimation`: kare değişmese de goto. Zamanlayıcıdan gelen her goto Ruffle'da `run_inner_goto_frame` ile bütün sahneyi kuruyor. Berke'nin köyünde 60 sn'de ≥100 ms duruş 51 → 4, tipik 250 → 90 ms; profilde goto payı 2,3 sn → 3 ms (15 sn'de) |
 
 ## Hızlandırma kancaları (lider isteği, 22 gövdeye çıktı)
 

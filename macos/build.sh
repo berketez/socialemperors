@@ -14,7 +14,7 @@ set -euo pipefail
 APP_NAME="Social Empires"
 EXEC_NAME="SocialEmpires"
 BUNDLE_ID="com.berke.socialempires"
-VERSION="1.5.3"
+VERSION="1.5.4"
 MIN_MACOS="13.0"
 SERVER_NAME="se-server"                 # PyInstaller executable + folder name
 SERVER_REL_PATH="server/$SERVER_NAME"   # inside Contents/Resources
