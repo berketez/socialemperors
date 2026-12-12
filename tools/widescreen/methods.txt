@@ -54,3 +54,8 @@ core.isoengine.delegates.AmazonDelegate AmazonDelegate.tTick 13129
 core.isoengine.IsoUnit IsoUnit.attackSpecialMerlinRed 2002
 quest.QuestBase QuestBase.difficulty 4331
 quest.QuestIslaCivilizacion QuestIslaCivilizacion.difficulty 7462
+core.Base Base.mouseUsed 73
+core.isoengine.IsoInteractiveElement IsoInteractiveElement.clickItem 1280
+core.isoengine.isounits.IsoSnakeDragonElec IsoSnakeDragonElec.doProjectileDamage 9775
+core.Base Base.onTimerProgressiveAdd 51
+core.isoengine.IsoUnit IsoUnit.Update 1984

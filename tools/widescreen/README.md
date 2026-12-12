@@ -16,7 +16,7 @@ Fark dosyaları:
 - `diffs/pcode_methods.diff`: yöntem p-code'u.
 - `diffs/as_decompiled.diff`: decompile edilmiş AS.
 
-## Değişen yöntemler (56 gövde; ilk 17'si aşağıdaki tabloda, 1.5.1'in 25 gövdesi ayrı bölümde)
+## Değişen yöntemler (61 gövde; ilk 17'si aşağıdaki tabloda, 1.5.1'in 25 ve 1.5.2'nin 5 gövdesi ayrı bölümlerde)
 
 | Sınıf.yöntem (gövde) | Ne değişti | Neden |
 |---|---|---|
@@ -67,6 +67,20 @@ Kaynaklar `~/SocialEmpires/work-1.5/<hat>/deliver/` (depo dışında; her hattı
 | core.isoengine.IsoElement.collect (1218) | 30+ bölümde ödül binası bölüm numarasını ezmez | |
 | popups.PopupQuestInfo2.ctor (5795) | Bitiş penceresi biten bölümü zincirden bulur, mevcut metin/görseli kullanır; numara zincirdeki sıra | |
 | quest.QuestBase.difficulty (4331), quest.QuestIslaCivilizacion.difficulty (7462) | 2★ can/saldırı ×1,2, 3★ ×1,4 (kopyalar dahil, can çubuğu dolu) | Berke'nin isteği; boss görevleri kendi ölçeğini kullanır |
+
+## 1.5.2 gövdeleri (5 yeni gövde)
+
+Kaynaklar `~/SocialEmpires/work-1.6/<hat>/deliver/` (depo dışında; ölçüm notları orada). Birleştirme/denetim `work-1.6/integrate.py` (61 gövde, 0 sorun).
+
+| Sınıf.yöntem (gövde) | Ne değişti | Neden (ölçüm) |
+|---|---|---|
+| core.Base.mouseUsed (73) | `overItem` null, mState INQUIRE ve CLICK'in hedefi bir IsoUnit ise birim hâlâ fare altındaymış gibi davranır: imleç karesine yürü emri, seçimi bırakma ve `clickItem(null)` yok | Saldırı emri MOUSE_DOWN'da veriliyor. Bırakışta Ruffle düşmana rollOut gönderiyor (seçim karesi Sprite'ı ya da yürüyen trol), sonra CLICK'i yine de o birime iletiyor (Flash göndermez). `mouseUsed` boş kareye FORCE_MOVE veriyordu. Ezilme 2/16 → 0/10; Berke'nin belirtisi 8/16 → 2/10 |
+| core.isoengine.IsoInteractiveElement.clickItem (1280) | Saldırı dalında `startMovements` süresince `tileArray[düşman karesi]` tıklanan düşmana yazılır, sonra eski değer geri konur | Yürüyen birim kareye ancak kare boşsa kaydoluyor; kayıtsız trole tıklama yürü emrine ya da başka trole saldırıya dönüyordu (1/16 → 0/10) |
+| core.isoengine.IsoUnit.Update (1984) | AI/GC bayrağı `(kare + iIsoID) % 61 == 0`; `iaIA.Update`'e son tur karesi (`kare - kare % 61`) verilir | Bütün birimler aynı karede IA çalıştırıyordu: o kare 103–406 ms. Sonra en yavaş kare ev 13–15 ms, savaş dönüşü 11–19 ms; her birim yine 61 karede bir |
+| core.Base.onTimerProgressiveAdd (51) | `widgetStats` zaten varsa yeni `Stats` yaratılmaz | Her harita yüklemesi gizli bir Stats ekliyordu (gidiş-dönüş başına +2, her biri her kare ENTER_FRAME) |
+| core.isoengine.isounits.IsoSnakeDragonElec.doProjectileDamage (9775) | Mermi `Beam` ise `super.doProjectileDamage` | Geçersiz kılan gövdede temel yöntemin "ışın her zaman vurur" koşulu yoktu; ışın uzunluğu vuruş yarıçapını aşıyor, hasar 0. 2016: 92 ışında 2 hasar → 51 ışında 43 (75'er) |
+
+Açık kalanlar: kılıç görünürken basışın düşmanın yanındaki zemine düşmesi (2/10, Ruffle fare altını yalnız fare olayında yeniliyor); `doDragMapQuadrat` seçim karesi Sprite'ı fare olaylarını yutuyor (`mouseEnabled=false` önerisi); savaş dönüşünde görünür öğe sayısı 1874 → 4832 (ekran dışı gizleme yapılmıyor) ve Projectiles katmanında adadan kalan 31 mermi; Electric Dynasty Dragon ışınlanınca saldırı emri düşüyor (`IsoSpecialUnit.setMove`); ateş kulesinde ara sıra `ReferenceError #1065 fireBall`; kalabalık savaşta kare süresi ölçülmedi.
 
 ## Hızlandırma kancaları (lider isteği, 22 gövdeye çıktı)
 

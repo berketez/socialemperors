@@ -1,0 +1,124 @@
+method
+   name null
+   param QName(PackageNamespace("battle.projectiles"),"AbstractProjectile")
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 4
+      localcount 3
+      initscopedepth 16
+      maxscopedepth 17
+      
+      code
+         getlocal0
+         pushscope
+         pushnull
+         jump ofs0010
+         greaterequals
+         getglobalscope
+         equals
+         getlocal3
+         bitor
+         pushwith
+         lessthan
+         decrement
+         pushwith
+ofs0010:
+         coerce QName(PackageNamespace("flash.geom"),"Point")
+         setlocal2
+         getlocal1
+         getlex QName(PackageNamespace("battle.projectiles"),"Beam")
+         istypelate
+         iffalse e1notbeam
+         getlocal0
+         getlocal1
+         callsupervoid QName(PackageNamespace(""),"doProjectileDamage"), 1
+         returnvoid
+e1notbeam:
+         getlocal1
+         getproperty QName(PackageNamespace(""),"target")
+         coerce_a
+         convert_b
+         dup
+         iffalse ofs0026
+         pop
+         getlocal1
+         getproperty QName(PackageNamespace(""),"target")
+         getproperty QName(PackageNamespace(""),"bDead")
+         not
+         coerce_a
+         convert_b
+ofs0026:
+         dup
+         iffalse ofs003d
+         pop
+         getlocal0
+         jump ofs003a
+         bitxor
+         convert_b
+         swap
+         pushnan
+         pushfalse
+         getglobalscope
+         hasnext
+         nextvalue
+         swap
+ofs003a:
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         convert_b
+ofs003d:
+         iffalse ofs00a2
+         getlex QName(PackageNamespace(""),"sigOnEndShootProj")
+         pushnull
+         ifeq ofs0065
+         getlex QName(PackageNamespace(""),"sigOnEndShootProj")
+         getlocal1
+         callpropvoid QName(PackageNamespace(""),"dispatch"), 1
+         findproperty QName(PackageNamespace(""),"sigOnEndShootProj")
+         pushnull
+         initproperty QName(PackageNamespace(""),"sigOnEndShootProj")
+         jump ofs0065
+         strictequals
+         setlocal2
+         greaterequals
+         dxnslate
+         pushnull
+         bitand
+         pushundefined
+         decrement
+         convert_s
+ofs0065:
+         findpropstrict QName(PackageNamespace(""),"getFinishPoint")
+         getlocal1
+         getproperty QName(PackageNamespace(""),"target")
+         getlocal1
+         getproperty QName(PackageNamespace(""),"def")
+         getproperty QName(PackageNamespace(""),"verticalOffset")
+         callproperty QName(PackageNamespace(""),"getFinishPoint"), 2
+         coerce QName(PackageNamespace("flash.geom"),"Point")
+         setlocal2
+         getlex QName(PackageNamespace("flash.geom"),"Point")
+         findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+         getlocal1
+         getproperty QName(PackageNamespace(""),"x")
+         getlocal1
+         getproperty QName(PackageNamespace(""),"y")
+         constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+         getlocal2
+         callproperty QName(PackageNamespace(""),"distance"), 2
+         getlocal1
+         getproperty QName(PackageNamespace(""),"def")
+         getproperty QName(PackageNamespace(""),"blastRadius")
+         ifnle ofs00a2
+         getlocal1
+         getproperty QName(PackageNamespace(""),"target")
+         getlex QName(PackageNamespace(""),"uiAttack")
+         pushbyte 4
+         divide
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"recibirAtaque"), 2
+ofs00a2:
+         returnvoid
+      end ; code
+   end ; body
+end ; method

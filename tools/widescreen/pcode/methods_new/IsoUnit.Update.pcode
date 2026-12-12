@@ -1,0 +1,161 @@
+method
+   name null
+   param QName(PackageNamespace(""),"uint")
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 4
+      localcount 7
+      initscopedepth 13
+      maxscopedepth 14
+      
+      code
+         getlocal0
+         pushscope
+         getlocal0
+         jump ofs0015
+         declocal 3
+         increment_i
+         pushtrue
+         kill 2
+         kill 4
+         declocal_i 4
+         pushnan
+         declocal 5
+         bitnot
+ofs0015:
+         getlocal1
+         callsupervoid QName(PackageNamespace(""),"Update"), 1
+         getlocal1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iIsoID")
+         add
+         pushbyte 61
+         modulo
+         pushbyte 0
+         equals
+         setlocal2
+         getlocal1
+         getlex QName(PackageNamespace(""),"iDelayAttack")
+         add
+         pushbyte 5
+         modulo
+         pushbyte 0
+         equals
+         setlocal3
+         getlocal1
+         pushbyte 2
+         modulo
+         pushbyte 0
+         equals
+         setlocal 4
+         getlocal2
+         iffalse ofs0042
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"updateGarbageCollector"), 0
+ofs0042:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bDead")
+         iftrue ofs00c3
+         getlocal2
+         iffalse ofs0089
+         getlocal0
+         getproperty QName(PackageNamespace(""),"graphicInitialized")
+         iffalse ofs006c
+         jump ofs0063
+         pop
+         astypelate
+         divide
+         pushnull
+         urshift
+         equals
+         pushfalse
+         multiply
+         nextname
+ofs0063:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iaIA")
+         getlocal1
+         getlocal1
+         pushbyte 61
+         modulo
+         subtract
+         convert_u
+         callpropvoid QName(PackageNamespace(""),"Update"), 1
+ofs006c:
+         getlex QName(PackageNamespace(""),"spriteBelow")
+         convert_b
+         dup
+         iffalse ofs007e
+         pop
+         getlocal1
+         getlex QName(PackageNamespace(""),"spriteBelowFrame")
+         pushbyte 60
+         add
+         greaterthan
+ofs007e:
+         iffalse ofs0089
+         findproperty QName(PackageNamespace(""),"spriteBelow")
+         pushnull
+         initproperty QName(PackageNamespace(""),"spriteBelow")
+ofs0089:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bAttacking")
+         convert_b
+         dup
+         iffalse ofs0096
+         pop
+         getlocal3
+         convert_b
+ofs0096:
+         dup
+         iffalse ofs00b2
+         jump ofs00ad
+         bitnot
+         inclocal_i 3
+         setlocal 5
+         increment_i
+         decrement_i
+         declocal_i 2
+         divide
+         inclocal_i 2
+         getlocal 4
+ofs00ad:
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"Incapacitated")
+         not
+ofs00b2:
+         iffalse ofs00bd
+         getlocal0
+         getlocal1
+         callpropvoid QName(PackageNamespace(""),"updateAttack"), 1
+ofs00bd:
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"updateMove"), 0
+ofs00c3:
+         getlocal 4
+         iffalse ofs00ce
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"updateDirection"), 0
+ofs00ce:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"frameParticleAttack")
+         pushbyte 0
+         ifngt ofs00ed
+         getlocal0
+         dup
+         setlocal 5
+         getproperty QName(PackageNamespace(""),"frameParticleAttack")
+         decrement_i
+         setlocal 6
+         getlocal 5
+         getlocal 6
+         setproperty QName(PackageNamespace(""),"frameParticleAttack")
+         kill 6
+         kill 5
+ofs00ed:
+         returnvoid
+      end ; code
+   end ; body
+end ; method

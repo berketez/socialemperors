@@ -1,0 +1,2010 @@
+method
+   name null
+   flag HAS_OPTIONAL
+   param QName(PackageNamespace(""),"int")
+   param QName(PackageNamespace(""),"int")
+   param QName(PackageNamespace(""),"int")
+   param QName(PackageNamespace(""),"int")
+   param QName(PackageNamespace(""),"int")
+   param QName(PackageNamespace("flash.events"),"MouseEvent")
+   optional Integer(0)
+   optional Integer(0)
+   optional Null()
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 12
+      localcount 26
+      initscopedepth 10
+      maxscopedepth 11
+      
+      code
+         getlocal0
+         pushscope
+         pushfalse
+         setlocal 25
+         getlocal0
+         getproperty QName(PackageNamespace(""),"overItem")
+         iftrue Lgf_h
+         getlocal0
+         getproperty QName(PackageNamespace(""),"mState")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"STATE_INQUIRE")
+         ifne Lgf_h
+         getlocal 6
+         iffalse Lgf_h
+         getlocal 6
+         getproperty QName(PackageNamespace(""),"target")
+         getlex QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         istypelate
+         iffalse Lgf_h
+         pushtrue
+         setlocal 25
+Lgf_h:
+         pushbyte 0
+         jump ofs0016
+         strictequals
+         inclocal 19
+         kill 18
+         not
+         inclocal_i 4
+         inclocal 4
+         getlocal2
+         bitxor
+         getlocal 5
+ofs0016:
+         setlocal 7
+         pushbyte 0
+         setlocal 8
+         pushnull
+         coerce QName(PackageNamespace("core.isoengine"),"IsoElement")
+         setlocal 9
+         pushfalse
+         setlocal 10
+         pushbyte 0
+         setlocal 11
+         pushbyte 0
+         setlocal 12
+         pushfalse
+         setlocal 13
+         pushnull
+         coerce QName(PackageNamespace(""),"Array")
+         setlocal 14
+         pushnull
+         coerce QName(PackageNamespace(""),"Array")
+         setlocal 15
+         pushbyte 0
+         setlocal 16
+         pushbyte 0
+         setlocal 17
+         pushbyte 0
+         setlocal 18
+         pushnull
+         coerce QName(PackageNamespace("core.isoengine"),"IsoElement")
+         setlocal 19
+         pushnull
+         coerce QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         setlocal 20
+         pushbyte 0
+         setlocal 21
+         pushnull
+         coerce_s
+         setlocal 22
+         getlocal0
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         pushnull
+         equals
+         not
+         dup
+         iffalse ofs006e
+         pop
+         getlocal0
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         getproperty QName(PackageNamespace(""),"quality")
+         pushstring ""
+         equals
+ofs006e:
+         iffalse ofs0085
+         getlocal0
+         callproperty QName(PackageNamespace(""),"getStage"), 0
+         pushstring "MEDIUM"
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"quality")
+         getlocal 23
+         kill 23
+         pop
+ofs0085:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"gameModeCurrent")
+         getlex QName(PackageNamespace("core.constants"),"GameMode")
+         getproperty QName(PackageNamespace(""),"NEIGHBOUR")
+         equals
+         dup
+         iftrue ofs00a1
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"gameModeCurrent")
+         getlex QName(PackageNamespace("core.constants"),"GameMode")
+         getproperty QName(PackageNamespace(""),"SPY")
+         equals
+ofs00a1:
+         iffalse ofs00a6
+         returnvoid
+ofs00a6:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"overItem")
+         pushnull
+         equals
+         dup
+         iffalse ofs00b7
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"panDoned")
+         not
+ofs00b7:
+         iffalse ofs00cd
+         getlocal 25
+         iftrue ofs00cd
+         getlocal0
+         getlocal1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"hitArray")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"PLAYER_SELF")
+         callpropvoid QName(PackageNamespace(""),"startMovements"), 3
+ofs00cd:
+         getlocal0
+         pushfalse
+         dup
+         setlocal 23
+         initproperty QName(PackageNamespace(""),"panDoned")
+         getlocal 23
+         kill 23
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bModeSpy")
+         iffalse ofs00e3
+         returnvoid
+ofs00e3:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"mapEnabled")
+         iftrue ofs00ec
+         returnvoid
+ofs00ec:
+         getlocal 4
+         pushbyte 0
+         lessthan
+         dup
+         iftrue ofs00ff
+         pop
+         getlocal 4
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         decrement
+         greaterthan
+ofs00ff:
+         dup
+         iftrue ofs010a
+         pop
+         getlocal 5
+         pushbyte 0
+         lessthan
+ofs010a:
+         dup
+         iftrue ofs0119
+         pop
+         getlocal 5
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_HEIGHT")
+         decrement
+         greaterthan
+ofs0119:
+         iffalse ofs011e
+         returnvoid
+ofs011e:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         getproperty QName(PackageNamespace(""),"parkManager")
+         pushnull
+         equals
+         not
+         dup
+         iftrue ofs013a
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         getproperty QName(PackageNamespace(""),"dailyBonusPopup")
+         pushnull
+         equals
+         not
+ofs013a:
+         iffalse ofs013f
+         returnvoid
+ofs013f:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tutorialMode")
+         not
+         dup
+         iffalse ofs0188
+         pop
+         getlex QName(PackageNamespace(""),"Math")
+         findpropstrict QName(PackageNamespace(""),"int")
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"startDragX")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"topX")
+         subtract
+         getlocal0
+         getproperty QName(PackageNamespace(""),"currentZoom")
+         multiply
+         callproperty QName(PackageNamespace(""),"int"), 1
+         callproperty QName(PackageNamespace(""),"abs"), 1
+         pushbyte 25
+         greaterthan
+         dup
+         iftrue ofs0188
+         pop
+         getlex QName(PackageNamespace(""),"Math")
+         findpropstrict QName(PackageNamespace(""),"int")
+         getlocal0
+         getproperty QName(PrivateNamespace("*"),"startDragY")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"topY")
+         subtract
+         getlocal0
+         getproperty QName(PackageNamespace(""),"currentZoom")
+         multiply
+         callproperty QName(PackageNamespace(""),"int"), 1
+         callproperty QName(PackageNamespace(""),"abs"), 1
+         pushbyte 25
+         greaterthan
+ofs0188:
+         iffalse ofs018d
+         returnvoid
+ofs018d:
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"topX")
+         dup
+         setlocal 23
+         setproperty QName(PrivateNamespace("*"),"startDragX")
+         getlocal 23
+         kill 23
+         pop
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"topY")
+         dup
+         setlocal 23
+         setproperty QName(PrivateNamespace("*"),"startDragY")
+         getlocal 23
+         kill 23
+         pop
+         jump ofs0e4f
+ofs01b1:
+         label
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal1
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         pushbyte -1
+         ifne ofs0223
+         pushfalse
+         setlocal 10
+         getlocal0
+         getproperty QName(PackageNamespace(""),"overItem")
+         pushnull
+         ifne ofs021f
+         getlocal 25
+         iftrue ofs021f
+         getlocal0
+         getproperty QName(PackageNamespace(""),"hitArray")
+         getproperty QName(PackageNamespace(""),"length")
+         convert_i
+         setlocal 11
+         pushbyte 0
+         setlocal 12
+         jump ofs0201
+ofs01dc:
+         label
+         getlocal0
+         getproperty QName(PackageNamespace(""),"hitArray")
+         getlocal 12
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("mc",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         istypelate
+         iffalse ofs01ff
+         pushtrue
+         dup
+         setlocal 23
+         convert_b
+         setlocal 10
+         getlocal 23
+         kill 23
+         pop
+         jump ofs0209
+ofs01ff:
+         inclocal_i 12
+ofs0201:
+         getlocal 12
+         getlocal 11
+         iflt ofs01dc
+ofs0209:
+         getlocal 10
+         iftrue ofs021f
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"tutorialMode")
+         iftrue ofs021f
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"deseleccionarElementos"), 0
+ofs021f:
+         jump ofs024e
+ofs0223:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"overItem")
+         pushnull
+         ifeq ofs022d
+         returnvoid
+ofs022d:
+         getlocal 25
+         iffalse Lgf_c
+         returnvoid
+Lgf_c:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal1
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("mc",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("core.isoengine"),"IsoInteractiveElement")
+         istypelate
+         iffalse ofs024e
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal1
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("mc",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         pushnull
+         callpropvoid Multiname("clickItem",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")]), 1
+ofs024e:
+         jump ofs0f08
+ofs0252:
+         label
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal1
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         pushbyte -1
+         ifeq ofs029f
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tutorialMode")
+         iffalse ofs0269
+         returnvoid
+ofs0269:
+         getlocal0
+         pushnull
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"selectedBuilding")
+         getlocal 23
+         kill 23
+         pop
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"removeCursor"), 0
+         getlocal0
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"STATE_INQUIRE")
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"mState")
+         getlocal 23
+         kill 23
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingOutline")
+         pushfalse
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"visible")
+         getlocal 23
+         kill 23
+         pop
+         jump ofs0f08
+ofs029f:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         callproperty QName(PackageNamespace(""),"hasEnoughMoney"), 1
+         iftrue ofs02e7
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"removeCursor"), 0
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         getproperty QName(PackageNamespace(""),"cost_type")
+         callpropvoid QName(PackageNamespace(""),"moneyConfirm"), 1
+         getlocal0
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"STATE_INQUIRE")
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"mState")
+         getlocal 23
+         kill 23
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingOutline")
+         pushfalse
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"visible")
+         getlocal 23
+         kill 23
+         pop
+         jump ofs0f08
+ofs02e7:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bModeEditor")
+         not
+         dup
+         iffalse ofs02fc
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         getproperty QName(PackageNamespace(""),"population")
+         pushbyte 0
+         greaterthan
+ofs02fc:
+         dup
+         iffalse ofs030f
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         getproperty QName(PackageNamespace(""),"type")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"TYPE_UNIT")
+         equals
+ofs030f:
+         dup
+         iffalse ofs0333
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"iPopulationCurrent")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         getproperty QName(PackageNamespace(""),"population")
+         add
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"MAX_POPULATION")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         callproperty QName(PackageNamespace(""),"getAdditionalPopulation"), 0
+         add
+         greaterthan
+ofs0333:
+         iffalse ofs0376
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"removeCursor"), 0
+         getlocal0
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"STATE_INQUIRE")
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"mState")
+         getlocal 23
+         kill 23
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingOutline")
+         pushfalse
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"visible")
+         getlocal 23
+         kill 23
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"AVISO_TOPE_POBLACION")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         callpropvoid QName(PackageNamespace(""),"alert"), 1
+         jump ofs0f08
+         jump ofs0376
+ofs0376:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bModeEditor")
+         not
+         dup
+         iffalse ofs038b
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         getproperty QName(PackageNamespace(""),"population")
+         pushbyte 0
+         greaterthan
+ofs038b:
+         dup
+         iffalse ofs039e
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         getproperty QName(PackageNamespace(""),"type")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"TYPE_UNIT")
+         equals
+ofs039e:
+         dup
+         iffalse ofs03bb
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"iPopulationCurrent")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         getproperty QName(PackageNamespace(""),"population")
+         add
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Player")
+         getproperty QName(PackageNamespace(""),"iPopulationMax")
+         greaterthan
+ofs03bb:
+         iffalse ofs03fe
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"removeCursor"), 0
+         getlocal0
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"STATE_INQUIRE")
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"mState")
+         getlocal 23
+         kill 23
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingOutline")
+         pushfalse
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"visible")
+         getlocal 23
+         kill 23
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"AVISO_TOPE_ALOJAMIENTO")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         callpropvoid QName(PackageNamespace(""),"alert"), 1
+         jump ofs0f08
+         jump ofs03fe
+ofs03fe:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bModeEditor")
+         not
+         dup
+         iffalse ofs0413
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         getproperty QName(PackageNamespace(""),"population")
+         pushbyte 0
+         greaterthan
+ofs0413:
+         dup
+         iffalse ofs0426
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         getproperty QName(PackageNamespace(""),"type")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"TYPE_UNIT")
+         equals
+ofs0426:
+         dup
+         iffalse ofs0439
+         pop
+         getlex QName(PackageNamespace(""),"Iso")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         getproperty QName(PackageNamespace(""),"id")
+         callproperty QName(PackageNamespace(""),"checkUnitLimit"), 1
+         not
+ofs0439:
+         dup
+         iffalse ofs045f
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_MUMMY")
+         equals
+         not
+         dup
+         iffalse ofs045f
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_UNIT_ENT")
+         equals
+         not
+ofs045f:
+         iffalse ofs049e
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"removeCursor"), 0
+         getlocal0
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"STATE_INQUIRE")
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"mState")
+         getlocal 23
+         kill 23
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingOutline")
+         pushfalse
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"visible")
+         getlocal 23
+         kill 23
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"AVISO_TOPE_UNIDADES")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         callpropvoid QName(PackageNamespace(""),"alert"), 1
+         jump ofs0f08
+ofs049e:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"tutorialMode")
+         iffalse ofs0524
+         getlocal1
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         modulo
+         dup
+         setlocal 23
+         convert_i
+         setlocal 7
+         getlocal 23
+         kill 23
+         pop
+         findpropstrict QName(PackageNamespace(""),"int")
+         getlocal1
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         divide
+         callproperty QName(PackageNamespace(""),"int"), 1
+         dup
+         setlocal 23
+         convert_i
+         setlocal 8
+         getlocal 23
+         kill 23
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"tutorial")
+         callproperty QName(PackageNamespace(""),"getStep"), 0
+         pushbyte 10
+         ifne ofs04fc
+         getlocal 7
+         pushbyte 55
+         equals
+         not
+         dup
+         iftrue ofs04f3
+         pop
+         getlocal 8
+         pushbyte 55
+         equals
+         not
+ofs04f3:
+         iffalse ofs04f8
+         returnvoid
+ofs04f8:
+         jump ofs0524
+ofs04fc:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"tutorial")
+         callproperty QName(PackageNamespace(""),"getStep"), 0
+         pushbyte 19
+         ifne ofs0524
+         getlocal 7
+         pushbyte 52
+         equals
+         not
+         dup
+         iftrue ofs051f
+         pop
+         getlocal 8
+         pushbyte 44
+         equals
+         not
+ofs051f:
+         iffalse ofs0524
+         returnvoid
+ofs0524:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"placingStoreObject")
+         iffalse ofs058e
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"placingStoreObject")
+         callproperty QName(PackageNamespace(""),"existsGift"), 1
+         dup
+         setlocal 23
+         convert_b
+         setlocal 13
+         getlocal 23
+         kill 23
+         pop
+         getlocal 13
+         iffalse ofs057d
+         getlocal0
+         getlocal1
+         pushnull
+         pushfalse
+         pushtrue
+         callproperty QName(PackageNamespace(""),"addElement"), 4
+         dup
+         setlocal 23
+         coerce QName(PackageNamespace("core.isoengine"),"IsoElement")
+         setlocal 9
+         getlocal 23
+         kill 23
+         pop
+         getlocal 9
+         pushnull
+         ifeq ofs0579
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"placingStoreObject")
+         callpropvoid QName(PackageNamespace(""),"removeGift"), 1
+         getlocal 9
+         pushtrue
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"inServer")
+         getlocal 23
+         kill 23
+         pop
+ofs0579:
+         jump ofs058a
+ofs057d:
+         pushnull
+         dup
+         setlocal 23
+         coerce QName(PackageNamespace("core.isoengine"),"IsoElement")
+         setlocal 9
+         getlocal 23
+         kill 23
+         pop
+ofs058a:
+         jump ofs05df
+ofs058e:
+         getlocal0
+         getlocal1
+         pushnull
+         pushfalse
+         pushtrue
+         callproperty QName(PackageNamespace(""),"addElement"), 4
+         dup
+         setlocal 23
+         coerce QName(PackageNamespace("core.isoengine"),"IsoElement")
+         setlocal 9
+         getlocal 23
+         kill 23
+         pop
+         getlocal 9
+         convert_b
+         dup
+         iffalse ofs05bb
+         pop
+         getlocal 9
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"subcat_functional")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SUBCATFUNC_BUILDING_WALL")
+         equals
+         not
+ofs05bb:
+         iffalse ofs05df
+         getlocal0
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"STATE_INQUIRE")
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"mState")
+         getlocal 23
+         kill 23
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingOutline")
+         pushfalse
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"visible")
+         getlocal 23
+         kill 23
+         pop
+ofs05df:
+         getlocal 9
+         pushnull
+         ifeq ofs075f
+         getlocal0
+         getproperty QName(PackageNamespace(""),"placingStoreObject")
+         iffalse ofs0660
+         getlocal0
+         dup
+         setlocal 23
+         getproperty QName(PackageNamespace(""),"placedGiftsInSession")
+         convert_d
+         dup
+         increment
+         setlocal 24
+         getlocal 23
+         getlocal 24
+         setproperty QName(PackageNamespace(""),"placedGiftsInSession")
+         kill 24
+         kill 23
+         pop
+         getlocal0
+         getlocal1
+         getlocal 9
+         callpropvoid QName(PrivateNamespace("*"),"sendPlaceItemCmd"), 2
+         getlocal0
+         pushnull
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"placingStoreObject")
+         getlocal 23
+         kill 23
+         pop
+         getlocal0
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"STATE_INQUIRE")
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"mState")
+         getlocal 23
+         kill 23
+         pop
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"removeCursor"), 0
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Gui")
+         callpropvoid QName(PackageNamespace(""),"resetWindow"), 0
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         findpropstrict QName(PackageNamespace("core.isoengine.events"),"IsoElementEvent")
+         getlex QName(PackageNamespace("core.isoengine"),"IsoEngine")
+         getproperty QName(PackageNamespace(""),"PLACE_STORED_ITEM")
+         getlocal 9
+         constructprop QName(PackageNamespace("core.isoengine.events"),"IsoElementEvent"), 2
+         callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+         getlex QName(PackageNamespace("core.isoengine"),"IsoEngine")
+         getproperty QName(PackageNamespace(""),"SIG_PLACE_STORE_ITEM")
+         getlocal 9
+         callpropvoid QName(PackageNamespace(""),"dispatch"), 1
+         jump ofs0739
+ofs0660:
+         newarray 0
+         coerce QName(PackageNamespace(""),"Array")
+         setlocal 14
+         newarray 0
+         coerce QName(PackageNamespace(""),"Array")
+         setlocal 15
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         getproperty QName(PackageNamespace(""),"xp")
+         pushbyte 0
+         ifngt ofs068f
+         getlocal 14
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         getproperty QName(PackageNamespace(""),"xp")
+         callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+         getlocal 15
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"COST_XP")
+         callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+ofs068f:
+         getlocal 14
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         getproperty QName(PackageNamespace(""),"cost")
+         callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+         getlocal 15
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         getproperty QName(PackageNamespace(""),"cost_type")
+         callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"ps")
+         findpropstrict QName(PackageNamespace("core"),"NumberParticle")
+         getlocal2
+         getlocal0
+         getproperty QName(PackageNamespace(""),"currentZoom")
+         multiply
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingLayer")
+         getproperty QName(PackageNamespace(""),"x")
+         add
+         getlocal3
+         getlocal0
+         getproperty QName(PackageNamespace(""),"currentZoom")
+         multiply
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingLayer")
+         getproperty QName(PackageNamespace(""),"y")
+         add
+         getlocal 14
+         getlocal 15
+         constructprop QName(PackageNamespace("core"),"NumberParticle"), 4
+         callpropvoid QName(PackageNamespace(""),"addParticle"), 1
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         callpropvoid QName(PackageNamespace(""),"showFeedNewItem"), 1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tutorialMode")
+         convert_b
+         dup
+         iffalse ofs06f3
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tutorial")
+         callproperty QName(PackageNamespace(""),"getStep"), 0
+         pushbyte 10
+         equals
+ofs06f3:
+         iffalse ofs0702
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"tutorial")
+         callpropvoid QName(PackageNamespace(""),"hideArrow"), 0
+ofs0702:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Commands")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         getproperty QName(PackageNamespace(""),"id")
+         getlocal1
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         modulo
+         findpropstrict QName(PackageNamespace(""),"int")
+         getlocal1
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         divide
+         callproperty QName(PackageNamespace(""),"int"), 1
+         jump ofs072e
+         inclocal 7
+         urshift
+         declocal_i 7
+         setlocal 18
+         dup
+         equals
+         checkfilter
+         declocal 22
+         istypelate
+ofs072e:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         getproperty QName(PackageNamespace(""),"frame")
+         callpropvoid QName(PackageNamespace(""),"buy"), 4
+ofs0739:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Sound")
+         getlex QName(PackageNamespace("managers"),"SoundManager")
+         getproperty QName(PackageNamespace(""),"SFX_ROLL_OVER")
+         getlocal 9
+         callpropvoid QName(PackageNamespace(""),"playSfx"), 2
+         getlocal 9
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"PLAYER_SELF")
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"PlayerID")
+         getlocal 23
+         kill 23
+         pop
+         jump ofs0763
+ofs075f:
+         jump ofs0f08
+ofs0763:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tutorialMode")
+         convert_b
+         dup
+         iftrue ofs0776
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         getproperty QName(PackageNamespace(""),"giftId")
+         convert_b
+ofs0776:
+         iffalse ofs0798
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"removeCursor"), 0
+         getlocal0
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"STATE_INQUIRE")
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"mState")
+         getlocal 23
+         kill 23
+         pop
+         getlocal0
+         getlocal1
+         getlocal2
+         getlocal3
+         callpropvoid QName(PackageNamespace(""),"highlightBuilding"), 3
+ofs0798:
+         jump ofs0f08
+ofs079c:
+         label
+         jump ofs0f08
+ofs07a1:
+         label
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal1
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         pushbyte -1
+         ifeq ofs07b3
+         jump ofs0f08
+ofs07b3:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedItem")
+         getproperty QName(PackageNamespace(""),"tx")
+         convert_i
+         setlocal 16
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedItem")
+         getproperty QName(PackageNamespace(""),"ty")
+         convert_i
+         setlocal 17
+         getlocal0
+         getlocal1
+         callproperty QName(PackageNamespace(""),"addElement"), 1
+         pushnull
+         ifeq ofs08cf
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Commands")
+         pushstring "cmd"
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"CMD_MOVE")
+         pushstring "args"
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedItem")
+         getproperty QName(PackageNamespace(""),"otx")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedItem")
+         getproperty QName(PackageNamespace(""),"oty")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedItem")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         findpropstrict QName(PackageNamespace(""),"int")
+         getlocal1
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         modulo
+         callproperty QName(PackageNamespace(""),"int"), 1
+         findpropstrict QName(PackageNamespace(""),"int")
+         getlocal1
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         divide
+         callproperty QName(PackageNamespace(""),"int"), 1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedItem")
+         getproperty QName(PackageNamespace(""),"frame")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"townID")
+         pushstring "mouseUsed"
+         newarray 8
+         newobject 2
+         callpropvoid QName(PackageNamespace(""),"addCommand"), 1
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal1
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"selectedItem")
+         getlocal 23
+         kill 23
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedItem")
+         getproperty QName(PackageNamespace(""),"frame")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedBuilding")
+         getproperty QName(PackageNamespace(""),"frame")
+         ifeq ofs0854
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoElement")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedItem")
+         getproperty QName(PackageNamespace(""),"mc")
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoElement"), 1
+         callpropvoid QName(PackageNamespace(""),"changeDirection"), 0
+ofs0854:
+         getlocal0
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"STATE_INQUIRE")
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"mState")
+         getlocal 23
+         kill 23
+         pop
+         getlocal0
+         getlocal1
+         getlocal2
+         getlocal3
+         callpropvoid QName(PackageNamespace(""),"highlightBuilding"), 3
+         getlex QName(PackageNamespace(""),"Iso")
+         findpropstrict QName(PackageNamespace("core.isoengine.events"),"IsoElementEvent")
+         getlex QName(PackageNamespace("core.isoengine"),"IsoEngine")
+         getproperty QName(PackageNamespace(""),"BUILDING_MOVED")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedItem")
+         getproperty QName(PackageNamespace(""),"mc")
+         constructprop QName(PackageNamespace("core.isoengine.events"),"IsoElementEvent"), 2
+         callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+         getlex QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         getproperty QName(PackageNamespace(""),"SIG_BUILDING_MOVED")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedItem")
+         getproperty QName(PackageNamespace(""),"mc")
+         getlex QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         astypelate
+         callpropvoid QName(PackageNamespace(""),"dispatch"), 1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedItem")
+         getproperty QName(PackageNamespace(""),"mc")
+         getlex QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         istypelate
+         dup
+         iffalse ofs08b5
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedItem")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"subcat_functional")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SUBCATFUNC_BUILDING_TOWER")
+         equals
+ofs08b5:
+         iffalse ofs08cb
+         getlex QName(PackageNamespace("managers"),"DomeManager")
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedItem")
+         getproperty QName(PackageNamespace(""),"mc")
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoBuilding"), 1
+         callpropvoid QName(PackageNamespace(""),"evalTowerPosition"), 1
+ofs08cb:
+         jump ofs0920
+ofs08cf:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedItem")
+         getproperty QName(PackageNamespace(""),"oty")
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         multiply
+         getlocal0
+         getproperty QName(PackageNamespace(""),"selectedItem")
+         getproperty QName(PackageNamespace(""),"otx")
+         add
+         convert_i
+         setlocal 18
+         getlocal0
+         getlocal 18
+         pushnull
+         pushtrue
+         pushfalse
+         pushbyte 1
+         pushtrue
+         callpropvoid QName(PackageNamespace(""),"addElement"), 6
+         getlocal0
+         pushnull
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"selectedBuilding")
+         getlocal 23
+         kill 23
+         pop
+         getlocal0
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"STATE_INQUIRE")
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"mState")
+         getlocal 23
+         kill 23
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingOutline")
+         pushfalse
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"visible")
+         getlocal 23
+         kill 23
+         pop
+ofs0920:
+         jump ofs0f08
+ofs0924:
+         label
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tutorialMode")
+         not
+         dup
+         iffalse ofs093b
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal1
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         pushbyte 0
+         lessthan
+         not
+ofs093b:
+         dup
+         iffalse ofs0955
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal1
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("building",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("category_id",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"CAT_TERRAIN")
+         equals
+         not
+ofs0955:
+         iffalse ofs0db6
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal1
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("mc",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         coerce QName(PackageNamespace("core.isoengine"),"IsoElement")
+         dup
+         setlocal 19
+         getlex QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         istypelate
+         dup
+         iftrue ofs0984
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal1
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("building",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("subcat_functional",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SUBCATFUNC_BUILDING_TOWNHALL")
+         equals
+ofs0984:
+         dup
+         iftrue ofs09bf
+         pop
+         getlocal 19
+         getproperty QName(PackageNamespace(""),"PlayerID")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"PLAYER_SELF")
+         equals
+         not
+         dup
+         iffalse ofs09aa
+         pop
+         getlocal 19
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"subcat_functional")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SUBCATFUNC_RESOURCE_GOLD")
+         equals
+         not
+ofs09aa:
+         dup
+         iffalse ofs09bf
+         pop
+         getlocal 19
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"subcat_functional")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SUBCATFUNC_RESOURCE_STONE")
+         equals
+         not
+ofs09bf:
+         dup
+         iftrue ofs09cb
+         pop
+         getlocal 19
+         getproperty QName(PackageNamespace(""),"inConstruction")
+         convert_b
+ofs09cb:
+         iffalse ofs09d0
+         returnvoid
+ofs09d0:
+         getlocal 19
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"subcat_functional")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SUBCATFUNC_RESOURCE_GOLD")
+         equals
+         dup
+         iftrue ofs09f2
+         pop
+         getlocal 19
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"subcat_functional")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SUBCATFUNC_RESOURCE_STONE")
+         equals
+ofs09f2:
+         dup
+         iffalse ofs0a0f
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getlocal 19
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         getlocal 19
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         callproperty QName(PackageNamespace(""),"getLargeTile"), 2
+         pushbyte 0
+         lessthan
+ofs0a0f:
+         iffalse ofs0a14
+         returnvoid
+ofs0a14:
+         getlocal 19
+         getproperty QName(PackageNamespace(""),"iID")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_SOUL_MIXER")
+         ifne ofs0a46
+         getlocal 19
+         getlex QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         astypelate
+         coerce QName(PackageNamespace("core.isoengine"),"IsoBuilding")
+         dup
+         setlocal 20
+         getproperty QName(PackageNamespace(""),"bTrainingUnit")
+         iffalse ofs0a46
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"ALERT_CANT_SELL_TRAINING")
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         callpropvoid QName(PackageNamespace(""),"alert"), 1
+         returnvoid
+ofs0a46:
+         findpropstrict QName(PackageNamespace(""),"parseInt")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal1
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("building",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("cost",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         callproperty QName(PackageNamespace(""),"parseInt"), 1
+         pushbyte 0
+         ifngt ofs0d98
+         getlocal0
+         getlocal1
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"bulldozeInd")
+         getlocal 23
+         kill 23
+         pop
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal1
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"bulldozeRef")
+         getlocal 23
+         kill 23
+         pop
+         pushbyte 0
+         setlocal 21
+         pushstring ""
+         setlocal 22
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal1
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("building",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("cost_type",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("core.statics"),"CostType")
+         getproperty QName(PackageNamespace(""),"CASH")
+         ifeq ofs0d0f
+         getlex QName(PackageNamespace(""),"Math")
+         findpropstrict QName(PackageNamespace(""),"parseInt")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal1
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("building",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("cost",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         callproperty QName(PackageNamespace(""),"parseInt"), 1
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"DIVISOR_SELL")
+         divide
+         callproperty QName(PackageNamespace(""),"floor"), 1
+         dup
+         setlocal 23
+         convert_i
+         setlocal 21
+         getlocal 23
+         kill 23
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal1
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("building",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("category_id",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"CAT_WONDER")
+         equals
+         not
+         dup
+         iffalse ofs0af3
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal1
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("building",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("category_id",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"CAT_TERRAIN")
+         equals
+         not
+ofs0af3:
+         dup
+         iffalse ofs0b0d
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal1
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("building",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("category_id",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"CAT_UNIT")
+         equals
+         not
+ofs0b0d:
+         iffalse ofs0d06
+         jump ofs0c48
+ofs0b15:
+         label
+         getlex QName(PackageNamespace("core"),"Language")
+         getlocal 21
+         pushbyte 1
+         equals
+         iffalse ofs0b2b
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"INFO_ORO_SINGULAR")
+         convert_i
+         jump ofs0b31
+ofs0b2b:
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"INFO_ORO_PLURAL")
+         convert_i
+ofs0b31:
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         dup
+         setlocal 23
+         coerce_s
+         setlocal 22
+         getlocal 23
+         kill 23
+         pop
+         jump ofs0ce5
+ofs0b43:
+         label
+         getlex QName(PackageNamespace("core"),"Language")
+         getlocal 21
+         pushbyte 1
+         equals
+         iffalse ofs0b59
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"INFO_COMIDA_SINGULAR")
+         convert_i
+         jump ofs0b5f
+ofs0b59:
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"INFO_COMIDA_PLURAL")
+         convert_i
+ofs0b5f:
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         dup
+         setlocal 23
+         coerce_s
+         setlocal 22
+         getlocal 23
+         kill 23
+         pop
+         jump ofs0ce5
+ofs0b71:
+         label
+         getlex QName(PackageNamespace("core"),"Language")
+         getlocal 21
+         pushbyte 1
+         equals
+         iffalse ofs0b87
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"INFO_MADERA_SINGULAR")
+         convert_i
+         jump ofs0b8d
+ofs0b87:
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"INFO_MADERA_PLURAL")
+         convert_i
+ofs0b8d:
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         dup
+         setlocal 23
+         coerce_s
+         setlocal 22
+         getlocal 23
+         kill 23
+         pop
+         jump ofs0ce5
+ofs0b9f:
+         label
+         getlex QName(PackageNamespace("core"),"Language")
+         getlocal 21
+         pushbyte 1
+         equals
+         iffalse ofs0bb5
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"INFO_PIEDRA_SINGULAR")
+         convert_i
+         jump ofs0bbb
+ofs0bb5:
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"INFO_PIEDRA_PLURAL")
+         convert_i
+ofs0bbb:
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         dup
+         setlocal 23
+         coerce_s
+         setlocal 22
+         getlocal 23
+         kill 23
+         pop
+         jump ofs0ce5
+ofs0bcd:
+         label
+         pushbyte 0
+         dup
+         setlocal 23
+         convert_i
+         setlocal 21
+         getlocal 23
+         kill 23
+         pop
+         getlex QName(PackageNamespace("core"),"Language")
+         getlocal 21
+         pushbyte 1
+         equals
+         iffalse ofs0bf0
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"INFO_CASH_SINGULAR")
+         convert_i
+         jump ofs0bf6
+ofs0bf0:
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"INFO_CASH_PLURAL")
+         convert_i
+ofs0bf6:
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         dup
+         setlocal 23
+         coerce_s
+         setlocal 22
+         getlocal 23
+         kill 23
+         pop
+         jump ofs0ce5
+ofs0c08:
+         label
+         pushbyte 0
+         dup
+         setlocal 23
+         convert_i
+         setlocal 21
+         getlocal 23
+         kill 23
+         pop
+         getlex QName(PackageNamespace("core"),"Language")
+         getlocal 21
+         pushbyte 1
+         equals
+         iffalse ofs0c2b
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"INFO_RESOURCES_SINGULAR")
+         convert_i
+         jump ofs0c31
+ofs0c2b:
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"INFO_RESOURCES_PLURAL")
+         convert_i
+ofs0c31:
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         dup
+         setlocal 23
+         coerce_s
+         setlocal 22
+         getlocal 23
+         kill 23
+         pop
+         jump ofs0ce5
+ofs0c43:
+         label
+         jump ofs0ce5
+ofs0c48:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal1
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("building",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("cost_type",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         setlocal 23
+         getlex QName(PackageNamespace("core.statics"),"CostType")
+         getproperty QName(PackageNamespace(""),"GOLD")
+         getlocal 23
+         ifstrictne ofs0c68
+         pushbyte 0
+         jump ofs0cc9
+ofs0c68:
+         getlex QName(PackageNamespace("core.statics"),"CostType")
+         getproperty QName(PackageNamespace(""),"FOOD")
+         getlocal 23
+         ifstrictne ofs0c79
+         pushbyte 1
+         jump ofs0cc9
+ofs0c79:
+         getlex QName(PackageNamespace("core.statics"),"CostType")
+         getproperty QName(PackageNamespace(""),"WOOD")
+         getlocal 23
+         ifstrictne ofs0c8a
+         pushbyte 2
+         jump ofs0cc9
+ofs0c8a:
+         getlex QName(PackageNamespace("core.statics"),"CostType")
+         getproperty QName(PackageNamespace(""),"STONE")
+         getlocal 23
+         ifstrictne ofs0c9b
+         pushbyte 3
+         jump ofs0cc9
+ofs0c9b:
+         getlex QName(PackageNamespace("core.statics"),"CostType")
+         getproperty QName(PackageNamespace(""),"CASH")
+         getlocal 23
+         ifstrictne ofs0cac
+         pushbyte 4
+         jump ofs0cc9
+ofs0cac:
+         getlex QName(PackageNamespace("core.statics"),"CostType")
+         getproperty QName(PackageNamespace(""),"MULTIPLE")
+         getlocal 23
+         ifstrictne ofs0cbd
+         pushbyte 5
+         jump ofs0cc9
+ofs0cbd:
+         jump ofs0cc7
+         pushbyte 6
+         jump ofs0cc7
+ofs0cc7:
+         pushbyte 6
+ofs0cc9:
+         kill 23
+         lookupswitch ofs0c43, [ofs0b15, ofs0b43, ofs0b71, ofs0b9f, ofs0bcd, ofs0c08, ofs0c43]
+ofs0ce5:
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"INFO_CONFIRMAR_VENTA")
+         getlocal 21
+         getlocal 22
+         newarray 2
+         callproperty QName(PackageNamespace(""),"getLiteral"), 2
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bulldozeBuilding")
+         pushnull
+         callpropvoid QName(PackageNamespace(""),"confirm"), 3
+         jump ofs0d0b
+ofs0d06:
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"bulldozeBuilding"), 0
+ofs0d0b:
+         jump ofs0d94
+ofs0d0f:
+         getlex QName(PackageNamespace(""),"Math")
+         findpropstrict QName(PackageNamespace(""),"parseInt")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal1
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("building",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("cost",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         callproperty QName(PackageNamespace(""),"parseInt"), 1
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"DIVISOR_SELL")
+         divide
+         callproperty QName(PackageNamespace(""),"floor"), 1
+         dup
+         setlocal 23
+         convert_i
+         setlocal 21
+         getlocal 23
+         kill 23
+         pop
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"SELL_FOR_ZERO_CASH")
+         iffalse ofs0d4e
+         pushbyte 0
+         dup
+         setlocal 23
+         convert_i
+         setlocal 21
+         getlocal 23
+         kill 23
+         pop
+ofs0d4e:
+         getlex QName(PackageNamespace("core"),"Language")
+         getlocal 21
+         pushbyte 1
+         equals
+         iffalse ofs0d63
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"INFO_CASH_SINGULAR")
+         convert_i
+         jump ofs0d69
+ofs0d63:
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"INFO_CASH_PLURAL")
+         convert_i
+ofs0d69:
+         callproperty QName(PackageNamespace(""),"getLiteral"), 1
+         dup
+         setlocal 23
+         coerce_s
+         setlocal 22
+         getlocal 23
+         kill 23
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"INFO_CONFIRMAR_VENTA")
+         getlocal 21
+         getlocal 22
+         newarray 2
+         callproperty QName(PackageNamespace(""),"getLiteral"), 2
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bulldozeBuilding")
+         pushnull
+         callpropvoid QName(PackageNamespace(""),"confirm"), 3
+ofs0d94:
+         jump ofs0db6
+ofs0d98:
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"unhighlightBuilding"), 0
+         getlocal0
+         getlocal1
+         dup
+         setlocal 23
+         setproperty QName(PackageNamespace(""),"bulldozeInd")
+         getlocal 23
+         kill 23
+         pop
+         getlocal0
+         getlocal1
+         pushtrue
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SELL_REASON_BULLDOZE")
+         callpropvoid QName(PackageNamespace(""),"removeElement"), 3
+ofs0db6:
+         jump ofs0f08
+ofs0dba:
+         label
+         getlocal1
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         modulo
+         dup
+         setlocal 23
+         convert_i
+         setlocal 7
+         getlocal 23
+         kill 23
+         pop
+         findpropstrict QName(PackageNamespace(""),"int")
+         getlocal1
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         divide
+         callproperty QName(PackageNamespace(""),"int"), 1
+         dup
+         setlocal 23
+         convert_i
+         setlocal 8
+         getlocal 23
+         kill 23
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Magic")
+         getlocal 7
+         getlocal 8
+         callpropvoid QName(PackageNamespace(""),"castMagic"), 2
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Gui")
+         getproperty QName(PackageNamespace(""),"magicBox")
+         callpropvoid Multiname("hideSpells",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")]), 0
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"setMouseToInquire"), 0
+         jump ofs0f08
+ofs0e05:
+         label
+         getlocal1
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         modulo
+         dup
+         setlocal 23
+         convert_i
+         setlocal 7
+         getlocal 23
+         kill 23
+         pop
+         findpropstrict QName(PackageNamespace(""),"int")
+         getlocal1
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         divide
+         callproperty QName(PackageNamespace(""),"int"), 1
+         dup
+         setlocal 23
+         convert_i
+         setlocal 8
+         getlocal 23
+         kill 23
+         pop
+         getlocal0
+         getlocal 7
+         getlocal 8
+         callproperty QName(PackageNamespace(""),"placeMobileGifts"), 2
+         pushbyte 0
+         ifne ofs0e41
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"setMouseToInquire"), 0
+ofs0e41:
+         getlocal0
+         callpropvoid QName(PrivateNamespace("*"),"removeAOEMass"), 0
+         jump ofs0f08
+ofs0e4a:
+         label
+         jump ofs0f08
+ofs0e4f:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"mState")
+         setlocal 23
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"STATE_INQUIRE")
+         getlocal 23
+         ifstrictne ofs0e66
+         pushbyte 0
+         jump ofs0ee9
+ofs0e66:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"STATE_CONSTRUCT")
+         getlocal 23
+         ifstrictne ofs0e77
+         pushbyte 1
+         jump ofs0ee9
+ofs0e77:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"STATE_HARVEST")
+         getlocal 23
+         ifstrictne ofs0e88
+         pushbyte 2
+         jump ofs0ee9
+ofs0e88:
+         getlex QName(PackageNamespace("core"),"Constants")
+         jump ofs0e9b
+         declocal 6
+         declocal 21
+         convert_d
+         coerce_s
+         coerce_a
+         getlocal 6
+         pushfalse
+         rshift
+         inclocal 8
+ofs0e9b:
+         getproperty QName(PackageNamespace(""),"STATE_MOVING")
+         getlocal 23
+         ifstrictne ofs0eaa
+         pushbyte 3
+         jump ofs0ee9
+ofs0eaa:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"STATE_BULLDOZE")
+         getlocal 23
+         ifstrictne ofs0ebb
+         pushbyte 4
+         jump ofs0ee9
+ofs0ebb:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"STATE_MAGIC")
+         getlocal 23
+         ifstrictne ofs0ecc
+         pushbyte 5
+         jump ofs0ee9
+ofs0ecc:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"STATE_MASSUNITPLACE")
+         getlocal 23
+         ifstrictne ofs0edd
+         pushbyte 6
+         jump ofs0ee9
+ofs0edd:
+         jump ofs0ee7
+         pushbyte 7
+         jump ofs0ee7
+ofs0ee7:
+         pushbyte 7
+ofs0ee9:
+         kill 23
+         lookupswitch ofs0e4a, [ofs01b1, ofs0252, ofs079c, ofs07a1, ofs0924, ofs0dba, ofs0e05, ofs0e4a]
+ofs0f08:
+         returnvoid
+      end ; code
+   end ; body
+end ; method
