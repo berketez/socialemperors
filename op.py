@@ -2251,6 +2251,13 @@ def cmd_rider_reset(player, cmd, args, gameversion, last_town_id):
 
 	return True
 
+def _has_inventory_item(player, _map, item_id):
+	"""The client's inventory (Base.setGifts) is map["store"] plus privateState["gifts"]."""
+	if item_id is None:
+		return False
+	key = str(item_id)
+	return int(_map.get("store", {}).get(key, 0) or 0) > 0 or int(player["privateState"].get("gifts", {}).get(key, 0) or 0) > 0
+
 def cmd_sb_next_step(player, cmd, args, gameversion, last_town_id):
 	# offering, step_id
 	offering = json.loads(args[0])
@@ -2276,7 +2283,11 @@ def cmd_sb_next_step(player, cmd, args, gameversion, last_town_id):
 			# it is sold when all steps are completed and you obtain the dragon
 			if step_id != 11:
 				return False
-			if cost not in player["privateState"]["collectionsCompleted"]:
+			# The client offers this step when the collection's reward (the Bahamut Heart) is in the inventory
+			# (PopupBahamutSupremeInvocationTemple.canDoStep: Base.Main.numGifts(reward) >= 1). The heart can be
+			# there without the collection done (shop, gift, cheat panel); refusing it made the client send the
+			# step again on every load, each time ending in "connection with the server was lost".
+			if cost not in player["privateState"]["collectionsCompleted"] and not _has_inventory_item(player, _map, get_collection_reward(int(cost))):
 				return False
 		else:									# resource offering
 			if step_id >= 6:
