@@ -36,6 +36,7 @@ This project is dedicated to preserving this Flash game so that it's not lost to
 >   - Music and sound effect volume sliders (the game itself only turns them on and off).
 >   - Timers keep running while the app is closed.
 > - **Fixes**
+>   - The Bahamut temple accepts the Bahamut Heart from the inventory (1.5.3). The server only took it when collection 23 was completed, so a heart from the shop, a gift or the cheat panel made the game send the step again on every load and show "connection with the server was lost" about 20 seconds after each start.
 >   - Clicking an enemy with the sword is always an attack (1.5.2). Ruffle delivers the click even when the mouse has left the enemy by the time the button comes up; the game then also sent the units walking to the empty tile under the cursor, where they took hits without fighting back.
 >   - No more short freeze every 2 seconds (1.5.2): every unit used to run its AI on the same frame; each unit now has its own frame (still once every 61 frames). A hidden stats panel that piled up after every battle is no longer added again.
 >   - Electric Dynasty Dragon and its rider deal damage (1.5.2): their beam never hit.
