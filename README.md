@@ -36,6 +36,9 @@ This project is dedicated to preserving this Flash game so that it's not lost to
 >   - Music and sound effect volume sliders (the game itself only turns them on and off).
 >   - Timers keep running while the app is closed.
 > - **Fixes**
+>   - Clicking an enemy with the sword is always an attack (1.5.2). Ruffle delivers the click even when the mouse has left the enemy by the time the button comes up; the game then also sent the units walking to the empty tile under the cursor, where they took hits without fighting back.
+>   - No more short freeze every 2 seconds (1.5.2): every unit used to run its AI on the same frame; each unit now has its own frame (still once every 61 frames). A hidden stats panel that piled up after every battle is no longer added again.
+>   - Electric Dynasty Dragon and its rider deal damage (1.5.2): their beam never hit.
 >   - Music no longer jumps to full volume when a track loops or the battle music starts.
 >   - Fire T-Rex keeps its normal attack after hitting a building; Necro Scorpion, Medusa, Red Wizard and Amazon Warrior attacks fixed (in-game sweep of 449 special units).
 >   - Camp towers are no longer cut by the player's 10-tower limit; camp cows and sheep are neutral.
