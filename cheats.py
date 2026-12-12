@@ -38,7 +38,7 @@ import sessions
 from engine import (
 	timestamp_now, add_store_item, register_bought_unit, give_levelup_reward,
 	player_fast_forward, get_nest, get_rider, get_sb_temple, survival_arenas,
-	SPEEDUP_COST_PER_HOUR,
+	SPEEDUP_COST_PER_HOUR, pay_resource_type, give_resource_type,
 )
 from speedup import (
 	SPEEDUP_STEPS_HOURS, SPEEDUP_MAX_PRICE, SPEEDUP_TIMERS, speedup_rows as _speedup_rows,
@@ -421,6 +421,60 @@ def _cheat_resources(player, _map, town_id, data):
 	return ", ".join(parts)
 
 
+WALL_SUBCAT = "221"		# Constants.SUBCATFUNC_BUILDING_WALL (doors are 222 and have no upgrade)
+WALL_SELL_DIVISOR = 20	# Config.DIVISOR_SELL
+
+
+def _cheat_upgrade_walls(player, _map, town_id, data):
+	"""Every wall of the map one level up (mode "one") or to the top of its line (mode "max"), at the game's own
+	price (IsoBuilding.upgrade): each step pays the next wall's cost, sells the old one for cost/20 (not cash walls)
+	and gives the next wall's xp. Stops when the resources run out or the level is too low for the next wall."""
+	mode = data.get("mode", "max")
+	if mode not in ("one", "max"):
+		raise CheatError("Geçersiz işlem (one ya da max olmalı).")
+	level = int(_map.get("level", 1) or 1)
+	walls = steps = 0
+	spent = {}
+	short = None
+	for item in _map["items"]:
+		cur = get_item_from_id(item[0])
+		if not cur or str(cur.get("subcat_functional")) != WALL_SUBCAT:
+			continue
+		moved = False
+		while short is None:
+			nxt = get_item_from_id(int(cur.get("upgrades_to") or 0)) if int(cur.get("upgrades_to") or 0) > 0 else None
+			if not nxt or int(nxt.get("min_level") or 0) > level:
+				break
+			cost, ctype = int(nxt.get("cost") or 0), nxt.get("cost_type")
+			if cost > 0 and not pay_resource_type(player, _map, ctype, cost):
+				short = nxt.get("name")
+				break
+			if cur.get("cost_type") != "c":
+				give_resource_type(player, _map, cur.get("cost_type"), int(int(cur.get("cost") or 0) / WALL_SELL_DIVISOR))
+			_map["xp"] = int(_map.get("xp", 0) or 0) + int(nxt.get("xp") or 0)
+			item[0] = int(nxt["id"])
+			spent[ctype] = spent.get(ctype, 0) + cost
+			cur = nxt
+			steps += 1
+			moved = True
+			if mode == "one":
+				break
+		if moved:
+			walls += 1
+		if short is not None:
+			break
+	if steps == 0:
+		if short is not None:
+			raise CheatError(f"Kaynak yetmiyor ({short} için).")
+		raise CheatError("Yükseltilecek duvar yok: hepsi en üst seviyede ya da seviye yetmiyor.")
+	names = {"w": "odun", "s": "taş", "g": "altın", "f": "yemek", "c": "nakit"}
+	cost_text = ", ".join(f"{_fmt(v)} {names.get(k, k)}" for k, v in spent.items())
+	text = f"{walls} duvar yükseltildi ({steps} seviye). Harcanan: {cost_text}."
+	if short is not None:
+		text += f" Kaynak bitti ({short}); kalanlar yükseltilmedi."
+	return text
+
+
 def _cheat_level(player, _map, town_id, data):
 	levels = _levels()
 	max_level = _max_level()
@@ -740,3 +794,4 @@ _post_route("/finish_queues", "finish_queues", _cheat_finish_queues)
 _post_route("/nests", "nests", _cheat_nests)
 _post_route("/shield", "shield", _cheat_shield)
 _post_route("/pvp_reset", "pvp_reset", _cheat_pvp_reset)
+_post_route("/upgrade_walls", "upgrade_walls", _cheat_upgrade_walls)

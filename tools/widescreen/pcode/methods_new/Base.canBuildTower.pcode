@@ -1,0 +1,22 @@
+method
+   name null
+   flag HAS_OPTIONAL
+   param QName(PackageNamespace("core.statics"),"StaticData")
+   param QName(PackageNamespace(""),"Boolean")
+   optional True()
+   returns QName(PackageNamespace(""),"Boolean")
+   
+   body
+      maxstack 3
+      localcount 10
+      initscopedepth 10
+      maxscopedepth 11
+      
+      code
+         getlocal0
+         pushscope
+         pushtrue
+         returnvalue
+      end ; code
+   end ; body
+end ; method

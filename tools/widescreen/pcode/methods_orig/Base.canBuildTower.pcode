@@ -1,0 +1,202 @@
+method
+   name null
+   flag HAS_OPTIONAL
+   param QName(PackageNamespace("core.statics"),"StaticData")
+   param QName(PackageNamespace(""),"Boolean")
+   optional True()
+   returns QName(PackageNamespace(""),"Boolean")
+   
+   body
+      maxstack 3
+      localcount 10
+      initscopedepth 10
+      maxscopedepth 11
+      
+      code
+         getlocal0
+         pushscope
+         pushbyte 0
+         jump ofs0018
+         setlocal 4
+         inclocal_i 4
+         inclocal_i 7
+         inclocal_i 4
+         declocal_i 7
+         negate_i
+         declocal_i 6
+         declocal_i 4
+         setlocal2
+ofs0018:
+         setlocal3
+         pushbyte 0
+         setlocal 4
+         pushbyte 0
+         setlocal 5
+         pushbyte 0
+         setlocal 6
+         pushnull
+         coerce QName(PackageNamespace(""),"Object")
+         setlocal 7
+         pushnull
+         coerce_s
+         setlocal 8
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"ownedGrid")
+         getproperty QName(PackageNamespace(""),"length")
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"MAX_TOWERS_PER_BIGTILE")
+         multiply
+         dup
+         setlocal 9
+         convert_i
+         setlocal 6
+         getlocal 9
+         kill 9
+         pop
+         pushbyte 0
+         dup
+         setlocal 9
+         convert_i
+         setlocal 5
+         getlocal 9
+         kill 9
+         pop
+         pushbyte 0
+         dup
+         setlocal 9
+         convert_i
+         setlocal3
+         getlocal 9
+         kill 9
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"buildingArray")
+         getproperty QName(PackageNamespace(""),"length")
+         dup
+         setlocal 9
+         convert_i
+         setlocal 4
+         getlocal 9
+         kill 9
+         pop
+         jump ofs00d9
+ofs0079:
+         label
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         jump ofs0092
+         kill 3
+         convert_o
+         declocal 5
+         getlocal 5
+         declocal_i 5
+         typeof
+         setlocal 6
+         setlocal 7
+         inclocal 4
+ofs0092:
+         getproperty QName(PackageNamespace(""),"buildingArray")
+         getlocal3
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         dup
+         setlocal 9
+         coerce QName(PackageNamespace(""),"Object")
+         setlocal 7
+         getlocal 9
+         kill 9
+         pop
+         getlocal 7
+         pushbyte -1
+         equals
+         not
+         dup
+         iffalse ofs00b5
+         pop
+         getlocal 7
+         pushnull
+         equals
+         not
+ofs00b5:
+         dup
+         iffalse ofs00c9
+         pop
+         getlocal 7
+         getproperty Multiname("building",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getproperty Multiname("subcat_functional",[PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SUBCATFUNC_BUILDING_TOWER")
+         equals
+ofs00c9:
+         iffalse ofs00d4
+         getlocal 5
+         dup
+         increment_i
+         setlocal 5
+         pop
+ofs00d4:
+         getlocal3
+         dup
+         increment_i
+         setlocal3
+         pop
+ofs00d9:
+         getlocal3
+         getlocal 4
+         lessthan
+         dup
+         iffalse ofs00e8
+         pop
+         getlocal 5
+         getlocal 6
+         lessequals
+ofs00e8:
+         iftrue ofs0079
+         getlocal 5
+         jump ofs0100
+         kill 8
+         astypelate
+         declocal_i 7
+         inclocal_i 6
+         convert_o
+         getlocal 6
+         declocal_i 4
+         pushwith
+         newactivation
+ofs0100:
+         getlocal 6
+         greaterthan
+         dup
+         iffalse ofs010b
+         pop
+         getlocal2
+         convert_b
+ofs010b:
+         iffalse ofs0135
+         getlex QName(PackageNamespace("core"),"Language")
+         getlex QName(PackageNamespace("core"),"Language")
+         getproperty QName(PackageNamespace(""),"AVISO_TOPE_TORRES")
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"MAX_TOWERS_PER_BIGTILE")
+         newarray 1
+         callproperty QName(PackageNamespace(""),"getLiteral"), 2
+         dup
+         setlocal 9
+         coerce_s
+         setlocal 8
+         getlocal 9
+         kill 9
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"PopUp")
+         getlocal 8
+         callpropvoid QName(PackageNamespace(""),"alert"), 1
+ofs0135:
+         getlocal 5
+         getlocal 6
+         lessthan
+         returnvalue
+      end ; code
+   end ; body
+end ; method

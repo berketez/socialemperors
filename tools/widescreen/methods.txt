@@ -60,3 +60,6 @@ core.isoengine.isounits.IsoSnakeDragonElec IsoSnakeDragonElec.doProjectileDamage
 core.Base Base.onTimerProgressiveAdd 51
 core.isoengine.IsoUnit IsoUnit.Update 1984
 core.isoengine.IsoElement IsoElement.controlAnimation 1210
+core.Base Base.canBuildTower 150
+core.Base Base.towerPerBigTileLimitReached 152
+core.isoengine.IsoBuilding IsoBuilding.Update 1937

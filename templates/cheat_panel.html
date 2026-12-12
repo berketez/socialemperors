@@ -152,6 +152,15 @@
 		<p class="cp-hint">Ejderha ve canavar yuvası, ejderha binicisi, Bahamut tapınağı: bekleme süresi biter.</p>
 	</section>
 
+	<section id="cp-sec-walls">
+		<h3>Duvarlar</h3>
+		<div class="cp-row" style="margin-top:6px">
+			<button type="button" data-cp="upgrade_walls" data-mode="one" style="flex:1">Bütün duvarları 1 seviye yükselt</button>
+			<button type="button" data-cp="upgrade_walls" data-mode="max" style="flex:1">En üst seviyeye yükselt</button>
+		</div>
+		<p class="cp-hint">Oyunun fiyatıyla: her seviye bir sonraki duvarın fiyatı kadar kaynak, eski duvar 1/20 fiyatına satılır, XP verir. Kapılar yükselmez.</p>
+	</section>
+
 	<section id="cp-sec-pvp">
 		<h3>PvP</h3>
 		<div class="cp-line"><span>Kalkan</span><span class="cp-val" id="cp-p-shield">–</span></div>
@@ -440,6 +449,7 @@
 		}
 		if (what === "ff") { act("fast_forward", { seconds: parseInt(btn.getAttribute("data-sec"), 10) }); return; }
 		if (what === "shield") { act("shield", { action: btn.getAttribute("data-action") }); return; }
+		if (what === "upgrade_walls") { act("upgrade_walls", { mode: btn.getAttribute("data-mode") }); return; }
 		// one-click actions: unlock_quests, reset_quest_timers, unlock_land, survival, finish_queues, nests, pvp_reset
 		act(what, {});
 	});

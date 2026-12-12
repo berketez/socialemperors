@@ -1,0 +1,19 @@
+method
+   name null
+   param QName(PackageNamespace(""),"int")
+   returns QName(PackageNamespace(""),"Boolean")
+   
+   body
+      maxstack 5
+      localcount 12
+      initscopedepth 10
+      maxscopedepth 11
+      
+      code
+         getlocal0
+         pushscope
+         pushfalse
+         returnvalue
+      end ; code
+   end ; body
+end ; method

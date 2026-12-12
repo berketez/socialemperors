@@ -1,0 +1,939 @@
+method
+   name null
+   param QName(PackageNamespace(""),"uint")
+   returns QName(PackageNamespace(""),"void")
+   
+   body
+      maxstack 11
+      localcount 13
+      initscopedepth 13
+      maxscopedepth 14
+      
+      code
+         getlocal0
+         pushscope
+         pushnull
+         jump ofs0015
+         pushnull
+         kill 10
+         kill 4
+         multiply_i
+         convert_u
+         declocal_i 6
+         getlocal 11
+         getlocal2
+         setlocal 8
+ofs0015:
+         coerce QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         setlocal2
+         pushbyte 0
+         setlocal3
+         pushbyte 0
+         setlocal 4
+         pushnan
+         setlocal 5
+         pushnan
+         setlocal 6
+         pushnan
+         setlocal 7
+         pushnan
+         setlocal 8
+         pushnull
+         coerce_s
+         setlocal 9
+         pushnull
+         coerce QName(PackageNamespace("battle"),"FXArrowAnimation")
+         setlocal 10
+         getlocal0
+         getproperty QName(PackageNamespace(""),"frameParticleAttack")
+         pushbyte 0
+         ifngt ofs0054
+         getlocal0
+         dup
+         setlocal 11
+         getproperty QName(PackageNamespace(""),"frameParticleAttack")
+         decrement_i
+         setlocal 12
+         getlocal 11
+         getlocal 12
+         setproperty QName(PackageNamespace(""),"frameParticleAttack")
+         kill 12
+         kill 11
+ofs0054:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bDead")
+         not
+         dup
+         iffalse ofs0063
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"inConstruction")
+         not
+ofs0063:
+         iffalse ofs07cb
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         convert_i
+         setlocal3
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         convert_i
+         setlocal 4
+         getlocal1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iIsoID")
+         add
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iAttackInterval")
+         modulo
+         pushbyte 0
+         equals
+         dup
+         iffalse ofs008f
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"PlayerID")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"PLAYER_NEUTRAL")
+         equals
+         not
+ofs008f:
+         dup
+         iffalse ofs00ef
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"subcat_functional")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SUBCATFUNC_BUILDING_TOWER")
+         equals
+         dup
+         iftrue ofs00b5
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"subcat_functional")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SUBCATFUNC_BUILDING_CASTLE")
+         equals
+ofs00b5:
+         dup
+         iftrue ofs00c8
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"subcat_functional")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SUBCATFUNC_BUILDING_DRAGONKILLER")
+         equals
+ofs00c8:
+         dup
+         iftrue ofs00db
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"subcat_functional")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SUBCATFUNC_BUILDING_TOWNHALL")
+         equals
+ofs00db:
+         dup
+         iffalse ofs00ef
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_TOWNHALL_1")
+         equals
+         not
+ofs00ef:
+         iffalse ofs0739
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         pushnull
+         equals
+         not
+         dup
+         iffalse ofs0107
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         pushnull
+         equals
+         not
+ofs0107:
+         iffalse ofs0162
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getlocal0
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace(""),"distance"), 2
+         pushbyte 0
+         getproperty MultinameL([PrivateNamespace("*","235"),PackageNamespace(""),PackageNamespace("core.isoengine"),PrivateNamespace("*","436"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("core"),PackageNamespace("core.statics"),ProtectedNamespace("_-5O"),StaticProtectedNs("_-5O"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iAttackRange")
+         pushbyte 2
+         divide
+         ifngt ofs012b
+         getlocal0
+         pushnull
+         setproperty QName(PackageNamespace(""),"TargetElement")
+ofs012b:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_TOWER_ICE")
+         equals
+         dup
+         iffalse ofs0144
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         getlex QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         istypelate
+ofs0144:
+         dup
+         iffalse ofs0156
+         pop
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoUnit"), 1
+         getproperty QName(PackageNamespace(""),"Incapacitated")
+         pushtrue
+         equals
+ofs0156:
+         iffalse ofs015e
+         getlocal0
+         pushnull
+         setproperty QName(PackageNamespace(""),"TargetElement")
+ofs015e:
+         jump ofs0166
+ofs0162:
+         getlocal0
+         pushnull
+         setproperty QName(PackageNamespace(""),"TargetElement")
+ofs0166:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         pushnull
+         equals
+         dup
+         iftrue ofs0176
+         pop
+         getlex QName(PackageNamespace(""),"TargetElement")
+         getproperty QName(PackageNamespace(""),"bDead")
+         convert_b
+ofs0176:
+         dup
+         iffalse ofs0183
+         pop
+         getlocal0
+         callproperty QName(PrivateNamespace("*","235"),"isSorroundedByTowers"), 0
+         not
+ofs0183:
+         iffalse ofs01d6
+         getlex QName(PackageNamespace(""),"PlayerID")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"PLAYER_ENEMY")
+         equals
+         not
+         dup
+         iftrue ofs01a3
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getproperty QName(PackageNamespace(""),"bboxPlayers")
+         getlocal0
+         callproperty QName(PackageNamespace(""),"intersectsRange"), 1
+         convert_b
+ofs01a3:
+         iffalse ofs01d6
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_TOWER_ICE")
+         ifne ofs01c8
+         findpropstrict QName(PackageNamespace(""),"acquireNewTargetNotIncapacitated")
+         getlocal3
+         getlocal 4
+         getlex QName(PackageNamespace(""),"iAttackRange")
+         callpropvoid QName(PackageNamespace(""),"acquireNewTargetNotIncapacitated"), 3
+         jump ofs01d6
+ofs01c8:
+         findpropstrict QName(PackageNamespace(""),"acquireNewTarget")
+         getlocal3
+         getlocal 4
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iAttackRange")
+         callpropvoid QName(PackageNamespace(""),"acquireNewTarget"), 3
+ofs01d6:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         pushnull
+         equals
+         not
+         dup
+         iffalse ofs01f4
+         pop
+         getlex QName(PackageNamespace(""),"delegate")
+         pushnull
+         equals
+         dup
+         iftrue ofs01f4
+         pop
+         getlex QName(PackageNamespace(""),"delegate")
+         getlocal0
+         callproperty QName(Namespace("_-0u"),"onAttack"), 1
+         convert_b
+ofs01f4:
+         dup
+         iffalse ofs0206
+         pop
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace(""),"isElementValidTarget"), 1
+         convert_b
+ofs0206:
+         iffalse ofs0735
+         getlex QName(PackageNamespace(""),"x")
+         convert_d
+         setlocal 5
+         getlex QName(PackageNamespace(""),"y")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"bmd")
+         getproperty Multiname("height",[PrivateNamespace("*","235"),PackageNamespace(""),PackageNamespace("core.isoengine"),PrivateNamespace("*","436"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("core"),PackageNamespace("core.statics"),ProtectedNamespace("_-5O"),StaticProtectedNs("_-5O"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"DIST_ALTURA_TIRO")
+         multiply
+         subtract
+         convert_d
+         setlocal 6
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         getproperty QName(PackageNamespace(""),"x")
+         convert_d
+         setlocal 7
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         getproperty QName(PackageNamespace(""),"y")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         getproperty QName(PackageNamespace(""),"bmd")
+         getproperty Multiname("height",[PrivateNamespace("*","235"),PackageNamespace(""),PackageNamespace("core.isoengine"),PrivateNamespace("*","436"),PackageInternalNs("core.isoengine"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("battle"),PackageNamespace("core"),PackageNamespace("core.statics"),ProtectedNamespace("_-5O"),StaticProtectedNs("_-5O"),StaticProtectedNs("_-8X"),StaticProtectedNs("_-9y"),StaticProtectedNs("_-EK"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"DIST_ALTURA_TIRO")
+         multiply
+         subtract
+         convert_d
+         setlocal 8
+         pushstring ""
+         setlocal 9
+         jump ofs02ee
+ofs024a:
+         label
+         findpropstrict QName(PackageNamespace(""),"shootProjectileExternal")
+         getlex QName(PackageNamespace("battle.projectiles"),"ProjectileDefinition")
+         getproperty QName(PackageNamespace(""),"ARROW")
+         callpropvoid QName(PackageNamespace(""),"shootProjectileExternal"), 1
+         returnvoid
+ofs0258:
+         label
+         getlex QName(PackageNamespace("battle.projectiles"),"ProjectilesNames")
+         getproperty QName(PackageNamespace(""),"P_NECRO_FIRE")
+         coerce_s
+         setlocal 9
+         jump ofs067a
+ofs0265:
+         label
+         getlex QName(PackageNamespace("battle.projectiles"),"ProjectilesNames")
+         getproperty QName(PackageNamespace(""),"P_LIGHT_BALL")
+         coerce_s
+         setlocal 9
+         jump ofs067a
+ofs0272:
+         label
+         findpropstrict QName(PackageNamespace(""),"shootProjectileExternal")
+         getlex QName(PackageNamespace("battle.projectiles"),"ProjectileDefinition")
+         getproperty QName(PackageNamespace(""),"LARGE_ARROW")
+         callpropvoid QName(PackageNamespace(""),"shootProjectileExternal"), 1
+         returnvoid
+ofs0280:
+         label
+         findpropstrict QName(PackageNamespace(""),"shootProjectileExternal")
+         getlex QName(PackageNamespace("battle.projectiles"),"ProjectileDefinition")
+         getproperty QName(PackageNamespace(""),"CANNONBALL")
+         callpropvoid QName(PackageNamespace(""),"shootProjectileExternal"), 1
+         returnvoid
+ofs028e:
+         label
+         getlex QName(PackageNamespace("battle.projectiles"),"ProjectilesNames")
+         getproperty QName(PackageNamespace(""),"P_FIREBALL")
+         coerce_s
+         setlocal 9
+         jump ofs067a
+ofs029b:
+         label
+         getlex QName(PackageNamespace("battle.projectiles"),"ProjectilesNames")
+         getproperty QName(PackageNamespace(""),"P_LIGHTNING")
+         coerce_s
+         setlocal 9
+         jump ofs067a
+ofs02a8:
+         label
+         getlex QName(PackageNamespace("battle.projectiles"),"ProjectilesNames")
+         getproperty QName(PackageNamespace(""),"P_SNOW")
+         coerce_s
+         setlocal 9
+         jump ofs067a
+ofs02b5:
+         label
+         getlex QName(PackageNamespace("battle.projectiles"),"ProjectilesNames")
+         getproperty QName(PackageNamespace(""),"P_CHORRAZO")
+         coerce_s
+         setlocal 9
+         jump ofs067a
+ofs02c2:
+         label
+         getlex QName(PackageNamespace("battle.projectiles"),"ProjectilesNames")
+         getproperty QName(PackageNamespace(""),"P_PUMPKIN")
+         coerce_s
+         setlocal 9
+         jump ofs067a
+ofs02cf:
+         label
+         getlex QName(PackageNamespace("battle.projectiles"),"ProjectilesNames")
+         getproperty QName(PackageNamespace(""),"P_GOLD_ARROW")
+         coerce_s
+         setlocal 9
+         jump ofs067a
+ofs02dc:
+         label
+ofs02dd:
+         label
+         getlex QName(PackageNamespace("battle.projectiles"),"ProjectilesNames")
+         getproperty QName(PackageNamespace(""),"P_ARROW")
+         coerce_s
+         setlocal 9
+         jump ofs067a
+         jump ofs02ee
+ofs02ee:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         setlocal 11
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_TOWER_1")
+         getlocal 11
+         ifstrictne ofs0308
+         pushbyte 0
+         jump ofs05ef
+ofs0308:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_TOWER_2")
+         jump ofs031e
+         greaterthan
+         pushnan
+         add
+         inclocal 4
+         getlocal0
+         modulo
+         declocal 2
+         inclocal 8
+         setlocal 11
+ofs031e:
+         getlocal 11
+         ifstrictne ofs032a
+         pushbyte 1
+         jump ofs05ef
+ofs032a:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_TOWER_3")
+         getlocal 11
+         ifstrictne ofs033b
+         pushbyte 2
+         jump ofs05ef
+ofs033b:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_CN_TOWER")
+         getlocal 11
+         ifstrictne ofs034c
+         pushbyte 3
+         jump ofs05ef
+ofs034c:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_TROLL_TOWER_1")
+         getlocal 11
+         ifstrictne ofs035d
+         pushbyte 4
+         jump ofs05ef
+ofs035d:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_TROLL_TOWER_2")
+         getlocal 11
+         ifstrictne ofs036e
+         pushbyte 5
+         jump ofs05ef
+ofs036e:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_TROLL_TOWER_3")
+         getlocal 11
+         ifstrictne ofs037f
+         pushbyte 6
+         jump ofs05ef
+ofs037f:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_NECRO_TOWER")
+         getlocal 11
+         ifstrictne ofs0390
+         pushbyte 7
+         jump ofs05ef
+ofs0390:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_NECRO_BARRACK_PRIEST")
+         getlocal 11
+         ifstrictne ofs03a1
+         pushbyte 8
+         jump ofs05ef
+ofs03a1:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_GLA_TOWER")
+         getlocal 11
+         ifstrictne ofs03b2
+         pushbyte 9
+         jump ofs05ef
+ofs03b2:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_TOWER_4")
+         getlocal 11
+         ifstrictne ofs03c3
+         pushbyte 10
+         jump ofs05ef
+ofs03c3:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_VK_TOWER")
+         getlocal 11
+         ifstrictne ofs03d4
+         pushbyte 11
+         jump ofs05ef
+ofs03d4:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_TROLL_TOWER_4")
+         getlocal 11
+         ifstrictne ofs03e5
+         pushbyte 12
+         jump ofs05ef
+ofs03e5:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_CASTLE_1")
+         getlocal 11
+         ifstrictne ofs03f6
+         pushbyte 13
+         jump ofs05ef
+ofs03f6:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_CASTLE_2")
+         getlocal 11
+         ifstrictne ofs0407
+         pushbyte 14
+         jump ofs05ef
+ofs0407:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_TROLL_CASTLE_1")
+         getlocal 11
+         ifstrictne ofs0418
+         pushbyte 15
+         jump ofs05ef
+ofs0418:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_TROLL_CASTLE_2")
+         getlocal 11
+         ifstrictne ofs0429
+         pushbyte 16
+         jump ofs05ef
+ofs0429:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_CASTLE_WIZARD")
+         getlocal 11
+         ifstrictne ofs043a
+         pushbyte 17
+         jump ofs05ef
+ofs043a:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_TOWER_5")
+         getlocal 11
+         ifstrictne ofs044b
+         pushbyte 18
+         jump ofs05ef
+ofs044b:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_TROLL_TOWER_5")
+         getlocal 11
+         ifstrictne ofs045c
+         pushbyte 19
+         jump ofs05ef
+ofs045c:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_AZ_TOWER")
+         getlocal 11
+         ifstrictne ofs046d
+         pushbyte 20
+         jump ofs05ef
+ofs046d:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_CASTLE_5x5_20")
+         getlocal 11
+         ifstrictne ofs047e
+         pushbyte 21
+         jump ofs05ef
+ofs047e:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_CASTLE_5x5_40")
+         getlocal 11
+         ifstrictne ofs048f
+         pushbyte 22
+         jump ofs05ef
+ofs048f:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_DIAMOND_CASTLE")
+         getlocal 11
+         ifstrictne ofs04a0
+         pushbyte 23
+         jump ofs05ef
+ofs04a0:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_DORC_TOWER")
+         getlocal 11
+         ifstrictne ofs04b1
+         pushbyte 24
+         jump ofs05ef
+ofs04b1:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_TOWER_FIRE")
+         getlocal 11
+         ifstrictne ofs04c2
+         pushbyte 25
+         jump ofs05ef
+ofs04c2:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_EG_TOWER")
+         getlocal 11
+         ifstrictne ofs04d3
+         pushbyte 26
+         jump ofs05ef
+ofs04d3:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_CASTLE_3")
+         getlocal 11
+         ifstrictne ofs04e4
+         pushbyte 27
+         jump ofs05ef
+ofs04e4:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_GOLDEN_TOWNHALL")
+         getlocal 11
+         ifstrictne ofs04f5
+         pushbyte 28
+         jump ofs05ef
+ofs04f5:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_GOLDEN_CASTLE")
+         getlocal 11
+         ifstrictne ofs0506
+         pushbyte 29
+         jump ofs05ef
+ofs0506:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_GOLDEN_TOWER")
+         getlocal 11
+         ifstrictne ofs0517
+         pushbyte 30
+         jump ofs05ef
+ofs0517:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_IF_TOWER")
+         getlocal 11
+         ifstrictne ofs0528
+         pushbyte 31
+         jump ofs05ef
+ofs0528:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_HW_TOWER_BIG")
+         getlocal 11
+         ifstrictne ofs0539
+         pushbyte 32
+         jump ofs05ef
+ofs0539:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_TOWER_LIGHTNING")
+         getlocal 11
+         ifstrictne ofs054a
+         pushbyte 33
+         jump ofs05ef
+ofs054a:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_MYTH_TOWER")
+         getlocal 11
+         ifstrictne ofs055b
+         pushbyte 34
+         jump ofs05ef
+ofs055b:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_TOWER_ICE")
+         getlocal 11
+         ifstrictne ofs056c
+         pushbyte 35
+         jump ofs05ef
+ofs056c:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_AT_TOWER")
+         getlocal 11
+         ifstrictne ofs057d
+         pushbyte 36
+         jump ofs05ef
+ofs057d:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_HW_TOWER")
+         getlocal 11
+         ifstrictne ofs058e
+         pushbyte 37
+         jump ofs05ef
+ofs058e:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_ELV_TOWER")
+         getlocal 11
+         ifstrictne ofs059f
+         pushbyte 38
+         jump ofs05ef
+ofs059f:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_ELF_TOWER")
+         getlocal 11
+         ifstrictne ofs05b0
+         pushbyte 39
+         jump ofs05ef
+ofs05b0:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_ANGEL_TOWER")
+         getlocal 11
+         ifstrictne ofs05c1
+         pushbyte 40
+         jump ofs05ef
+ofs05c1:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_PHA_TOWER")
+         getlocal 11
+         ifstrictne ofs05d2
+         pushbyte 41
+         jump ofs05ef
+ofs05d2:
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_DRAGONKILLER_CASTLE")
+         getlocal 11
+         ifstrictne ofs05e3
+         pushbyte 42
+         jump ofs05ef
+ofs05e3:
+         jump ofs05ed
+         pushbyte 43
+         jump ofs05ed
+ofs05ed:
+         pushbyte 43
+ofs05ef:
+         kill 11
+         lookupswitch ofs02dd, [ofs024a, ofs024a, ofs024a, ofs024a, ofs024a, ofs024a, ofs024a, ofs0258, ofs0258, ofs0265, ofs0272, ofs0272, ofs0272, ofs0280, ofs0280, ofs0280, ofs0280, ofs0280, ofs0280, ofs0280, ofs0280, ofs0280, ofs0280, ofs0280, ofs0280, ofs028e, ofs028e, ofs028e, ofs028e, ofs028e, ofs028e, ofs028e, ofs028e, ofs029b, ofs029b, ofs02a8, ofs02b5, ofs02c2, ofs02cf, ofs02cf, ofs02cf, ofs02cf, ofs02dc, ofs02dd]
+ofs067a:
+         getlocal 9
+         pushstring ""
+         ifne ofs0694
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoFightingElement")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoFightingElement"), 1
+         getlex QName(PackageNamespace(""),"uiAttack")
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"recibirAtaque"), 2
+         jump ofs0735
+ofs0694:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_TOWER_ICE")
+         equals
+         dup
+         iffalse ofs06ad
+         pop
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         getlex QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         istypelate
+ofs06ad:
+         iffalse ofs06ed
+         findpropstrict QName(PackageNamespace("battle"),"FXArrowAnimation")
+         getlocal 9
+         getlex QName(PackageNamespace(""),"endAttack")
+         getlocal 5
+         getlocal 6
+         getlocal 7
+         getlocal 8
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uiAttack")
+         getlocal0
+         constructprop QName(PackageNamespace("battle"),"FXArrowAnimation"), 9
+         coerce QName(PackageNamespace("battle"),"FXArrowAnimation")
+         setlocal 10
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"buildingLayer")
+         getlocal 10
+         callpropvoid QName(PackageNamespace(""),"addChild"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"vProyectiles")
+         getlocal 10
+         callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+         jump ofs0735
+ofs06ed:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"id")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"ID_BUILDING_TOWER_ICE")
+         ifeq ofs0735
+         findpropstrict QName(PackageNamespace("battle"),"FXArrowAnimation")
+         getlocal 9
+         getlex QName(PackageNamespace(""),"endAttack")
+         getlocal 5
+         getlocal 6
+         getlocal 7
+         getlocal 8
+         getlocal0
+         getproperty QName(PackageNamespace(""),"TargetElement")
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uiAttack")
+         getlocal0
+         constructprop QName(PackageNamespace("battle"),"FXArrowAnimation"), 9
+         coerce QName(PackageNamespace("battle"),"FXArrowAnimation")
+         setlocal 10
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"buildingLayer")
+         getlocal 10
+         callpropvoid QName(PackageNamespace(""),"addChild"), 1
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Main")
+         getproperty QName(PackageNamespace(""),"vProyectiles")
+         getlocal 10
+         callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+ofs0735:
+         jump ofs07cb
+ofs0739:
+         getlocal0
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"subcat_functional")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SUBCATFUNC_BUILDING_HEALING")
+         ifne ofs07cb
+         getlocal1
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iIsoID")
+         add
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iAttackInterval")
+         modulo
+         pushbyte 0
+         ifne ofs07cb
+         findpropstrict QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getlocal3
+         getlocal 4
+         getlocal0
+         getproperty QName(PackageNamespace(""),"PlayerID")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"PLAYER_SELF")
+         equals
+         getlocal0
+         getproperty QName(PackageNamespace(""),"iAttackRange")
+         pushfalse
+         getlex QName(PackageNamespace("core"),"Base")
+         getproperty QName(PackageNamespace(""),"Iso")
+         getproperty QName(PackageNamespace(""),"fCheckToHeal")
+         callproperty QName(PackageNamespace(""),"getNearestTarget"), 6
+         callproperty QName(PackageNamespace("core.isoengine"),"IsoUnit"), 1
+         coerce QName(PackageNamespace("core.isoengine"),"IsoUnit")
+         setlocal2
+         getlocal2
+         pushnull
+         equals
+         not
+         dup
+         jump ofs0793
+         getglobalscope
+         setlocal 10
+         nextvalue
+         getlocal 9
+         getlocal3
+         setlocal 7
+         kill 10
+         nextvalue
+         greaterthan
+ofs0793:
+         iffalse ofs079e
+         pop
+         getlocal2
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         pushnull
+         equals
+         not
+ofs079e:
+         iffalse ofs07cb
+         getlocal2
+         getlocal0
+         getproperty QName(PackageNamespace(""),"uiAttack")
+         getlocal0
+         callpropvoid QName(PackageNamespace(""),"recibirVida"), 2
+         findpropstrict QName(PackageNamespace("core"),"MagicParticle")
+         getlocal0
+         getlocal2
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"tx")
+         getlocal2
+         getproperty QName(PackageNamespace(""),"buildingReference")
+         getproperty QName(PackageNamespace(""),"ty")
+         getlex QName(PackageNamespace("core"),"MagicParticle")
+         getproperty QName(PackageNamespace(""),"MAGIC_TYPE_STARS")
+         pushbyte 0
+         dup
+         constructprop QName(PackageNamespace("core"),"MagicParticle"), 6
+         pop
+         getlex QName(PackageNamespace(""),"SIG_UNIT_HEALED")
+         callpropvoid QName(PackageNamespace(""),"dispatch"), 0
+ofs07cb:
+         returnvoid
+      end ; code
+   end ; body
+end ; method

@@ -16,7 +16,7 @@ Fark dosyaları:
 - `diffs/pcode_methods.diff`: yöntem p-code'u.
 - `diffs/as_decompiled.diff`: decompile edilmiş AS.
 
-## Değişen yöntemler (62 gövde; ilk 17'si aşağıdaki tabloda, 1.5.1'in 25 ve 1.5.2'nin 5 gövdesi ayrı bölümlerde)
+## Değişen yöntemler (65 gövde; ilk 17'si aşağıdaki tabloda, 1.5.1'in 25 ve 1.5.2'nin 5 gövdesi ayrı bölümlerde)
 
 | Sınıf.yöntem (gövde) | Ne değişti | Neden |
 |---|---|---|
@@ -87,6 +87,14 @@ Açık kalanlar: kılıç görünürken basışın düşmanın yanındaki zemine
 | Sınıf.yöntem (gövde) | Ne değişti | Neden (ölçüm) |
 |---|---|---|
 | core.isoengine.IsoElement.controlAnimation (1210) | 24 `gotoAndStop(N)` yalnız `currentFrame != N` ise, 3 `gotoAndPlay(N)` yalnız `!isPlaying` ise çağrılır | `Base.harvestTimer` (1000 ms) → `onTimerHouseTick` → her binanın `tick()` → `controlAnimation`: kare değişmese de goto. Zamanlayıcıdan gelen her goto Ruffle'da `run_inner_goto_frame` ile bütün sahneyi kuruyor. Berke'nin köyünde 60 sn'de ≥100 ms duruş 51 → 4, tipik 250 → 90 ms; profilde goto payı 2,3 sn → 3 ms (15 sn'de) |
+
+## 1.6.1 gövdeleri
+
+| Sınıf.yöntem (gövde) | Ne değişti | Neden |
+|---|---|---|
+| core.Base.canBuildTower (150) | her zaman `true` | Berke: kule sınırı kalksın (toplam: arazi parçası × 10) |
+| core.Base.towerPerBigTileLimitReached (152) | her zaman `false` | bölge (büyük kare) başına 10 kule sınırı kalksın; duvarların arkası kuleyle doldurulabilsin |
+| core.isoengine.IsoBuilding.Update (1937) | saldırı/iyileştirme aralığı `(kare + iIsoID) % iAttackInterval` | ~45 kule hedefi aynı karede arıyordu; her kule yine aynı aralıkla ateş eder |
 
 ## Hızlandırma kancaları (lider isteği, 22 gövdeye çıktı)
 

@@ -466,3 +466,41 @@ def test_retry_writes_a_save_that_failed(client, player):
 	with open(path, encoding="utf-8") as f:
 		assert "RETRY_TEST_KEY" in json.load(f)["privateState"]["helpMap"]
 	assert save["privateState"]["helpMap"].count("RETRY_TEST_KEY") == 1	# applied once, not per try
+
+
+# --- upgrade all walls (Berke 2026-12-12) ------------------------------------------------------------------
+
+def _walls(save):
+	return [it[0] for it in save["maps"][0]["items"] if it[0] in (34, 35, 36, 195, 196, 37)]
+
+
+def test_upgrade_walls_one_level_and_to_the_top(client, player):
+	save = sessions.session(player)
+	m = save["maps"][0]
+	m["level"] = 40
+	m["stone"] = 100000
+	m["wood"] = 100000
+	for x, wid in enumerate((34, 36, 195, 196, 37)):
+		m["items"].append([wid, 60 + x, 60, 0, 0, 0, [], {}])
+	stone0, xp0 = m["stone"], m["xp"]
+
+	ok(post(client, "upgrade_walls", {"mode": "one"}))
+	assert sorted(_walls(save)) == sorted([35, 195, 196, 196, 37])		# I->II, III->IV, IV->V, V stays, door stays
+	assert m["stone"] < stone0 and m["xp"] > xp0
+
+	data = ok(post(client, "upgrade_walls", {"mode": "max"}))
+	assert sorted(_walls(save)) == sorted([196, 196, 196, 196, 37])
+	assert "duvar" in data["message"]
+
+	resp = post(client, "upgrade_walls", {"mode": "max"})
+	assert resp.status_code == 400 or resp.get_json()["ok"] is False		# nothing left to upgrade
+
+
+def test_upgrade_walls_stops_when_resources_run_out(client, player):
+	save = sessions.session(player)
+	m = save["maps"][0]
+	m["level"] = 40
+	m["stone"] = 150		# Wall IV costs 100 stone, Wall V 225
+	m["items"].append([36, 70, 70, 0, 0, 0, [], {}])
+	data = ok(post(client, "upgrade_walls", {"mode": "max"}))
+	assert 195 in _walls(save) and "Kaynak bitti" in data["message"]

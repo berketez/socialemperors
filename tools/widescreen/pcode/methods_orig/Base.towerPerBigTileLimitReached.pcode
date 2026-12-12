@@ -1,0 +1,232 @@
+method
+   name null
+   param QName(PackageNamespace(""),"int")
+   returns QName(PackageNamespace(""),"Boolean")
+   
+   body
+      maxstack 5
+      localcount 12
+      initscopedepth 10
+      maxscopedepth 11
+      
+      code
+         getlocal0
+         pushscope
+         pushbyte 0
+         jump ofs0015
+         declocal 8
+         pop
+         kill 6
+         pushfalse
+         add_i
+         bitor
+         declocal_i 10
+         convert_u
+         kill 9
+ofs0015:
+         setlocal2
+         pushbyte 0
+         setlocal3
+         pushfalse
+         setlocal 4
+         pushnull
+         coerce QName(PackageNamespace("flash.geom"),"Point")
+         setlocal 5
+         pushnull
+         coerce QName(PackageNamespace("flash.geom"),"Point")
+         setlocal 6
+         pushbyte 0
+         setlocal 7
+         pushbyte 0
+         setlocal 8
+         pushbyte 0
+         setlocal 9
+         pushnull
+         coerce QName(PackageNamespace("core"),"BuildingReference")
+         setlocal 10
+         findpropstrict QName(PackageNamespace("flash.utils"),"getTimer")
+         callproperty QName(PackageNamespace("flash.utils"),"getTimer"), 0
+         convert_i
+         setlocal2
+         pushbyte 0
+         setlocal3
+         pushfalse
+         setlocal 4
+         findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+         findpropstrict QName(PackageNamespace(""),"int")
+         getlocal1
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         modulo
+         callproperty QName(PackageNamespace(""),"int"), 1
+         findpropstrict QName(PackageNamespace(""),"int")
+         getlocal1
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         divide
+         callproperty QName(PackageNamespace(""),"int"), 1
+         constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+         coerce QName(PackageNamespace("flash.geom"),"Point")
+         setlocal 5
+         findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+         constructprop QName(PackageNamespace("flash.geom"),"Point"), 0
+         coerce QName(PackageNamespace("flash.geom"),"Point")
+         setlocal 6
+         getlocal1
+         pushbyte -1
+         ifeq ofs0172
+         getlocal 6
+         findpropstrict QName(PackageNamespace(""),"int")
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal 5
+         getproperty QName(PackageNamespace(""),"x")
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_TILES_IN_BIGTILE")
+         divide
+         callproperty QName(PackageNamespace(""),"floor"), 1
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_TILES_IN_BIGTILE")
+         multiply
+         callproperty QName(PackageNamespace(""),"int"), 1
+         dup
+         setlocal 11
+         setproperty QName(PackageNamespace(""),"x")
+         getlocal 11
+         kill 11
+         pop
+         getlocal 6
+         findpropstrict QName(PackageNamespace(""),"int")
+         getlex QName(PackageNamespace(""),"Math")
+         getlocal 5
+         getproperty QName(PackageNamespace(""),"y")
+         getlex QName(PackageNamespace("core"),"Config")
+         jump ofs00b8
+         declocal 4
+         getlocal2
+         getlocal3
+         convert_i
+         setlocal2
+         subtract_i
+         declocal_i 9
+         declocal_i 2
+         pushtrue
+ofs00b8:
+         getproperty QName(PackageNamespace(""),"EI_TILES_IN_BIGTILE")
+         divide
+         callproperty QName(PackageNamespace(""),"floor"), 1
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_TILES_IN_BIGTILE")
+         multiply
+         callproperty QName(PackageNamespace(""),"int"), 1
+         dup
+         setlocal 11
+         setproperty QName(PackageNamespace(""),"y")
+         getlocal 11
+         kill 11
+         pop
+         getlocal 6
+         getproperty QName(PackageNamespace(""),"x")
+         convert_i
+         setlocal 7
+         jump ofs0150
+ofs00de:
+         label
+         getlocal 6
+         getproperty QName(PackageNamespace(""),"y")
+         convert_i
+         setlocal 8
+         jump ofs012d
+ofs00ea:
+         label
+         getlocal 8
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_MAP_WIDTH")
+         multiply
+         getlocal 7
+         add
+         convert_i
+         setlocal 9
+         getlocal0
+         getproperty QName(PackageNamespace(""),"tileArray")
+         getlocal 9
+         getproperty MultinameL([PrivateNamespace("*"),PackageNamespace(""),PackageNamespace("core"),ProtectedNamespace("_-Y"),PrivateNamespace("*","1"),PackageInternalNs("core"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("_-Y"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+         getlex QName(PackageNamespace("core"),"BuildingReference")
+         astypelate
+         coerce QName(PackageNamespace("core"),"BuildingReference")
+         dup
+         iftrue ofs010e
+         pop
+         pushnull
+         coerce QName(PackageNamespace("core"),"BuildingReference")
+ofs010e:
+         coerce QName(PackageNamespace("core"),"BuildingReference")
+         dup
+         setlocal 10
+         iffalse ofs012b
+         getlocal 10
+         getproperty QName(PackageNamespace(""),"building")
+         getproperty QName(PackageNamespace(""),"subcat_functional")
+         getlex QName(PackageNamespace("core"),"Constants")
+         getproperty QName(PackageNamespace(""),"SUBCATFUNC_BUILDING_TOWER")
+         ifne ofs012b
+         getlocal3
+         dup
+         increment_i
+         setlocal3
+         pop
+ofs012b:
+         inclocal_i 8
+ofs012d:
+         getlocal 8
+         getlocal 6
+         getproperty QName(PackageNamespace(""),"y")
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_TILES_IN_BIGTILE")
+         add
+         iflt ofs00ea
+         inclocal_i 7
+         jump ofs0150
+         rshift
+         urshift
+         getglobalscope
+         getlocal 4
+         convert_i
+         inclocal 8
+         subtract
+         kill 9
+         kill 7
+ofs0150:
+         getlocal 7
+         getlocal 6
+         getproperty QName(PackageNamespace(""),"x")
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"EI_TILES_IN_BIGTILE")
+         add
+         iflt ofs00de
+         getlocal3
+         getlex QName(PackageNamespace("core"),"Config")
+         getproperty QName(PackageNamespace(""),"MAX_TOWERS_PER_BIGTILE")
+         greaterequals
+         dup
+         setlocal 11
+         convert_b
+         setlocal 4
+         getlocal 11
+         kill 11
+         pop
+ofs0172:
+         getlex QName(PackageNamespace("com.socialpoint.debug"),"Tracing")
+         pushstring "Checking for towers took: "
+         findpropstrict QName(PackageNamespace("flash.utils"),"getTimer")
+         callproperty QName(PackageNamespace("flash.utils"),"getTimer"), 0
+         getlocal2
+         subtract
+         add
+         pushstring "ms"
+         add
+         callpropvoid QName(PackageNamespace(""),"Trace"), 1
+         getlocal 4
+         returnvalue
+      end ; code
+   end ; body
+end ; method

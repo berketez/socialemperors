@@ -29,13 +29,15 @@ This project is dedicated to preserving this Flash game so that it's not lost to
 >   - 60 bot empires for PvP.
 >   - Daily bonus rounds repeat: the first round is the start bonus, later rounds give resources, cash, potions and a different monster on day 5. A missed day starts the round again.
 >   - Nine troll war goals.
->   - A cheat panel for local single player.
+>   - A cheat panel for local single player. It can also upgrade every wall at once, one level or to the top, at the game's own price (1.6.1).
+>   - No tower limit (1.6.1): the game allowed 10 towers per land square and 10 per owned square in total; both checks are gone, so a wall can be lined with towers.
 >   - The game's own "finish now" buttons offer a paid speed-up of 1/4/8/24 hours. It is applied at once, without reloading the game.
 >   - A "skip tutorial" option.
 >   - Empire list: delete an empire (its files are moved to `saves/deleted/`, "Geri al" brings it back); two empires can no longer have the same name.
 >   - Music and sound effect volume sliders (the game itself only turns them on and off).
 >   - Timers keep running while the app is closed.
 > - **Fixes**
+>   - Towers look for a target on their own frame instead of all on the same frame (1.6.1).
 >   - No more hard stop every second or two, with the music cutting out (1.5.4). Once a second the game ticks every building, and the animation code called `gotoAndStop` / `gotoAndPlay` on farms, ranches, social buildings and other animated buildings even when the frame did not change. Called from a timer, every such call makes Ruffle rebuild the frame of the whole stage (about 11 000 objects in a big village): about 250 ms each second. The call is now skipped when the frame is already right or the clip is already playing.
 >   - The Bahamut temple accepts the Bahamut Heart from the inventory (1.5.3). The server only took it when collection 23 was completed, so a heart from the shop, a gift or the cheat panel made the game send the step again on every load and show "connection with the server was lost" about 20 seconds after each start.
 >   - Clicking an enemy with the sword is always an attack (1.5.2). Ruffle delivers the click even when the mouse has left the enemy by the time the button comes up; the game then also sent the units walking to the empty tile under the cursor, where they took hits without fighting back.
